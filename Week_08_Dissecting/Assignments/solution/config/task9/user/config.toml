@@ -1,0 +1,6 @@
+developer_instructions = "For Week 08 lab work, explain in Slovak and write submission materials in English."
+model = "gpt-6.1-sol"
+model_reasoning_effort = "high"
+
+[projects."/home/myroslav/projects/SEwAI/Labs"]
+trust_level = "trusted"

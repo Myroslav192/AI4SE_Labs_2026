@@ -1,0 +1,3 @@
+[mcp_servers.lab08_word_count]
+command = "/home/myroslav/.nvm/versions/node/v20.20.2/bin/node"
+args = ["/home/myroslav/projects/SEwAI/Labs/Week_08/Assignments/solution/mcp/server.mjs"]
