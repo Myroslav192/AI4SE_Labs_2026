@@ -45,3 +45,19 @@
 | OS7. Consistency across requirements - consistent language and vocabulary, no semantically contradictive/conflicting requirements | Yes | 0.33 | |
 | OS8. Completeness - Make sure not to ignore requirements from the input documents | Yes | 0.33 | |
 | OS9. Blacklist - if an identified requirement is discarded because it is confiting, or nonsensical, it should also be recorded in separate section with explanation why it was discarded | Yes | 0.33 | |
+
+# Week 05 Designing
+- Awarded: 5b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 1.5b
+- Commentary: nicely detailed exploration, the concrete implementation aspect, e.g. potentially concrete modules, Google authentication are a nice touch; nice that the requirements are first processed in a structured way; I appreciate the explicity of human-made decision on final architecture
+
+## Task 2
+- Awarded: 1.5b
+- Commentary: nicely detailed and concrete revisions of the ADR; safeguards and policies are a nice addition; the final decision section should also feature explicit concrete reasoning about the choice (some information can be found in the comparison table); I appreciate that first versions have status 'Proposad' - personally, I would use this status even in the final one - until team/owner/customer is consulted
+
+## Task 3
+- Awarded: 2b
+- Commentary: I like the skill creation record, particularly the explicit reusable lessons learned table is very nice; good that the skill at least helped frame the workflow; same amount interactions required from the user may or may not be good - some tasks are oriented towards human-in-the-loop (e.g. discussion), others more towards autonomy; however the fact that it did not enable you to use simple prompts is concerning - this is exactly what a skill should do, enable to say less and achieve more - may be that the skill was not as good for your particular environment, or that your specific task/environment configuration did not provide space for skill-based improvement; one structural idea about your skill I have is trying numbered lists instead of bulled point - it may or may not make a difference for you; or generally try refining the skill; the one remark I'd like to highlight is that I hope you do not completely shun the idea of custom skills (or customization of your harness in general) because of this experience; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
