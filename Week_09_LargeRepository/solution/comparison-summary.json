@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "status": "completed",
+  "evaluation_provenance": {
+    "method": "student_approved_after_ai_assisted_review",
+    "statement": "The student reviewed and approved these scores and corresponding justifications following an AI-assisted review. They are not independently generated human ratings.",
+    "approval_source": "Explicit student approval supplied in the final Task 5 instruction in this conversation.",
+    "approval_date": "2026-12-06",
+    "approval_timezone": "Europe/Budapest"
+  },
+  "aggregation": "Exactly four completed measured turns per setup; provider-reported per-question totals are summed. Latencies are summed from raw monotonic nanoseconds, excluding gaps between questions.",
+  "token_semantics": "Cached input is included in input; reasoning output is included in output. Neither subset is added again. Token counts are not billing amounts.",
+  "setups": [
+    {
+      "setup_id": "task_1",
+      "setup_name": "Basic",
+      "question_count": 4,
+      "quality_score_sum": 38,
+      "mean_quality_score": 9.5,
+      "total_usage": {
+        "input_tokens": 1035377,
+        "cached_input_tokens": 944640,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7048,
+        "reasoning_output_tokens": 1433,
+        "total_tokens": 1042425
+      },
+      "mean_total_tokens": 260606.25,
+      "cached_input_fraction": 0.9123633227317199,
+      "response_latency_total_ns": "191763492277",
+      "total_response_latency_seconds": 191.763492277,
+      "mean_response_latency_seconds": 47.94087306925,
+      "sum_backend_turn_duration_ms": 191633
+    },
+    {
+      "setup_id": "task_2",
+      "setup_name": "Rude follow-up",
+      "question_count": 4,
+      "quality_score_sum": 35,
+      "mean_quality_score": 8.75,
+      "total_usage": {
+        "input_tokens": 945327,
+        "cached_input_tokens": 928384,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6595,
+        "reasoning_output_tokens": 2742,
+        "total_tokens": 951922
+      },
+      "mean_total_tokens": 237980.5,
+      "cached_input_fraction": 0.9820771013628089,
+      "response_latency_total_ns": "165714844092",
+      "total_response_latency_seconds": 165.714844092,
+      "mean_response_latency_seconds": 41.428711023,
+      "sum_backend_turn_duration_ms": 165435
+    },
+    {
+      "setup_id": "task_3",
+      "setup_name": "Hierarchical AGENTS.md",
+      "question_count": 4,
+      "quality_score_sum": 37,
+      "mean_quality_score": 9.25,
+      "total_usage": {
+        "input_tokens": 1213546,
+        "cached_input_tokens": 1113600,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7631,
+        "reasoning_output_tokens": 1379,
+        "total_tokens": 1221177
+      },
+      "mean_total_tokens": 305294.25,
+      "cached_input_fraction": 0.9176413584651921,
+      "response_latency_total_ns": "197542193550",
+      "total_response_latency_seconds": 197.54219355,
+      "mean_response_latency_seconds": 49.3855483875,
+      "sum_backend_turn_duration_ms": 197417
+    },
+    {
+      "setup_id": "task_4",
+      "setup_name": "Hierarchical AGENTS.md + grep/rg",
+      "question_count": 4,
+      "quality_score_sum": 38,
+      "mean_quality_score": 9.5,
+      "total_usage": {
+        "input_tokens": 1084571,
+        "cached_input_tokens": 1011456,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9045,
+        "reasoning_output_tokens": 1566,
+        "total_tokens": 1093616
+      },
+      "mean_total_tokens": 273404,
+      "cached_input_fraction": 0.9325862483876113,
+      "response_latency_total_ns": "227841655260",
+      "total_response_latency_seconds": 227.84165526,
+      "mean_response_latency_seconds": 56.960413815,
+      "sum_backend_turn_duration_ms": 227451
+    }
+  ],
+  "generation": {
+    "purpose": "instruction_generation",
+    "source": "solution/generation/result.json",
+    "usage": {
+      "input_tokens": 5844418,
+      "cached_input_tokens": 5656832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 32033,
+      "reasoning_output_tokens": 3496,
+      "total_tokens": 5876451
+    },
+    "response_latency_seconds": 761.032707654,
+    "backend_turn_duration_ms": 761013,
+    "charged_to_question_totals": false,
+    "note": "One shared generation run supplied the guides reused by Tasks 3 and 4; not duplicated or amortized into either setup."
+  },
+  "calibration": {
+    "source": "solution/calibration/result.json",
+    "included_in_comparison": false
+  },
+  "best_observed": {
+    "quality": [
+      "task_1",
+      "task_4"
+    ],
+    "speed": [
+      "task_2"
+    ],
+    "token_use": [
+      "task_2"
+    ],
+    "overall_trade_off": "task_1",
+    "overall_rule": "Prefer the tied highest approved mean quality; among tied setups prefer lower measured latency and token consumption. This is a stated qualitative trade-off, not a weighted composite score."
+  },
+  "limitations": [
+    "Accumulated conversation context, especially Task 2 continuing Task 1.",
+    "Cache effects and repeated context affect reported input volume and latency.",
+    "One run per setup and four questions; no replication, randomization or confidence intervals.",
+    "Response latency includes tools, network and waiting; provider-only inference time is unavailable.",
+    "Recorded Codex versions differed between early and later runs; per-turn model and effort were kept constant.",
+    "Student-approved scores followed AI-assisted review and were not blinded independent human ratings.",
+    "No direct causal effect of rude wording, AGENTS.md or grep can be inferred."
+  ]
+}

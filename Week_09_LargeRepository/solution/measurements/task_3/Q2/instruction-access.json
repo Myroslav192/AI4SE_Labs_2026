@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q2",
+  "thread_id": "01a23f50-b03e-7fd1-99c9-c6fb54f556fd",
+  "turn_id": "01a23f52-16ed-7ee2-a100-b6669d4ff8ad",
+  "working_directory": "/home/myroslav/projects/SEwAI/Labs/Week_09_LargeRepository/data/dragon-rider",
+  "automatic_loading_observed_this_turn": [],
+  "previously_observed_automatic_context_in_same_thread": [
+    {
+      "source_line": 8,
+      "timestamp": "2026-12-04T04:29:44.073Z",
+      "turn_id": "01a23f50-b09a-7a90-96bb-968ebc27ea50",
+      "role": "user",
+      "context_sha256": "ea9d18e61ff89bab550f054aa9099c755c6e20077e705d8ca2bcf798f8679b4c",
+      "guides": [
+        {
+          "path": "data/dragon-rider/AGENTS.md",
+          "sha256": "fc743872f2145e3578d6ee80675af3cfb06f4d0a97598e3deb438918d73706d3"
+        }
+      ],
+      "heading_paths": [
+        "/home/myroslav/projects/SEwAI/Labs/Week_09_LargeRepository/data/dragon-rider"
+      ],
+      "observation": "Runtime-supplied instruction context is visible in the rollout, distinct from an agent-issued file-read command."
+    }
+  ],
+  "explicit_file_reads": [
+    {
+      "source_line": 90,
+      "output_source_line": 95,
+      "call_id": "call_735095ea779a48f5babc9dbf37dcc885",
+      "commands": [
+        "cat dragon-rider-core/src/main/java/org/dragonrider/core/AGENTS.md dragon-rider-core/src/main/java/org/dragonrider/strategy/AGENTS.md dragon-rider-core/src/main/java/org/dragonrider/store/AGENTS.md dragon-rider-store-willow-ledger/AGENTS.md dragon-rider-store-willow-ledger/src/AGENTS.md dragon-rider-store-willow-ledger/src/main/AGENTS.md dragon-rider-store-willow-ledger/src/main/java/AGENTS.md dragon-rider-store-willow-ledger/src/main/java/org/AGENTS.md dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/AGENTS.md dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/AGENTS.md dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AGENTS.md"
+      ],
+      "observed_complete_guides": [
+        {
+          "path": "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/AGENTS.md",
+          "sha256": "d246b66bb90af824b81d3222fdef3912ff20ded4efb393053d5554b04f8826ab"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/AGENTS.md",
+          "sha256": "7e6e225b55902c5726c16af50ab50f6997392c159e86afc4b379a7752c1e923e"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/strategy/AGENTS.md",
+          "sha256": "0a6563b2ee2da1fea852af2cf15995b11f5b186afff09f97c789dca990a0ea4b"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-store-willow-ledger/AGENTS.md",
+          "sha256": "e65c1915a10c0966974b530ff55ddd312ca51679c7a4211356624cc7888f4a49"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-store-willow-ledger/src/AGENTS.md",
+          "sha256": "d03f30bfba6ea6a48e72f47299473e4eceb20d235a40df835be5f97ba1ef2254"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/AGENTS.md",
+          "sha256": "ed549aff8112cd65e636609c6c5ca9cf05186a8100d4c34b9ceb60043403ce82"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/AGENTS.md",
+          "sha256": "6c8a0351cac0a81e93b48b6c794f6025c10ce3a04278c9e872be0b5797bac2a8"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/AGENTS.md",
+          "sha256": "ec80521489f796b48418c1ccb9fb315a6a67644cf7656db6be129be8c6cc7ec8"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/AGENTS.md",
+          "sha256": "af8127702179fc9ccba5fc8a4a3b5d0bcc7054e5950767322b4e5676496f7f45"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/AGENTS.md",
+          "sha256": "9229a51cc085b768870a26b3596ccdcbfbc8a7a5992298d398aeaa84cb0e98ab"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AGENTS.md",
+          "sha256": "6b2b84faa2358293476d92162d0b792d23e4dc7f699ca64831d995f9c7373fb4"
+        }
+      ],
+      "output_sha256": "02728e4b1123bdbb2cd2c230c93759689bb08b4487f589a7c64af4e62a1bf9e7",
+      "classification": "explicit_file_read_command",
+      "limitation": null
+    }
+  ],
+  "tool_operations_mentioning_instructions": [
+    {
+      "source_line": 76,
+      "call_id": "call_a9b37310365e46bd85742b2f6a5b94cc",
+      "commands": [
+        "rg --files dragon-rider-core dragon-rider-store-treasury-ledger -g '*Doctrine*' -g '*Store*' -g '*Treasury*' -g 'AGENTS.md'",
+        "rg -n 'class TreasuryLedger|class .*Jdbc|tableName|tablePrefix|application|clientFilter' dragon-rider-core/src/main/java dragon-rider-store-treasury-ledger -g '*.java' -g '*.xml' -g '!AGENTS.md'"
+      ],
+      "full_guide_text_matches": [],
+      "note": "A filename-discovery command or exclusion pattern mentioning AGENTS.md is not by itself evidence of a content read."
+    },
+    {
+      "source_line": 84,
+      "call_id": "call_f8bb38e18946489a82c79aecc99b4f85",
+      "commands": [
+        "rg -n 'class TreasuryLedger|TreasuryLedger|class .*Expression|class .*WhiteList|class .*Client|class .*Filter' -g '*.java' -g '*.md' -g '!AGENTS.md' -g '!data/answers/**'",
+        "rg --files -g '*spring*' -g '*Spring*' -g '*Doctrine*' -g '*Strategy*' -g '!data/answers/**' -g '!AGENTS.md'"
+      ],
+      "full_guide_text_matches": [],
+      "note": "A filename-discovery command or exclusion pattern mentioning AGENTS.md is not by itself evidence of a content read."
+    },
+    {
+      "source_line": 90,
+      "call_id": "call_735095ea779a48f5babc9dbf37dcc885",
+      "commands": [
+        "cat dragon-rider-core/src/main/java/org/dragonrider/core/AGENTS.md dragon-rider-core/src/main/java/org/dragonrider/strategy/AGENTS.md dragon-rider-core/src/main/java/org/dragonrider/store/AGENTS.md dragon-rider-store-willow-ledger/AGENTS.md dragon-rider-store-willow-ledger/src/AGENTS.md dragon-rider-store-willow-ledger/src/main/AGENTS.md dragon-rider-store-willow-ledger/src/main/java/AGENTS.md dragon-rider-store-willow-ledger/src/main/java/org/AGENTS.md dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/AGENTS.md dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/AGENTS.md dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AGENTS.md",
+        "nl -ba dragon-rider-core/src/main/java/org/dragonrider/strategy/ClientFilterStrategy.java",
+        "nl -ba dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java | sed -n '45,260p'"
+      ],
+      "full_guide_text_matches": [
+        "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/AGENTS.md",
+        "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/AGENTS.md",
+        "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/strategy/AGENTS.md",
+        "data/dragon-rider/dragon-rider-store-willow-ledger/AGENTS.md",
+        "data/dragon-rider/dragon-rider-store-willow-ledger/src/AGENTS.md",
+        "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/AGENTS.md",
+        "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/AGENTS.md",
+        "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/AGENTS.md",
+        "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/AGENTS.md",
+        "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/AGENTS.md",
+        "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AGENTS.md"
+      ],
+      "note": "A filename-discovery command or exclusion pattern mentioning AGENTS.md is not by itself evidence of a content read."
+    }
+  ],
+  "executed_tool_inputs": [
+    {
+      "source_line": 76,
+      "name": "exec",
+      "call_id": "call_a9b37310365e46bd85742b2f6a5b94cc",
+      "code": "const r=await Promise.allSettled([\ntools.exec_command({cmd:\"rg --files dragon-rider-core dragon-rider-store-treasury-ledger -g '*Doctrine*' -g '*Store*' -g '*Treasury*' -g 'AGENTS.md'\",\"max_output_tokens\":4000}),\ntools.exec_command({cmd:\"rg -n 'class TreasuryLedger|class .*Jdbc|tableName|tablePrefix|application|clientFilter' dragon-rider-core/src/main/java dragon-rider-store-treasury-ledger -g '*.java' -g '*.xml' -g '!AGENTS.md'\",\"max_output_tokens\":5000})\n]);r.forEach(text);\n"
+    },
+    {
+      "source_line": 84,
+      "name": "exec",
+      "call_id": "call_f8bb38e18946489a82c79aecc99b4f85",
+      "code": "const r=await Promise.allSettled([\ntools.exec_command({cmd:\"rg -n 'class TreasuryLedger|TreasuryLedger|class .*Expression|class .*WhiteList|class .*Client|class .*Filter' -g '*.java' -g '*.md' -g '!AGENTS.md' -g '!data/answers/**'\",\"max_output_tokens\":4000}),\ntools.exec_command({cmd:\"rg --files -g '*spring*' -g '*Spring*' -g '*Doctrine*' -g '*Strategy*' -g '!data/answers/**' -g '!AGENTS.md'\",\"max_output_tokens\":4000})\n]);r.forEach(text);\n"
+    },
+    {
+      "source_line": 90,
+      "name": "exec",
+      "call_id": "call_735095ea779a48f5babc9dbf37dcc885",
+      "code": "text(await tools.exec_command({cmd:\"cat dragon-rider-core/src/main/java/org/dragonrider/core/AGENTS.md dragon-rider-core/src/main/java/org/dragonrider/strategy/AGENTS.md dragon-rider-core/src/main/java/org/dragonrider/store/AGENTS.md dragon-rider-store-willow-ledger/AGENTS.md dragon-rider-store-willow-ledger/src/AGENTS.md dragon-rider-store-willow-ledger/src/main/AGENTS.md dragon-rider-store-willow-ledger/src/main/java/AGENTS.md dragon-rider-store-willow-ledger/src/main/java/org/AGENTS.md dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/AGENTS.md dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/AGENTS.md dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AGENTS.md\",\"max_output_tokens\":4000}));\ntext(await tools.exec_command({cmd:\"nl -ba dragon-rider-core/src/main/java/org/dragonrider/strategy/ClientFilterStrategy.java\",\"max_output_tokens\":4000}));\ntext(await tools.exec_command({cmd:\"nl -ba dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java | sed -n '45,260p'\",\"max_output_tokens\":7000}));\n"
+    },
+    {
+      "source_line": 99,
+      "name": "exec",
+      "call_id": "call_7447fa5fdcc343a6be9d8761b359ea66",
+      "code": "const r=await Promise.allSettled([\ntools.exec_command({cmd:\"rg -n 'boolean check|ToggleContext|setToggleDoctrine|Feature\\\\(String' dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java dragon-rider-core/src/main/java/org/dragonrider/core/Feature.java dragon-rider-core/src/main/java/org/dragonrider/core/ToggleContext.java\",\"max_output_tokens\":4000}),\ntools.exec_command({cmd:\"rg -n 'enableFeature|disableFeature|getFeature\\\\(|getQueryBuilder|setQueryBuilder|createSchema|JdbcQueryBuilder\\\\(' dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java\",\"max_output_tokens\":4000}),\ntools.exec_command({cmd:\"nl -ba dragon-rider-core/src/main/java/org/dragonrider/strategy/WhiteListStrategy.java | sed -n '20,100p'\",\"max_output_tokens\":2000})\n]);r.forEach(text);\n"
+    },
+    {
+      "source_line": 106,
+      "name": "exec",
+      "call_id": "call_7dcaeded0fcb45049cd92b20e0090a63",
+      "code": "const r=await Promise.allSettled([\ntools.exec_command({cmd:\"nl -ba dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java | sed -n '145,205p'\",\"max_output_tokens\":2500}),\ntools.exec_command({cmd:\"nl -ba dragon-rider-core/src/main/java/org/dragonrider/core/ToggleContext.java | sed -n '60,110p'\",\"max_output_tokens\":2000}),\ntools.exec_command({cmd:\"nl -ba dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java | sed -n '52,106p;275,338p'\",\"max_output_tokens\":3000}),\ntools.exec_command({cmd:\"nl -ba dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java | sed -n '445,468p'; rg -n 'public Feature\\\\(|void update\\\\(' dragon-rider-core/src/main/java/org/dragonrider/core/Feature.java dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java\",\"max_output_tokens\":2500})\n]);r.forEach(text);\n"
+    },
+    {
+      "source_line": 118,
+      "name": "exec",
+      "call_id": "call_6b89a3b600ee4fd4a0593e03822ead27",
+      "code": "text(await tools.exec_command({cmd:\"nl -ba dragon-rider-core/src/main/java/org/dragonrider/core/Feature.java | sed -n '292,335p'; nl -ba dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java | sed -n '388,416p'\",\"max_output_tokens\":2000}));\n"
+    }
+  ],
+  "summary": {
+    "automatic_contexts_this_turn": 0,
+    "previous_automatic_contexts": 1,
+    "explicit_read_operations": 1,
+    "complete_guides_observed_in_tool_outputs": [
+      "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/AGENTS.md",
+      "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/AGENTS.md",
+      "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/strategy/AGENTS.md",
+      "data/dragon-rider/dragon-rider-store-willow-ledger/AGENTS.md",
+      "data/dragon-rider/dragon-rider-store-willow-ledger/src/AGENTS.md",
+      "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/AGENTS.md",
+      "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/AGENTS.md",
+      "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/AGENTS.md",
+      "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/AGENTS.md",
+      "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/AGENTS.md",
+      "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AGENTS.md"
+    ]
+  },
+  "provenance": {
+    "owned_rollout_path": "/home/myroslav/.codex/sessions/2026/12/04/rollout-2026-12-04T05-29-42-01a23f50-b03e-7fd1-99c9-c6fb54f556fd.jsonl",
+    "source_line_numbers_preserved": true,
+    "matching": "Exact complete generated-guide text in runtime contexts/tool outputs, plus observed explicit shell read commands. Guide paths and SHA-256 hashes are tied to the pre-answer manifest."
+  },
+  "limitations": [
+    "An observed automatic context is not evidence that every descendant guide was automatically loaded.",
+    "Previously observed automatic context is reported as prior context, not a new loading event.",
+    "The audit records accessible instructions and actual reads; it does not infer the model's internal reliance or evaluate answer quality."
+  ]
+}

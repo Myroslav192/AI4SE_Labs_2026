@@ -1,0 +1,18 @@
+{
+  "session_key": "task3-answering",
+  "thread_id": "01a23f50-b03e-7fd1-99c9-c6fb54f556fd",
+  "session_id": "01a23f50-b03e-7fd1-99c9-c6fb54f556fd",
+  "requested_model": "gpt-6.1-sol",
+  "requested_reasoning_effort": "high",
+  "cumulative_usage": {
+    "input_tokens": 1213546,
+    "cached_input_tokens": 1113600,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 7631,
+    "reasoning_output_tokens": 1379,
+    "total_tokens": 1221177
+  },
+  "pending_turn": false,
+  "last_turn_id": "01a23f55-588a-7bf3-be88-47b22dd7c125",
+  "calibration_archived": null
+}

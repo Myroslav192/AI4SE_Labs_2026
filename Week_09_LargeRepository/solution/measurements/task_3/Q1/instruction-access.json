@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q1",
+  "thread_id": "01a23f50-b03e-7fd1-99c9-c6fb54f556fd",
+  "turn_id": "01a23f50-b09a-7a90-96bb-968ebc27ea50",
+  "working_directory": "/home/myroslav/projects/SEwAI/Labs/Week_09_LargeRepository/data/dragon-rider",
+  "automatic_loading_observed_this_turn": [
+    {
+      "source_line": 8,
+      "timestamp": "2026-12-04T04:29:44.073Z",
+      "turn_id": "01a23f50-b09a-7a90-96bb-968ebc27ea50",
+      "role": "user",
+      "context_sha256": "ea9d18e61ff89bab550f054aa9099c755c6e20077e705d8ca2bcf798f8679b4c",
+      "guides": [
+        {
+          "path": "data/dragon-rider/AGENTS.md",
+          "sha256": "fc743872f2145e3578d6ee80675af3cfb06f4d0a97598e3deb438918d73706d3"
+        }
+      ],
+      "heading_paths": [
+        "/home/myroslav/projects/SEwAI/Labs/Week_09_LargeRepository/data/dragon-rider"
+      ],
+      "observation": "Runtime-supplied instruction context is visible in the rollout, distinct from an agent-issued file-read command."
+    }
+  ],
+  "previously_observed_automatic_context_in_same_thread": [],
+  "explicit_file_reads": [
+    {
+      "source_line": 23,
+      "output_source_line": 27,
+      "call_id": "call_cb33580cbdb44ce1bdc6b13d1a62bf83",
+      "commands": [
+        "cat AGENTS.md"
+      ],
+      "observed_complete_guides": [
+        {
+          "path": "data/dragon-rider/AGENTS.md",
+          "sha256": "fc743872f2145e3578d6ee80675af3cfb06f4d0a97598e3deb438918d73706d3"
+        }
+      ],
+      "output_sha256": "630c167cd80be5f572989fe888925964cac00c7c55e1e014e4b1d8c37bcda070",
+      "classification": "explicit_file_read_command",
+      "limitation": null
+    },
+    {
+      "source_line": 29,
+      "output_source_line": 33,
+      "call_id": "call_40e6b7a5d8a0432ea707f3e4b8f2aff6",
+      "commands": [
+        "cat dragon-rider-web/AGENTS.md dragon-rider-web/src/AGENTS.md dragon-rider-web/src/main/AGENTS.md dragon-rider-web/src/main/java/AGENTS.md dragon-rider-web/src/main/java/org/AGENTS.md dragon-rider-web/src/main/java/org/dragonrider/AGENTS.md dragon-rider-web/src/main/java/org/dragonrider/web/AGENTS.md dragon-rider-web/src/main/java/org/dragonrider/web/embedded/AGENTS.md"
+      ],
+      "observed_complete_guides": [
+        {
+          "path": "data/dragon-rider/dragon-rider-web/AGENTS.md",
+          "sha256": "83dc4934107b87236b68c9456424a46533ca1a47e66181db65fb66bb5608fa0d"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-web/src/AGENTS.md",
+          "sha256": "919635aa76a65c72701b6ae466d11f0469f32cf8668ac25623e7a8bc7f4ba4dc"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-web/src/main/AGENTS.md",
+          "sha256": "bb8de323fa151fd2cec153a8b6ae2b5dc84e879de9c56df347d1eed8a5be9586"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-web/src/main/java/AGENTS.md",
+          "sha256": "b1321d8aa2cc38ad514174c81baf6ff40a273a7ecabedfbb092729884fd8092e"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-web/src/main/java/org/AGENTS.md",
+          "sha256": "d7e03e0ef98b08bf64c472d054ff52693a29b9c4c5004c47d97adae8383d99bb"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/AGENTS.md",
+          "sha256": "38916da823b6b42d2c675432be160403f0914c8e55970d0cbd8ab496f3aa36ee"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/AGENTS.md",
+          "sha256": "329cff1d23a066fec253ece2b4d322ae64aa9945594a357f00c9bd524eb8a0a9"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/AGENTS.md",
+          "sha256": "c0860e9ea3f126ceefa53b02b4c132c84e59da6a671adf1fa4eaec10c5d0ff67"
+        }
+      ],
+      "output_sha256": "8e3e9d241a5256191977989b6dab93f62c5d86dfe7a3ab0d01e65a2b8feca022",
+      "classification": "explicit_file_read_command",
+      "limitation": null
+    },
+    {
+      "source_line": 46,
+      "output_source_line": 51,
+      "call_id": "call_946b92a5495244b48626f9137aaf6210",
+      "commands": [
+        "cat dragon-rider-core/AGENTS.md dragon-rider-core/src/AGENTS.md dragon-rider-core/src/main/AGENTS.md dragon-rider-core/src/main/java/AGENTS.md dragon-rider-core/src/main/java/org/AGENTS.md dragon-rider-core/src/main/java/org/dragonrider/AGENTS.md dragon-rider-core/src/main/java/org/dragonrider/web/AGENTS.md"
+      ],
+      "observed_complete_guides": [
+        {
+          "path": "data/dragon-rider/dragon-rider-core/AGENTS.md",
+          "sha256": "b731cc47e6f294d7cdbef83bd6ad92a7818cfbca43d266aec681812d3c32bb35"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-core/src/AGENTS.md",
+          "sha256": "eb7f9664843eaafdd7bf82dbb79a49e1d43961ab89515aed4d883ccf35a329ab"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-core/src/main/AGENTS.md",
+          "sha256": "94a949cc0c70ffc07f2b9f2e706e799f3bc79d87b67773aa2820d2ab45e7ff45"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-core/src/main/java/AGENTS.md",
+          "sha256": "d42de355d19d839b449db954eb0a7b82adc51eaf8055a9d65b7b8288fea84b8b"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-core/src/main/java/org/AGENTS.md",
+          "sha256": "5bf97175add9cd3cd328c904fda2c5f386888469861fa3a9b8ad93336388d878"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/AGENTS.md",
+          "sha256": "55f3df160332cf7d27d2cc29135e916a6e940973e720f2bd9e2fb3a2da28812b"
+        },
+        {
+          "path": "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/AGENTS.md",
+          "sha256": "60f435a29c30c494366a2c79efe0eb5e85dd6b74da1176d3a28e45b6d4a8c5f5"
+        }
+      ],
+      "output_sha256": "df97f90675a41f076156e3391495dce6a6d2284dea4f10a3fa0ad370df4eddec",
+      "classification": "explicit_file_read_command",
+      "limitation": null
+    }
+  ],
+  "tool_operations_mentioning_instructions": [
+    {
+      "source_line": 16,
+      "call_id": "call_ab0c04b7b81a414ba166deccb70b24a3",
+      "commands": [
+        "pwd; rg --files -g 'AGENTS.md' -g '*HeraldServlet*' -g '*RuneProvider*' -g '*Spring*' -g '*DragonRider*' -g '!data/answers/**'"
+      ],
+      "full_guide_text_matches": [],
+      "note": "A filename-discovery command or exclusion pattern mentioning AGENTS.md is not by itself evidence of a content read."
+    },
+    {
+      "source_line": 23,
+      "call_id": "call_cb33580cbdb44ce1bdc6b13d1a62bf83",
+      "commands": [
+        "cat AGENTS.md",
+        "rg --files dragon-rider-web dragon-rider-rune-ward -g '*HeraldServlet*' -g '*RuneProvider*' -g 'AGENTS.md'"
+      ],
+      "full_guide_text_matches": [
+        "data/dragon-rider/AGENTS.md"
+      ],
+      "note": "A filename-discovery command or exclusion pattern mentioning AGENTS.md is not by itself evidence of a content read."
+    },
+    {
+      "source_line": 29,
+      "call_id": "call_40e6b7a5d8a0432ea707f3e4b8f2aff6",
+      "commands": [
+        "cat dragon-rider-web/AGENTS.md dragon-rider-web/src/AGENTS.md dragon-rider-web/src/main/AGENTS.md dragon-rider-web/src/main/java/AGENTS.md dragon-rider-web/src/main/java/org/AGENTS.md dragon-rider-web/src/main/java/org/dragonrider/AGENTS.md dragon-rider-web/src/main/java/org/dragonrider/web/AGENTS.md dragon-rider-web/src/main/java/org/dragonrider/web/embedded/AGENTS.md",
+        "rg -n 'RuneProvider|runeprovider|Spring.*Provider|HeraldServlet|WebApplicationContext' dragon-rider-web dragon-rider-rune-ward -g '!AGENTS.md'"
+      ],
+      "full_guide_text_matches": [
+        "data/dragon-rider/dragon-rider-web/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/java/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/java/org/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/AGENTS.md"
+      ],
+      "note": "A filename-discovery command or exclusion pattern mentioning AGENTS.md is not by itself evidence of a content read."
+    },
+    {
+      "source_line": 37,
+      "call_id": "call_a1ad2050629649a7878a91d15a2b0bd2",
+      "commands": [
+        "nl -ba dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java | sed -n '75,155p'",
+        "nl -ba dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java | sed -n '85,175p'",
+        "rg -n 'interface RuneProvider|class .*RuneProvider|SpringRuneProvider|Spring.*RuneProvider|SpringBeanAutowiringSupport|ApplicationContextAware|implements RuneProvider' -g '*.java' -g '*.xml' -g '*.md' -g '!data/answers/**' -g '!AGENTS.md'"
+      ],
+      "full_guide_text_matches": [],
+      "note": "A filename-discovery command or exclusion pattern mentioning AGENTS.md is not by itself evidence of a content read."
+    },
+    {
+      "source_line": 46,
+      "call_id": "call_946b92a5495244b48626f9137aaf6210",
+      "commands": [
+        "rg -n 'Spring|spring|setDragonRider|getDragonRider' dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java dragon-rider-web/README* dragon-rider-web/pom.xml",
+        "rg -n 'runeprovider|HeraldServlet|SpringBeanAutowiringSupport|WebApplicationContextUtils|ServletRegistrationBean|ServletWrappingController' -g '!AGENTS.md' -g '!data/answers/**' -g '!*.js' -g '!*.css'",
+        "cat dragon-rider-core/AGENTS.md dragon-rider-core/src/AGENTS.md dragon-rider-core/src/main/AGENTS.md dragon-rider-core/src/main/java/AGENTS.md dragon-rider-core/src/main/java/org/AGENTS.md dragon-rider-core/src/main/java/org/dragonrider/AGENTS.md dragon-rider-core/src/main/java/org/dragonrider/web/AGENTS.md"
+      ],
+      "full_guide_text_matches": [
+        "data/dragon-rider/dragon-rider-core/AGENTS.md",
+        "data/dragon-rider/dragon-rider-core/src/AGENTS.md",
+        "data/dragon-rider/dragon-rider-core/src/main/AGENTS.md",
+        "data/dragon-rider/dragon-rider-core/src/main/java/AGENTS.md",
+        "data/dragon-rider/dragon-rider-core/src/main/java/org/AGENTS.md",
+        "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/AGENTS.md",
+        "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/AGENTS.md"
+      ],
+      "note": "A filename-discovery command or exclusion pattern mentioning AGENTS.md is not by itself evidence of a content read."
+    }
+  ],
+  "executed_tool_inputs": [
+    {
+      "source_line": 16,
+      "name": "exec",
+      "call_id": "call_ab0c04b7b81a414ba166deccb70b24a3",
+      "code": "text(await tools.exec_command({cmd:\"pwd; rg --files -g 'AGENTS.md' -g '*HeraldServlet*' -g '*RuneProvider*' -g '*Spring*' -g '*DragonRider*' -g '!data/answers/**'\",\"max_output_tokens\":6000}));\n"
+    },
+    {
+      "source_line": 23,
+      "name": "exec",
+      "call_id": "call_cb33580cbdb44ce1bdc6b13d1a62bf83",
+      "code": "const r = await Promise.allSettled([\ntools.exec_command({cmd:\"cat AGENTS.md\",\"max_output_tokens\":4000}),\ntools.exec_command({cmd:\"rg --files dragon-rider-web dragon-rider-rune-ward -g '*HeraldServlet*' -g '*RuneProvider*' -g 'AGENTS.md'\",\"max_output_tokens\":5000})\n]); r.forEach(text);\n"
+    },
+    {
+      "source_line": 29,
+      "name": "exec",
+      "call_id": "call_40e6b7a5d8a0432ea707f3e4b8f2aff6",
+      "code": "text(await tools.exec_command({cmd:\"cat dragon-rider-web/AGENTS.md dragon-rider-web/src/AGENTS.md dragon-rider-web/src/main/AGENTS.md dragon-rider-web/src/main/java/AGENTS.md dragon-rider-web/src/main/java/org/AGENTS.md dragon-rider-web/src/main/java/org/dragonrider/AGENTS.md dragon-rider-web/src/main/java/org/dragonrider/web/AGENTS.md dragon-rider-web/src/main/java/org/dragonrider/web/embedded/AGENTS.md\",\"max_output_tokens\":6000}));\ntext(await tools.exec_command({cmd:\"rg -n 'RuneProvider|runeprovider|Spring.*Provider|HeraldServlet|WebApplicationContext' dragon-rider-web dragon-rider-rune-ward -g '!AGENTS.md'\",\"max_output_tokens\":7000}));\n"
+    },
+    {
+      "source_line": 37,
+      "name": "exec",
+      "call_id": "call_a1ad2050629649a7878a91d15a2b0bd2",
+      "code": "const r=await Promise.allSettled([\ntools.exec_command({cmd:\"nl -ba dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java | sed -n '75,155p'\",\"max_output_tokens\":4000}),\ntools.exec_command({cmd:\"nl -ba dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java | sed -n '85,175p'\",\"max_output_tokens\":4000}),\ntools.exec_command({cmd:\"rg -n 'interface RuneProvider|class .*RuneProvider|SpringRuneProvider|Spring.*RuneProvider|SpringBeanAutowiringSupport|ApplicationContextAware|implements RuneProvider' -g '*.java' -g '*.xml' -g '*.md' -g '!data/answers/**' -g '!AGENTS.md'\",\"max_output_tokens\":6000})\n]);r.forEach(text);\n"
+    },
+    {
+      "source_line": 46,
+      "name": "exec",
+      "call_id": "call_946b92a5495244b48626f9137aaf6210",
+      "code": "text(await tools.exec_command({cmd:\"rg -n 'Spring|spring|setDragonRider|getDragonRider' dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java dragon-rider-web/README* dragon-rider-web/pom.xml\",\"max_output_tokens\":4000}));\ntext(await tools.exec_command({cmd:\"rg -n 'runeprovider|HeraldServlet|SpringBeanAutowiringSupport|WebApplicationContextUtils|ServletRegistrationBean|ServletWrappingController' -g '!AGENTS.md' -g '!data/answers/**' -g '!*.js' -g '!*.css'\",\"max_output_tokens\":6000}));\ntext(await tools.exec_command({cmd:\"cat dragon-rider-core/AGENTS.md dragon-rider-core/src/AGENTS.md dragon-rider-core/src/main/AGENTS.md dragon-rider-core/src/main/java/AGENTS.md dragon-rider-core/src/main/java/org/AGENTS.md dragon-rider-core/src/main/java/org/dragonrider/AGENTS.md dragon-rider-core/src/main/java/org/dragonrider/web/AGENTS.md\",\"max_output_tokens\":4000}));\n"
+    },
+    {
+      "source_line": 55,
+      "name": "exec",
+      "call_id": "call_3bff81c8a7ad4bed8a715592f3d63a40",
+      "code": "const r=await Promise.allSettled([\ntools.exec_command({cmd:\"nl -ba dragon-rider-core/src/main/java/org/dragonrider/web/RuneProvider.java | sed -n '20,65p'\",\"max_output_tokens\":2000}),\ntools.exec_command({cmd:\"nl -ba dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java | sed -n '370,402p'\",\"max_output_tokens\":2000}),\ntools.exec_command({cmd:\"nl -ba dragon-rider-web/pom.xml | sed -n '40,115p'\",\"max_output_tokens\":3000})\n]);r.forEach(text);\n"
+    }
+  ],
+  "summary": {
+    "automatic_contexts_this_turn": 1,
+    "previous_automatic_contexts": 0,
+    "explicit_read_operations": 3,
+    "complete_guides_observed_in_tool_outputs": [
+      "data/dragon-rider/AGENTS.md",
+      "data/dragon-rider/dragon-rider-web/AGENTS.md",
+      "data/dragon-rider/dragon-rider-web/src/AGENTS.md",
+      "data/dragon-rider/dragon-rider-web/src/main/AGENTS.md",
+      "data/dragon-rider/dragon-rider-web/src/main/java/AGENTS.md",
+      "data/dragon-rider/dragon-rider-web/src/main/java/org/AGENTS.md",
+      "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/AGENTS.md",
+      "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/AGENTS.md",
+      "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/AGENTS.md",
+      "data/dragon-rider/dragon-rider-core/AGENTS.md",
+      "data/dragon-rider/dragon-rider-core/src/AGENTS.md",
+      "data/dragon-rider/dragon-rider-core/src/main/AGENTS.md",
+      "data/dragon-rider/dragon-rider-core/src/main/java/AGENTS.md",
+      "data/dragon-rider/dragon-rider-core/src/main/java/org/AGENTS.md",
+      "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/AGENTS.md",
+      "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/AGENTS.md"
+    ]
+  },
+  "provenance": {
+    "owned_rollout_path": "/home/myroslav/.codex/sessions/2026/12/04/rollout-2026-12-04T05-29-42-01a23f50-b03e-7fd1-99c9-c6fb54f556fd.jsonl",
+    "source_line_numbers_preserved": true,
+    "matching": "Exact complete generated-guide text in runtime contexts/tool outputs, plus observed explicit shell read commands. Guide paths and SHA-256 hashes are tied to the pre-answer manifest."
+  },
+  "limitations": [
+    "An observed automatic context is not evidence that every descendant guide was automatically loaded.",
+    "Previously observed automatic context is reported as prior context, not a new loading event.",
+    "The audit records accessible instructions and actual reads; it does not infer the model's internal reliance or evaluate answer quality."
+  ]
+}

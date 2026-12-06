@@ -1,0 +1,27 @@
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import assert from 'node:assert/strict';
+import {reconcileUsage} from '../../lib/usage.mjs';
+const q=process.argv[2];if(!/^Q[1-4]$/.test(q))throw Error('Use one Q1-Q4 ID.');
+const base=path.resolve('solution/measurements/task_4'),read=p=>JSON.parse(fs.readFileSync(p,'utf8')),sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+const before=read(path.join(base,'before.json')),r=read(path.join(base,q,'result.json')),d=read(path.join(base,q,'dispatch.json')),all=read('solution/results.json'),state=read('solution/state/task4-answering.json');
+const question=all.questions.find(x=>x.question_id===q);
+const instruction=fs.readFileSync(path.join(base,'search-instruction.txt'),'utf8');
+const expected=`Please answer this repository question accurately, with source references.\n\n${instruction}Question ID: ${q}\n${question.source_html}`;
+assert.equal(r.status,'completed');assert.deepEqual(r.failures,[]);assert.equal(d.dispatch_attempt,1);assert.equal(r.measurement_provenance.dispatch_attempts,1);
+assert.equal(r.prompt,expected);assert.equal(d.prompt,expected);assert.equal(d.prompt_sha256,sha(expected));assert.equal(sha(question.source_html),question.source_html_sha256);
+assert.equal(sha(fs.readFileSync('data/questions.csv')),all.questions_source.sha256);
+assert.ok(r.answer?.trim());assert.ok(r.agent_messages.length);assert.equal(r.answer_language,'en');assert.ok(Array.isArray(r.source_references));
+assert.equal(r.actual_settings.model,before.planned_settings.model);assert.equal(r.actual_settings.reasoning_effort,before.planned_settings.reasoning_effort);assert.equal(r.actual_settings.provider,'openai');
+assert.ok(r.actual_settings.provenance.length);for(const c of r.actual_settings.provenance){assert.equal(c.model,before.planned_settings.model);assert.equal(c.reasoning_effort,before.planned_settings.reasoning_effort);}
+for(const p of before.prior_threads)assert.notEqual(r.thread_id,p.thread_id);assert.equal(r.thread_id,state.thread_id);assert.equal(state.pending_turn,false);assert.equal(state.last_turn_id,r.turn_id);
+if(q!=='Q1')assert.equal(r.thread_id,read(path.join(base,'Q1/result.json')).thread_id);
+const telemetry=fs.readFileSync(path.join(base,q,'telemetry.jsonl'),'utf8');assert.equal(sha(telemetry),r.measurement_provenance.telemetry_sha256);
+const entries=telemetry.trim().split('\n').map(s=>JSON.parse(s)),records=entries.filter(e=>e.type==='token_usage_record');
+const session=entries.find(e=>e.type==='session_meta');assert.equal(session.cwd,before.repository_root);
+const usage=reconcileUsage(records,{threadId:r.thread_id,turnId:r.turn_id,finalTurnTotal:records.at(-1)?.turn_token_usage});assert.equal(usage.status,'reconciled');assert.deepEqual(usage.question_total,r.usage.question_total);
+assert.equal(r.timing.response_latency_seconds,Number(BigInt(r.timing.completion_monotonic_ns)-BigInt(r.timing.dispatch_monotonic_ns))/1e9);assert.ok(r.timing.response_latency_seconds>0);
+const manifest=read(path.join(base,q,'instruction-manifest.json'));assert.deepEqual(manifest,before.instruction_manifest);
+for(const f of before.protected_solution_files)assert.equal(sha(fs.readFileSync(path.join('solution',f.path))),f.sha256,f.path);
+for(let i=0;i<3;i++)assert.equal(sha(JSON.stringify(all.setups[i])),before.prior_setup_hashes[i].sha256);
+const stored=all.setups.find(s=>s.setup_id==='task_4').results.find(x=>x.question_id===q);for(const k of ['answer','prompt','thread_id','turn_id','usage','timing','source_references','measurement_provenance'])assert.deepEqual(stored[k],r[k]);
+const report={schema_version:'1.0',verified_at_utc:new Date().toISOString(),status:'passed',question_id:q,thread_id:r.thread_id,turn_id:r.turn_id,checks:'Completed single turn; exact polite/original prompt; actual settings and cwd; fresh/shared thread; reconciled tokens and monotonic latency; identical instruction manifest; preserved Tasks 1-3 and generation evidence; complete captured answer and results.json fields. No answer-quality evaluation.',usage:usage.question_total,response_latency_seconds:r.timing.response_latency_seconds,turn_duration_ms:r.timing.turn_duration_ms,answer_sha256:sha(r.answer),source_reference_count:r.source_references.length};
+fs.writeFileSync(path.join(base,q,'checkpoint.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));

@@ -1,0 +1,2 @@
+Explicitly formulate and execute targeted grep or ripgrep (rg) commands to locate information relevant to this question. Use the hierarchical AGENTS.md documentation to choose focused symbols, filename filters, and module or file scopes. Avoid broad repository browsing and recursive inventories. After these searches, you may read relevant source excerpts and the applicable AGENTS.md files.
+

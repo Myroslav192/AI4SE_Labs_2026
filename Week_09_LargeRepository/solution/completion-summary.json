@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "stage": "assignment_complete",
+  "all_five_tasks_complete": true,
+  "tasks": [
+    {
+      "task_id": "task_1",
+      "status": "completed",
+      "completed_questions": 4,
+      "results_file": "solution/results.json",
+      "measurement_directory": "solution/measurements/task_1",
+      "historical_verification": "solution/measurements/task_1/verification.json"
+    },
+    {
+      "task_id": "task_2",
+      "status": "completed",
+      "completed_questions": 4,
+      "results_file": "solution/results.json",
+      "measurement_directory": "solution/measurements/task_2",
+      "historical_verification": "solution/measurements/task_2/verification.json"
+    },
+    {
+      "task_id": "task_3",
+      "status": "completed",
+      "completed_questions": 4,
+      "results_file": "solution/results.json",
+      "measurement_directory": "solution/measurements/task_3",
+      "historical_verification": "solution/measurements/task_3/verification.json"
+    },
+    {
+      "task_id": "task_4",
+      "status": "completed",
+      "completed_questions": 4,
+      "results_file": "solution/results.json",
+      "measurement_directory": "solution/measurements/task_4",
+      "historical_verification": "solution/measurements/task_4/verification.json"
+    },
+    {
+      "task_id": "task_5",
+      "status": "completed",
+      "approved_ratings": 16,
+      "ratings_file": "solution/ratings.json",
+      "comparison_file": "solution/comparison-report.txt",
+      "evaluation_provenance": {
+        "method": "student_approved_after_ai_assisted_review",
+        "statement": "The student reviewed and approved these scores and corresponding justifications following an AI-assisted review. They are not independently generated human ratings.",
+        "approval_source": "Explicit student approval supplied in the final Task 5 instruction in this conversation.",
+        "approval_date": "2026-12-06",
+        "approval_timezone": "Europe/Budapest"
+      }
+    }
+  ],
+  "instruction_files": 552,
+  "original_repository_files": 955,
+  "comparison_summary": "solution/comparison-summary.json",
+  "current_verification": "solution/verification-report.json",
+  "final_audit_command": "node solution/audit-submission.mjs",
+  "historical_evidence_note": "Preparation and phase-specific reports describe their recorded stage. They are intentionally preserved, including initial failures; current completion status is provided here and in the final verification report.",
+  "remaining_blockers": [],
+  "measurement_limitation": "Provider-only inference time is unavailable. Actual response latency and backend turn durations exist for all 16 questions; the approved proxy is documented."
+}

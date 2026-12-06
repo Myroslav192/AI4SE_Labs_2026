@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "before_sha256": "101fe1d4160ecd390a6a7cc34a9239459b7793464cdc0d3f2d63e17d4ba054ce",
+  "task4_sha256": "9a1a5189563ecc1faa6ba30df8439b13236d741d544749adae73ae4019a453d0",
+  "changed_lines": [
+    {
+      "line": 175,
+      "before": "      ? 'Explicitly form and execute rg/grep (or equivalent search) commands to obtain the information needed, using the hierarchical AGENTS.md files and source code.\\n\\n' : '';",
+      "after": "      ? 'Explicitly formulate and execute targeted grep or ripgrep (rg) commands to locate information relevant to this question. Use the hierarchical AGENTS.md documentation to choose focused symbols, filename filters, and module or file scopes. Avoid broad repository browsing and recursive inventories. After these searches, you may read relevant source excerpts and the applicable AGENTS.md files.\\n\\n' : '';"
+    }
+  ],
+  "measurement_logic_unchanged": true,
+  "conclusion": "Only the authorized Task 4 search-instruction text changed. The polite prefix, questions, settings, dispatch, clocks, aggregation and all other source lines are identical."
+}

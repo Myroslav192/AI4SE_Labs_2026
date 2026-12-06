@@ -1,0 +1,20 @@
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
+const base=path.resolve('solution/measurements/task_3');
+const root=path.resolve('data/dragon-rider');
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const sha=data=>crypto.createHash('sha256').update(data).digest('hex');
+function inventory(dir){const directories=[],files=[];function walk(p){directories.push(path.relative(dir,p)||'.');for(const e of fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){const f=path.join(p,e.name);if(e.isDirectory())walk(f);else{if(!e.isFile())throw Error('Nonregular entry '+f);files.push({path:path.relative(dir,f),sha256:sha(fs.readFileSync(f)),bytes:fs.statSync(f).size});}}}walk(dir);return{directories,files};}
+if(fs.existsSync('solution/state/task3-answering.json'))throw Error('Task 3 answering state already exists; recover rather than redispatch.');
+const results=read('solution/results.json');
+if(!results.setups.slice(0,2).every(s=>s.results.every(r=>r.status==='completed')))throw Error('Tasks 1 and 2 must be complete.');
+if(!results.setups.slice(2).every(s=>s.results.every(r=>r.status==='not_run')))throw Error('Later experiment already started.');
+const generation=read('solution/generation/result.json');
+const repository=inventory(root);
+const instructions=repository.files.filter(f=>path.basename(f.path)==='AGENTS.md').map(f=>({path:'data/dragon-rider/'+f.path,sha256:f.sha256})).sort((a,b)=>a.path.localeCompare(b.path));
+if(JSON.stringify(instructions)!==JSON.stringify(generation.generated_instruction_manifest))throw Error('Generated instruction manifest mismatch.');
+const solution=inventory(path.resolve('solution'));
+const protectedFiles=solution.files.filter(f=>!f.path.startsWith('measurements/task_3/')&&f.path!=='results.json');
+const baseline=read('solution/state/baseline.json');
+const record={schema_version:'1.0',captured_at_utc:new Date().toISOString(),repository_root:root,repository,instruction_manifest:instructions,protected_solution_files:protectedFiles,task_1_2_setup_snapshots:results.setups.slice(0,2),task_1_2_setup_hashes:results.setups.slice(0,2).map(s=>({setup_id:s.setup_id,sha256:sha(JSON.stringify(s))})),task_4_setup_sha256:sha(JSON.stringify(results.setups[3])),baseline_thread_id:baseline.thread_id,generation_thread_id:generation.thread_id,original_results_sha256:sha(fs.readFileSync('solution/results.json')),planned_settings:{model:'gpt-6.1-sol',reasoning_effort:'high',cwd:root,method:'Existing unchanged solution/collect.mjs and its Codex app-server stdio measurement method'},scope:'Preserve every repository file, all preexisting solution evidence except the intentional Task 3 addition to results.json, and exact Tasks 1/2 setup subtrees. Hashing does not evaluate answer quality or inspect reference screenshots.'};
+fs.writeFileSync(path.join(base,'before.json'),JSON.stringify(record,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({repository_files:repository.files.length,original_directories:repository.directories.length,instructions:instructions.length,protected_solution_files:protectedFiles.length,baseline_thread_id:baseline.thread_id,generation_thread_id:generation.thread_id,prior_settings:results.setups.slice(0,2).flatMap(s=>s.results.map(r=>({setup:s.setup_id,question:r.question_id,model:r.actual_settings.model,effort:r.actual_settings.reasoning_effort})))},null,2));

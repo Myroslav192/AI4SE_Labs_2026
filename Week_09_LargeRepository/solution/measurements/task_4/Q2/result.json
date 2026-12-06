@@ -1,0 +1,456 @@
+{
+  "schema_version": "1.1",
+  "purpose": "experimental_answer",
+  "status": "completed",
+  "failures": [],
+  "setup_id": "task_4",
+  "question_id": "Q2",
+  "session_key": "task4-answering",
+  "session_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+  "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+  "turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+  "root_turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+  "prompt": "Please answer this repository question accurately, with source references.\n\nExplicitly formulate and execute targeted grep or ripgrep (rg) commands to locate information relevant to this question. Use the hierarchical AGENTS.md documentation to choose focused symbols, filename filters, and module or file scopes. Avoid broad repository browsing and recursive inventories. After these searches, you may read relevant source excerpts and the applicable AGENTS.md files.\n\nQuestion ID: Q2\n<p>Currently we are DRAGONRIDER toggle framework for our Spring based application, where we are using Spring JDBC store (TreasuryLedger). Problem is currently we have multiple applications deployed on an enviroment like DEV,UAT etc., the features that are created on enabled or disabled for all the applications in an environment. Now i want to enable/disable feature per application like the feature \"TestFeature\" should be ON for App1, and OFF for app2 in DEV enviroment. Any suggestions on how to implement this is really helpful</p>\n\t",
+  "answer": "Yes—either **evaluate the shared feature using an application ID**, or give each application its own feature records.\n\nYour current behavior is expected: the JDBC schema identifies a feature solely by `FEAT_UID`, and enable/disable updates filter only by that ID. There is no application column. See [`JdbcQueryBuilder.sqlCreateTableFeatures():163` and `enableFeature():311`](dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java#L163).\n\nFor a shared `TestFeature`, the existing `ClientFilterStrategy` can implement an application allowlist. Despite its hostname-oriented naming, it compares a supplied string against `grantedClients`, so application names work as values. See [`ClientFilterStrategy.init():77` and `evaluate():87`](dragon-rider-core/src/main/java/org/dragonrider/strategy/ClientFilterStrategy.java#L77).\n\nConfigure the feature once in your DEV store:\n\n```java\nimport org.dragonrider.core.Feature;\nimport org.dragonrider.strategy.ClientFilterStrategy;\n\nFeature feature = new Feature(\"TestFeature\", true);\nfeature.setToggleDoctrine(new ClientFilterStrategy(\"App1\"));\ndragonRider.getRelicVault().create(feature); // For a new feature\n```\n\n`TreasuryLedger` persists the strategy class and its initialization parameters; see [`TreasuryLedger.createCoreFeature():160`](dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java#L160).\n\nThen each application supplies its configured identity when checking:\n\n```java\nimport org.dragonrider.core.ToggleContext;\n\nToggleContext context = new ToggleContext();\ncontext.putString(\"clientHostName\", applicationId); // \"App1\" or \"App2\"\n\nboolean enabled = dragonRider.check(\"TestFeature\", context);\n```\n\nWith `grantedClients=App1`, App1 passes and App2 fails. Every check using this strategy must supply `clientHostName`; otherwise it throws an exception. Also, keep the feature’s stored enabled flag **true**: [`DragonRider.check():175`](dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java#L175) evaluates the strategy only after the enabled flag and any authorization checks pass. Disabling that flag switches it off for everyone.\n\nIf you instead want **independent administrative switches**, use IDs such as `App1.TestFeature` and `App2.TestFeature`. Alternatively, retain the same ID in separate tables: [`JdbcQueryBuilder(String prefix, String suffix):77`](dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java#L77) supports application-specific table names, and [`TreasuryLedger.setQueryBuilder():462`](dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java#L462) accepts that configuration. These approaches isolate stored state rather than deriving application-specific results from one shared flag.",
+  "answer_language": "en",
+  "agent_messages": [
+    {
+      "id": "msg_0eeee3028fe596da016b1247a9cba487d29f4b8a714492d33a",
+      "text": "I’ll check how the Spring JDBC store identifies features, then look for strategies that can vary a feature’s state by application.",
+      "phase": "commentary",
+      "turn_id": "01a23f67-dfdb-7930-a535-78732943cf85"
+    },
+    {
+      "id": "msg_0eeee3028fe596da016b1247cd2a3c87d2a4b58b7c63e48626",
+      "text": "The JDBC store keys each feature by `FEAT_UID`, so applications sharing its tables also share the enabled flag. The core supports an additional strategy check, which can use an application ID supplied at runtime. I’m checking that API and the table-isolation option.",
+      "phase": "commentary",
+      "turn_id": "01a23f67-dfdb-7930-a535-78732943cf85"
+    },
+    {
+      "id": "msg_0eeee3028fe596da016b1247dd945887d2a7af3a65fae3eacd",
+      "text": "Yes—either **evaluate the shared feature using an application ID**, or give each application its own feature records.\n\nYour current behavior is expected: the JDBC schema identifies a feature solely by `FEAT_UID`, and enable/disable updates filter only by that ID. There is no application column. See [`JdbcQueryBuilder.sqlCreateTableFeatures():163` and `enableFeature():311`](dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java#L163).\n\nFor a shared `TestFeature`, the existing `ClientFilterStrategy` can implement an application allowlist. Despite its hostname-oriented naming, it compares a supplied string against `grantedClients`, so application names work as values. See [`ClientFilterStrategy.init():77` and `evaluate():87`](dragon-rider-core/src/main/java/org/dragonrider/strategy/ClientFilterStrategy.java#L77).\n\nConfigure the feature once in your DEV store:\n\n```java\nimport org.dragonrider.core.Feature;\nimport org.dragonrider.strategy.ClientFilterStrategy;\n\nFeature feature = new Feature(\"TestFeature\", true);\nfeature.setToggleDoctrine(new ClientFilterStrategy(\"App1\"));\ndragonRider.getRelicVault().create(feature); // For a new feature\n```\n\n`TreasuryLedger` persists the strategy class and its initialization parameters; see [`TreasuryLedger.createCoreFeature():160`](dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java#L160).\n\nThen each application supplies its configured identity when checking:\n\n```java\nimport org.dragonrider.core.ToggleContext;\n\nToggleContext context = new ToggleContext();\ncontext.putString(\"clientHostName\", applicationId); // \"App1\" or \"App2\"\n\nboolean enabled = dragonRider.check(\"TestFeature\", context);\n```\n\nWith `grantedClients=App1`, App1 passes and App2 fails. Every check using this strategy must supply `clientHostName`; otherwise it throws an exception. Also, keep the feature’s stored enabled flag **true**: [`DragonRider.check():175`](dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java#L175) evaluates the strategy only after the enabled flag and any authorization checks pass. Disabling that flag switches it off for everyone.\n\nIf you instead want **independent administrative switches**, use IDs such as `App1.TestFeature` and `App2.TestFeature`. Alternatively, retain the same ID in separate tables: [`JdbcQueryBuilder(String prefix, String suffix):77`](dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java#L77) supports application-specific table names, and [`TreasuryLedger.setQueryBuilder():462`](dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java#L462) accepts that configuration. These approaches isolate stored state rather than deriving application-specific results from one shared flag.",
+      "phase": "final_answer",
+      "turn_id": "01a23f67-dfdb-7930-a535-78732943cf85"
+    }
+  ],
+  "source_references": [
+    {
+      "reference": "enable/disable",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "dragon-rider-core/src/main/java/org/dragonrider/strategy/ClientFilterStrategy.java",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    }
+  ],
+  "expected_answer": null,
+  "calibration_answer_matches": null,
+  "requested_settings": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "provider": "openai"
+  },
+  "actual_settings": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "provider": "openai",
+    "service_tier": null,
+    "provenance": [
+      {
+        "source_line": 69,
+        "timestamp": "2026-12-04T04:55:03.269Z",
+        "type": "turn_context",
+        "turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "high"
+      }
+    ]
+  },
+  "usage": {
+    "status": "reconciled",
+    "deduplication_key": [
+      "thread_id",
+      "turn_id",
+      "response_id"
+    ],
+    "question_total": {
+      "input_tokens": 301457,
+      "cached_input_tokens": 285312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2684,
+      "reasoning_output_tokens": 365,
+      "total_tokens": 304141
+    },
+    "per_response": [
+      {
+        "source_line": 75,
+        "timestamp": "2026-12-04T04:55:09.316Z",
+        "type": "token_usage_record",
+        "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+        "root_turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+        "session_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "response_id": "resp_0eeee3028fe596da016b1247a78b9487d29d7eb8367d84d1c3",
+        "usage": {
+          "input_tokens": 35017,
+          "cached_input_tokens": 34048,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 187,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 35204
+        },
+        "turn_token_usage": {
+          "input_tokens": 35017,
+          "cached_input_tokens": 34048,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 187,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 35204
+        },
+        "thread_token_usage": {
+          "input_tokens": 186626,
+          "cached_input_tokens": 159616,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2407,
+          "reasoning_output_tokens": 412,
+          "total_tokens": 189033
+        }
+      },
+      {
+        "source_line": 83,
+        "timestamp": "2026-12-04T04:55:19.377Z",
+        "type": "token_usage_record",
+        "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+        "root_turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+        "session_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "response_id": "resp_0eeee3028fe596da016b1247adbb7487d29397f373a9f678b2",
+        "usage": {
+          "input_tokens": 36412,
+          "cached_input_tokens": 35072,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 374,
+          "reasoning_output_tokens": 48,
+          "total_tokens": 36786
+        },
+        "turn_token_usage": {
+          "input_tokens": 71429,
+          "cached_input_tokens": 69120,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 561,
+          "reasoning_output_tokens": 48,
+          "total_tokens": 71990
+        },
+        "thread_token_usage": {
+          "input_tokens": 223038,
+          "cached_input_tokens": 194688,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2781,
+          "reasoning_output_tokens": 460,
+          "total_tokens": 225819
+        }
+      },
+      {
+        "source_line": 90,
+        "timestamp": "2026-12-04T04:55:28.183Z",
+        "type": "token_usage_record",
+        "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+        "root_turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+        "session_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "response_id": "resp_0eeee3028fe596da016b1247b7ad4487d2b69548549ab3d8b9",
+        "usage": {
+          "input_tokens": 38592,
+          "cached_input_tokens": 36608,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 371,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 38963
+        },
+        "turn_token_usage": {
+          "input_tokens": 110021,
+          "cached_input_tokens": 105728,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 932,
+          "reasoning_output_tokens": 48,
+          "total_tokens": 110953
+        },
+        "thread_token_usage": {
+          "input_tokens": 261630,
+          "cached_input_tokens": 231296,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3152,
+          "reasoning_output_tokens": 460,
+          "total_tokens": 264782
+        }
+      },
+      {
+        "source_line": 99,
+        "timestamp": "2026-12-04T04:55:37.998Z",
+        "type": "token_usage_record",
+        "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+        "root_turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+        "session_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "response_id": "resp_0eeee3028fe596da016b1247c078bc87d2b5cefc55d8ca5fc5",
+        "usage": {
+          "input_tokens": 42900,
+          "cached_input_tokens": 38784,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 431,
+          "reasoning_output_tokens": 51,
+          "total_tokens": 43331
+        },
+        "turn_token_usage": {
+          "input_tokens": 152921,
+          "cached_input_tokens": 144512,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1363,
+          "reasoning_output_tokens": 99,
+          "total_tokens": 154284
+        },
+        "thread_token_usage": {
+          "input_tokens": 304530,
+          "cached_input_tokens": 270080,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3583,
+          "reasoning_output_tokens": 511,
+          "total_tokens": 308113
+        }
+      },
+      {
+        "source_line": 111,
+        "timestamp": "2026-12-04T04:55:47.984Z",
+        "type": "token_usage_record",
+        "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+        "root_turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+        "session_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "response_id": "resp_0eeee3028fe596da016b1247ca597087d2bad93c3dc5072f03",
+        "usage": {
+          "input_tokens": 46823,
+          "cached_input_tokens": 43136,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 421,
+          "reasoning_output_tokens": 57,
+          "total_tokens": 47244
+        },
+        "turn_token_usage": {
+          "input_tokens": 199744,
+          "cached_input_tokens": 187648,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1784,
+          "reasoning_output_tokens": 156,
+          "total_tokens": 201528
+        },
+        "thread_token_usage": {
+          "input_tokens": 351353,
+          "cached_input_tokens": 313216,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 4004,
+          "reasoning_output_tokens": 568,
+          "total_tokens": 355357
+        }
+      },
+      {
+        "source_line": 122,
+        "timestamp": "2026-12-04T04:55:54.153Z",
+        "type": "token_usage_record",
+        "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+        "root_turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+        "session_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "response_id": "resp_0eeee3028fe596da016b1247d455f087d29723672a90622609",
+        "usage": {
+          "input_tokens": 50539,
+          "cached_input_tokens": 47104,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 185,
+          "reasoning_output_tokens": 115,
+          "total_tokens": 50724
+        },
+        "turn_token_usage": {
+          "input_tokens": 250283,
+          "cached_input_tokens": 234752,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1969,
+          "reasoning_output_tokens": 271,
+          "total_tokens": 252252
+        },
+        "thread_token_usage": {
+          "input_tokens": 401892,
+          "cached_input_tokens": 360320,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 4189,
+          "reasoning_output_tokens": 683,
+          "total_tokens": 406081
+        }
+      },
+      {
+        "source_line": 130,
+        "timestamp": "2026-12-04T04:56:09.949Z",
+        "type": "token_usage_record",
+        "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+        "root_turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+        "session_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "response_id": "resp_0eeee3028fe596da016b1247da788887d281fd0b0e28fb9532",
+        "usage": {
+          "input_tokens": 51174,
+          "cached_input_tokens": 50560,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 715,
+          "reasoning_output_tokens": 94,
+          "total_tokens": 51889
+        },
+        "turn_token_usage": {
+          "input_tokens": 301457,
+          "cached_input_tokens": 285312,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2684,
+          "reasoning_output_tokens": 365,
+          "total_tokens": 304141
+        },
+        "thread_token_usage": {
+          "input_tokens": 453066,
+          "cached_input_tokens": 410880,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 4904,
+          "reasoning_output_tokens": 777,
+          "total_tokens": 457970
+        }
+      }
+    ],
+    "final_turn_total": {
+      "input_tokens": 301457,
+      "cached_input_tokens": 285312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2684,
+      "reasoning_output_tokens": 365,
+      "total_tokens": 304141
+    },
+    "reconciliation": {
+      "input_tokens": "match",
+      "cached_input_tokens": "match",
+      "cache_write_input_tokens": "match",
+      "output_tokens": "match",
+      "reasoning_output_tokens": "match",
+      "total_tokens": "match"
+    },
+    "issues": [],
+    "semantics": {
+      "cached_input_is_subset_of_input": true,
+      "reasoning_output_is_not_added_again": true,
+      "cumulative_thread_usage_is_not_a_question_total": true
+    },
+    "thread_counter_before": {
+      "input_tokens": 151609,
+      "cached_input_tokens": 125568,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2220,
+      "reasoning_output_tokens": 412,
+      "total_tokens": 153829
+    },
+    "thread_counter_after": {
+      "input_tokens": 453066,
+      "cached_input_tokens": 410880,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4904,
+      "reasoning_output_tokens": 777,
+      "total_tokens": 457970
+    },
+    "final_stream_thread_usage": {
+      "total": {
+        "totalTokens": 457970,
+        "inputTokens": 453066,
+        "cachedInputTokens": 410880,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 4904,
+        "reasoningOutputTokens": 777
+      },
+      "last": {
+        "totalTokens": 51889,
+        "inputTokens": 51174,
+        "cachedInputTokens": 50560,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 715,
+        "reasoningOutputTokens": 94
+      },
+      "modelContextWindow": 475000
+    }
+  },
+  "timing": {
+    "response_latency_seconds": 68.118101034,
+    "definition": "Operational experiment timing measure and proxy for the assignment-requested inference time: external monotonic duration from dispatch of turn/start to receipt of turn/completed containing the completed answer. Includes tool execution, network latency and waiting; not pure inference.",
+    "clock": "Node.js process.hrtime.bigint(), nanoseconds converted to seconds",
+    "prompt_dispatched_at_utc": "2026-12-04T04:55:01.847Z",
+    "completed_answer_received_at_utc": "2026-12-04T04:56:09.965Z",
+    "dispatch_monotonic_ns": "2465235692004",
+    "completion_monotonic_ns": "2533353793038",
+    "provider_model_inference_seconds": null,
+    "inference_unavailability_reason": "The installed Codex app-server and local per-response usage metadata do not expose provider/model-only inference duration. Response latency includes model calls, tools, network latency and waiting.",
+    "turn_duration_ms": 68079,
+    "turn_duration_source": "turn/completed.params.turn.durationMs",
+    "turn_duration_unavailability_reason": null,
+    "backend_started_at": 1796360101,
+    "backend_completed_at": 1796360169
+  },
+  "measurement_provenance": {
+    "collector_version": "1.0.0",
+    "mechanism": "Owned local Codex app-server, stdio JSON-RPC; not IDE observation or direct OpenAI API",
+    "scripts": [
+      {
+        "path": "solution/collect.mjs",
+        "sha256": "9a1a5189563ecc1faa6ba30df8439b13236d741d544749adae73ae4019a453d0"
+      },
+      {
+        "path": "solution/lib/client.mjs",
+        "sha256": "945dff28e75d97271387a1b3062219a82dbac46e5e6da1e45dc67a79cc969843"
+      },
+      {
+        "path": "solution/lib/usage.mjs",
+        "sha256": "3ae21c3f1096a17a553f5695da621d584a92094a62b70f3e163fa3b30e4c2a7d"
+      }
+    ],
+    "codex_version": "0.173.0-alpha.4.1",
+    "dispatch_attempts": 1,
+    "local_rollout_path_at_capture": "/home/myroslav/.codex/sessions/2026/12/04/rollout-2026-12-04T05-53-12-01a23f66-32d8-72b2-8d2b-a8bd55d1674c.jsonl",
+    "telemetry_file": "solution/measurements/task_4/Q2/telemetry.jsonl",
+    "telemetry_sha256": "24599192af47babd0390a7aea9d6f71458c399314ab184981bcd67e91d481616",
+    "source_line_numbers_preserved": true,
+    "stream_events_file": "solution/measurements/task_4/Q2/events.jsonl",
+    "observed_notification_methods": [
+      "account/rateLimits/updated",
+      "account/updated",
+      "configWarning",
+      "item/agentMessage/delta",
+      "item/commandExecution/outputDelta",
+      "item/completed",
+      "item/started",
+      "mcpServer/startupStatus/updated",
+      "remoteControl/status/changed",
+      "thread/goal/cleared",
+      "thread/readState/changed",
+      "thread/status/changed",
+      "thread/tokenUsage/updated",
+      "turn/completed",
+      "turn/moderationMetadata",
+      "turn/started"
+    ],
+    "unhandled_server_requests": [],
+    "diagnostics": [],
+    "metadata_scope": "Only this owned thread and selected turn; no credentials or unrelated conversation bodies are copied."
+  }
+}

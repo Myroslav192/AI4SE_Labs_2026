@@ -1,0 +1,38 @@
+Task 4 measurement and search-evidence report
+
+Completed four sequential questions in one fresh experimental Codex thread, separate from every prior experimental, generation and calibration thread. Exactly one measured turn was dispatched per question. All 16 final verification checks passed. Task 5 was not begun; reference screenshots were not opened and answer quality was not evaluated.
+
+Experimental thread: 01a23f66-32d8-72b2-8d2b-a8bd55d1674c
+Model/provider: gpt-6.1-sol / openai
+Reasoning effort: high
+Working directory: /home/myroslav/projects/SEwAI/Labs/Week_09_LargeRepository/data/dragon-rider
+Agent sandbox: read-only
+Measurement method: existing collector, owned Codex app-server over stdio JSON-RPC, monotonic dispatch-to-completion latency, and attributed per-response usage reconciled against final per-turn totals. The original questions and unchanged polite prefix were used, with the authorized Task 4 targeted-search instruction.
+
+Question | Input tokens | Cached input (subset) | Output tokens | Total tokens | Response latency (s) | Turn duration (ms) | Targeted search shell executions
+Q1 | 151609 | 125568 | 2220 | 153829 | 57.113239424 | 56820 | 6
+Q2 | 301457 | 285312 | 2684 | 304141 | 68.118101034 | 68079 | 8
+Q3 | 389637 | 368384 | 2629 | 392266 | 64.232140831 | 64209 | 8
+Q4 | 241868 | 232192 | 1512 | 243380 | 38.378173971 | 38343 | 4
+
+Aggregate answering tokens: input=1084571, cached-input=1011456, output=9045, reasoning-output=1566, cache-write-input=0, total=1093616. Cached input is included in input; reasoning output is included in output. The four per-question usage sums exactly equal the final cumulative usage of the fresh thread. No generation or previous-experiment usage is included.
+
+Sum of per-question dispatch-to-completion latencies: 227.84165526 seconds, calculated from raw monotonic nanosecond differences. This excludes idle gaps and collector startup and is not the wall-clock span of the entire experiment. Sum of returned backend turn durations: 227451 ms. Pure model/provider inference time is unavailable. Actual billing amounts were not exposed and are not estimated.
+
+Search evidence: 26 enclosing shell invocations contain concrete targeted grep/ripgrep content searches, among 37 recorded search shell invocations. Counts are 6, 8, 8 and 4 targeted invocations for Q1-Q4. One shell invocation may contain several search segments. Scoped filename discovery and whole-file ^ searches used to read applicable AGENTS.md files are preserved separately and excluded from the targeted-content count. Exact commands, decoded query patterns, filename filters, scopes, call IDs, source line numbers, corresponding tool outputs/digests and available exit statuses are retained per question. These are actual executed tool inputs with returned outputs, not commands reconstructed from answer text. Relevant nl/sed source excerpt reads are retained in the raw tool-execution evidence.
+
+Available shell status observations: 2 recorded enclosing shell status(es) greater than 1, 1 status(es) equal to 1, and 3 command(s) with unavailable exit metadata. Original errors and no-match results remain in the evidence. A missing exit status remains null; an enclosing-shell or pipeline status is not presented as an independent exit code for every grep segment. Verification confirms targeted commands were actually executed and does not grade the answers or infer that every query succeeded.
+
+All 955 original repository files and all 552 AGENTS.md files retain their pre-Task-4 hashes, and the original 552-directory tree is unchanged. The generated guide manifest matches every per-turn instruction manifest. The owned rollout directly shows automatic root-guide instruction loading; applicable guides were also read through the recorded searches. All 141 protected preexisting solution files and the complete Tasks 1-3 setup subtrees in results.json remain unchanged.
+
+The only collector source edit was the Task 4 search-instruction text at the preexisting Task 4 prompt branch. It now requests targeted grep/ripgrep patterns and focused module/file scopes, discourages broad repository inventories, and allows relevant excerpts after searching. The before-collector snapshot and exact one-line diff are retained. The polite prefix, question construction, model/effort, directory, dispatch, clocks, aggregation/reconciliation and all other collector lines are unchanged. Current source snapshots are archived under collector-source/ for provenance only.
+
+Complete English answers, exact prompts, source references, usage, response latency, turn duration and measurement provenance are in solution/results.json under setup_id=task_4. Actual search evidence is additionally linked and embedded there after the measured turns completed. Original per-turn collector results remain intact under solution/measurements/task_4/Q1 through Q4; no measured answer, prompt, usage or timing was rewritten during offline auditing. Source references are preserved without grading their correctness.
+
+Key artifacts: solution/results.json; solution/measurements/task_4/verification.json; solution/measurements/task_4/summary.json; solution/measurements/task_4/search-evidence-manifest.json; per-question search-evidence.json and tool-execution-evidence.jsonl; before.json; collector-before.mjs; collector-source-comparison.json; search-instruction.txt; collector-source-manifest.json and collector-source/; original dispatch.json, result.json, events.jsonl, telemetry.jsonl, instruction-manifest.json and checkpoint.json.
+
+Offline verification (no model calls):
+  node solution/measurements/task_4/finish.mjs
+Search audits can be regenerated offline with:
+  node solution/measurements/task_4/audit-searches.mjs Q1
+Substitute Q2-Q4 individually. Do not redispatch completed collector ask slots.

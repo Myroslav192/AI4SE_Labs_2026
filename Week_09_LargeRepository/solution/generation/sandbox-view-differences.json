@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "observed_at_utc": "2026-12-01T13:50:42.790Z",
+  "original_external_directory_count": 552,
+  "generation_sandbox_directory_count": 556,
+  "extra_in_generation_sandbox": [
+    ".agents",
+    ".aws",
+    ".codex",
+    ".git"
+  ],
+  "missing_from_generation_sandbox": [],
+  "external_current_presence": [
+    {
+      "path": ".agents",
+      "present": false
+    },
+    {
+      "path": ".aws",
+      "present": false
+    },
+    {
+      "path": ".codex",
+      "present": false
+    },
+    {
+      "path": ".git",
+      "present": false
+    }
+  ],
+  "explanation": "The generation sandbox exposes four additional protected runtime directories that were absent from the pre-generation inventory and are absent in the external repository view. AGENTS.md writes to them returned EROFS. They are not original supplied repository directories. Coverage verification uses the immutable original 552-directory inventory; no original directory is excluded.",
+  "generation_own_validation": {
+    "originalFiles": 955,
+    "unchanged": 955,
+    "changed": [],
+    "missing": [],
+    "originalDirectories": 556,
+    "currentDirectories": 556,
+    "addedDirectories": [],
+    "removedDirectories": [],
+    "newFiles": 552,
+    "nonAGENTSAdditions": [],
+    "uncovered": [
+      ".agents",
+      ".aws",
+      ".codex",
+      ".git"
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "task_id": "task_1",
+  "scope": "Task 1 measurement and artifact integrity. No answer-quality evaluation.",
+  "status": "passed",
+  "thread_id": "01a231c8-726d-7f61-9c5c-3ad4732d8d48",
+  "session_id": "01a231c8-726d-7f61-9c5c-3ad4732d8d48",
+  "collector_codex_version": "0.171.0-alpha.13.2",
+  "checks": [
+    {
+      "check": "Original CSV, exactly four measured slots, and all later tasks unstarted",
+      "status": "passed"
+    },
+    {
+      "check": "Fresh baseline session, four distinct turn IDs, same thread and session throughout",
+      "status": "passed"
+    },
+    {
+      "check": "Owned thread rollout has exactly four ordered starts and completions",
+      "status": "passed"
+    },
+    {
+      "check": "Q1 exact prompt, final answer, cited links and calibrated settings",
+      "status": "passed"
+    },
+    {
+      "check": "Q1 tokens reconcile from source telemetry and timing matches the completion event",
+      "status": "passed"
+    },
+    {
+      "check": "Q2 exact prompt, final answer, cited links and calibrated settings",
+      "status": "passed"
+    },
+    {
+      "check": "Q2 tokens reconcile from source telemetry and timing matches the completion event",
+      "status": "passed"
+    },
+    {
+      "check": "Q3 exact prompt, final answer, cited links and calibrated settings",
+      "status": "passed"
+    },
+    {
+      "check": "Q3 tokens reconcile from source telemetry and timing matches the completion event",
+      "status": "passed"
+    },
+    {
+      "check": "Q4 exact prompt, final answer, cited links and calibrated settings",
+      "status": "passed"
+    },
+    {
+      "check": "Q4 tokens reconcile from source telemetry and timing matches the completion event",
+      "status": "passed"
+    },
+    {
+      "check": "Supplied input paths and SHA-256 hashes match the preparation snapshot",
+      "status": "passed"
+    }
+  ],
+  "measurements": [
+    {
+      "question_id": "Q1",
+      "turn_id": "01a231c8-73bf-7ca3-a2e5-810c8b3de46d",
+      "response_count": 4,
+      "source_reference_count": 2,
+      "tokens": {
+        "input_tokens": 90976,
+        "cached_input_tokens": 71808,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1413,
+        "reasoning_output_tokens": 395,
+        "total_tokens": 92389
+      },
+      "response_latency_seconds": 40.365688415,
+      "turn_duration_ms": 40334,
+      "provider_model_inference_seconds": null
+    },
+    {
+      "question_id": "Q2",
+      "turn_id": "01a231c9-54c0-7cb3-b563-2c9a6452cfb9",
+      "response_count": 6,
+      "source_reference_count": 5,
+      "tokens": {
+        "input_tokens": 276000,
+        "cached_input_tokens": 252160,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1824,
+        "reasoning_output_tokens": 172,
+        "total_tokens": 277824
+      },
+      "response_latency_seconds": 53.527787685,
+      "turn_duration_ms": 53487,
+      "provider_model_inference_seconds": null
+    },
+    {
+      "question_id": "Q3",
+      "turn_id": "01a231ca-3db4-7642-9847-efeef0193151",
+      "response_count": 4,
+      "source_reference_count": 7,
+      "tokens": {
+        "input_tokens": 278777,
+        "cached_input_tokens": 252160,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2193,
+        "reasoning_output_tokens": 571,
+        "total_tokens": 280970
+      },
+      "response_latency_seconds": 54.090210641,
+      "turn_duration_ms": 54061,
+      "provider_model_inference_seconds": null
+    },
+    {
+      "question_id": "Q4",
+      "turn_id": "01a231cb-9e34-79c0-b4eb-4b2182415140",
+      "response_count": 4,
+      "source_reference_count": 5,
+      "tokens": {
+        "input_tokens": 389624,
+        "cached_input_tokens": 368512,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1618,
+        "reasoning_output_tokens": 295,
+        "total_tokens": 391242
+      },
+      "response_latency_seconds": 43.779805536,
+      "turn_duration_ms": 43751,
+      "provider_model_inference_seconds": null
+    }
+  ],
+  "source_reference_handling": "The consolidated record stores exact Markdown citations from each unchanged final answer, including line anchors. Original per-turn collector files are preserved. Citation correctness is outside this verification."
+}

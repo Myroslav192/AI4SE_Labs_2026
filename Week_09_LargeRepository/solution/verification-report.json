@@ -1,0 +1,149 @@
+{
+  "schema_version": "2.0",
+  "scope": "Final Week 09 submission audit. Offline only; no experiments, commits or pushes.",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "Original assignments, CSV and all 955 supplied repository files match the original SHA-256 inventory",
+      "status": "passed",
+      "evidence": {
+        "supplied_files": 961,
+        "original_repository_files": 955
+      }
+    },
+    {
+      "name": "All 552 original repository directories have unchanged hierarchical AGENTS.md guides; no unexpected repository additions",
+      "status": "passed",
+      "evidence": {
+        "directories": 552,
+        "guides": 552,
+        "repository_files": 1507
+      }
+    },
+    {
+      "name": "Original experimental setup subtrees, all measurement/generation evidence and existing scripts are preserved",
+      "status": "passed",
+      "evidence": {
+        "baseline_files": 1710,
+        "allowed_derived_updates": [
+          "solution/results.json",
+          "solution/verification-report.json",
+          "solution/review/task5_review.md"
+        ],
+        "unchanged_setup_subtrees": 4
+      }
+    },
+    {
+      "name": "Exactly sixteen completed question slots with four unique turns per setup and matching historical verification reports",
+      "status": "passed"
+    },
+    {
+      "name": "task_1: all four answers, dispatches, telemetry, token reconciliations, settings and times agree",
+      "status": "passed",
+      "evidence": {
+        "completed_answers": 4,
+        "completed_measurements": 4
+      }
+    },
+    {
+      "name": "task_2: all four answers, dispatches, telemetry, token reconciliations, settings and times agree",
+      "status": "passed",
+      "evidence": {
+        "completed_answers": 4,
+        "completed_measurements": 4
+      }
+    },
+    {
+      "name": "task_3: all four answers, dispatches, telemetry, token reconciliations, settings and times agree",
+      "status": "passed",
+      "evidence": {
+        "completed_answers": 4,
+        "completed_measurements": 4
+      }
+    },
+    {
+      "name": "task_4: all four answers, dispatches, telemetry, token reconciliations, settings and times agree",
+      "status": "passed",
+      "evidence": {
+        "completed_answers": 4,
+        "completed_measurements": 4
+      }
+    },
+    {
+      "name": "Task 2 continues Task 1; generation and Tasks 3/4 use distinct fresh threads; no turn remains pending",
+      "status": "passed"
+    },
+    {
+      "name": "Task 4 has executed targeted grep/rg evidence for every question, with matching archived tool calls and outputs",
+      "status": "passed",
+      "evidence": {
+        "targeted_shell_executions": 26
+      }
+    },
+    {
+      "name": "All sixteen scores and exact individual justifications match the student approval, with AI-assisted provenance",
+      "status": "passed"
+    },
+    {
+      "name": "Review contains all four original questions, sixteen byte-identical answers, matching screenshots and approved rating tables",
+      "status": "passed"
+    },
+    {
+      "name": "Reported means/totals are recomputed from all 16 measurements and ratings, including token subsets",
+      "status": "passed"
+    },
+    {
+      "name": "AGENTS.md generation cost is reconciled, reported separately and excluded from question totals",
+      "status": "passed",
+      "evidence": {
+        "total_tokens": 5876451,
+        "response_latency_seconds": 761.032707654
+      }
+    },
+    {
+      "name": "Comparison explains the quality tie, trade-off and noncausal experimental limitations",
+      "status": "passed"
+    },
+    {
+      "name": "Current completion summaries identify all five tasks complete while preserving historical stage evidence",
+      "status": "passed"
+    },
+    {
+      "name": "All authored submission/review navigation and screenshot links resolve locally; original answer citations resolve from the repository root",
+      "status": "passed",
+      "evidence": {
+        "checked_local_links": 146,
+        "original_citation_policy": "Unchanged original answer links use the repository base; the HTML citation index supplies portable review navigation. External/upstream links are not fetched."
+      }
+    },
+    {
+      "name": "Package allowlist excludes sandbox directories, authentication stores, caches, symlinks and previous archives",
+      "status": "passed",
+      "evidence": {
+        "eligible_files_before_manifest": 1722,
+        "authentication_stores_accessed": false
+      }
+    },
+    {
+      "name": "Submission index links all five assignment outputs, measurements, ratings, comparison and verification evidence",
+      "status": "passed"
+    }
+  ],
+  "passed_checks": 19,
+  "measurements": 16,
+  "approved_ratings": 16,
+  "reference_screenshots": 4,
+  "hierarchical_guides": 552,
+  "original_repository_files": 955,
+  "evaluation_provenance": {
+    "method": "student_approved_after_ai_assisted_review",
+    "statement": "The student reviewed and approved these scores and corresponding justifications following an AI-assisted review. They are not independently generated human ratings.",
+    "approval_source": "Explicit student approval supplied in the final Task 5 instruction in this conversation.",
+    "approval_date": "2026-12-06",
+    "approval_timezone": "Europe/Budapest"
+  },
+  "measurement_limitation": "Provider-only inference time is unavailable; all sixteen operational response-latency proxies and backend durations are recorded.",
+  "historical_verification_note": "Original phase-specific verification evidence is preserved at its historical lifecycle stage; this report is the current aggregate audit.",
+  "archive_verification": "Archive CRC/SHA-256 and exact inclusion are checked separately after packaging; see the external ZIP audit sidecar.",
+  "remaining_blockers": []
+}

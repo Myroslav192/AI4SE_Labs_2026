@@ -1,0 +1,3 @@
+# dragonrider
+
+- Intermediate test Java namespace `org.dragonrider` in `dragon-rider-citadel-watch`; child package: `citadelwatch`. No Java files are declared directly here.

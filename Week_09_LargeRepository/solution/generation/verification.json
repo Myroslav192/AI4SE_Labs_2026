@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0",
+  "verified_at_utc": "2026-12-04T04:23:36.907Z",
+  "status": "passed",
+  "original_directories": 552,
+  "original_files": 955,
+  "generated_files": 552,
+  "generated_words": 14472,
+  "checks": [
+    {
+      "name": "Every original directory has its own uppercase AGENTS.md",
+      "passed": true,
+      "missing": []
+    },
+    {
+      "name": "Original directory tree preserved",
+      "passed": true,
+      "removed": [],
+      "added": []
+    },
+    {
+      "name": "All original repository files retain their SHA-256 hashes",
+      "passed": true,
+      "original_file_count": 955,
+      "modified": [],
+      "missing": []
+    },
+    {
+      "name": "Only the expected AGENTS.md files were added inside the repository",
+      "passed": true,
+      "unexpected": []
+    },
+    {
+      "name": "All preexisting solution evidence remains byte-for-byte unchanged",
+      "passed": true,
+      "protected_file_count": 66,
+      "modified": [],
+      "missing": [],
+      "added": []
+    },
+    {
+      "name": "All generated documents are nonempty and directory-specific through local anchors or documented source review",
+      "passed": true,
+      "mechanically_anchored": 518,
+      "source_reviewed_without_exact_name_anchors": 34,
+      "flagged": [],
+      "limitation": "Exact-name anchors are a first-pass heuristic. All exceptions were independently reviewed against original source or resource inventories, with evidence hashes. This does not establish every semantic claim in every document."
+    },
+    {
+      "name": "No identical documentation bodies",
+      "passed": true,
+      "duplicate_groups": []
+    },
+    {
+      "name": "No identical substantial bullet is repeated from the immediate parent guide",
+      "passed": true,
+      "repeated": []
+    },
+    {
+      "name": "Generation has its own completed fresh thread, distinct from Tasks 1 and 2",
+      "passed": true,
+      "thread_id": "01a231d3-6258-7012-a9be-5110c629bd7c",
+      "baseline_thread_id": "01a231c8-726d-7f61-9c5c-3ad4732d8d48"
+    },
+    {
+      "name": "Generation command/access review found no prohibited reads, subagents or global configuration writes",
+      "passed": true,
+      "artifact": "solution/generation/access-review.json",
+      "tool_calls": 43,
+      "limitation": "The read-scope requirement was enforced by the prompt and audited executed commands, not by an additional operating-system read denylist."
+    },
+    {
+      "name": "Sandbox-only protected directories are documented and do not exclude any original directory",
+      "passed": true,
+      "artifact": "solution/generation/sandbox-view-differences.json",
+      "sandbox_only_directories": [
+        ".agents",
+        ".aws",
+        ".codex",
+        ".git"
+      ]
+    },
+    {
+      "name": "Archived generation scratch files retain their captured hashes",
+      "passed": true,
+      "files": 11
+    },
+    {
+      "name": "Generation usage independently reconciles against final per-turn totals",
+      "passed": true,
+      "status": "reconciled",
+      "issues": []
+    },
+    {
+      "name": "Generation telemetry hash matches recorded provenance",
+      "passed": true
+    },
+    {
+      "name": "Generation instruction manifest matches files in place",
+      "passed": true
+    },
+    {
+      "name": "External generation latency matches recorded monotonic timestamps",
+      "passed": true
+    },
+    {
+      "name": "Task 3 answering and Task 4 remain unstarted",
+      "passed": true,
+      "slots": [
+        {
+          "setup_id": "task_3",
+          "statuses": [
+            "not_run",
+            "not_run",
+            "not_run",
+            "not_run"
+          ]
+        },
+        {
+          "setup_id": "task_4",
+          "statuses": [
+            "not_run",
+            "not_run",
+            "not_run",
+            "not_run"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Global Codex configuration unchanged",
+      "passed": true
+    },
+    {
+      "name": "Documented semantic review completed without unresolved findings",
+      "passed": true,
+      "artifact": "solution/generation/semantic-review.json",
+      "scope": "Mechanical specificity inspection covers all 552 original directories. Independent semantic review resolves all 34 exact-name heuristic exceptions against original local source/assets. Root and module summaries and selected additional semantic/structural guides were also read. Source-level semantic review is targeted, not exhaustive for every sentence."
+    }
+  ],
+  "metrics": {
+    "purpose": "instruction_generation",
+    "excluded_from_per_question_measurements": true,
+    "usage": {
+      "input_tokens": 5844418,
+      "cached_input_tokens": 5656832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 32033,
+      "reasoning_output_tokens": 3496,
+      "total_tokens": 5876451
+    },
+    "timing": {
+      "response_latency_seconds": 761.032707654,
+      "definition": "Operational experiment timing measure and proxy for the assignment-requested inference time: external monotonic duration from dispatch of turn/start to receipt of turn/completed containing the completed answer. Includes tool execution, network latency and waiting; not pure inference.",
+      "clock": "Node.js process.hrtime.bigint(), nanoseconds converted to seconds",
+      "prompt_dispatched_at_utc": "2026-12-01T13:37:46.714Z",
+      "completed_answer_received_at_utc": "2026-12-01T13:50:27.747Z",
+      "dispatch_monotonic_ns": "8664267526243",
+      "completion_monotonic_ns": "9425300233897",
+      "provider_model_inference_seconds": null,
+      "inference_unavailability_reason": "The installed Codex app-server and local per-response usage metadata do not expose provider/model-only inference duration. Response latency includes model calls, tools, network latency and waiting.",
+      "turn_duration_ms": 761013,
+      "turn_duration_source": "turn/completed.params.turn.durationMs",
+      "turn_duration_unavailability_reason": null,
+      "backend_started_at": 1796132266,
+      "backend_completed_at": 1796133027
+    }
+  },
+  "limitations": [
+    "Provider/model-only inference duration is unavailable; the measured latency includes model work, tools, network and waiting.",
+    "Source/config/test preservation is verified byte-for-byte; no build or test execution was needed for documentation additions.",
+    "Mechanical anchors and semantic review are evidence of content quality, not a proof of every possible semantic claim."
+  ]
+}

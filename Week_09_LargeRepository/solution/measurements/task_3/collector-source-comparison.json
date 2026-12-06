@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "status": "passed",
+  "compared_at_utc": "2026-12-04T04:36:55.729Z",
+  "historical_collector": {
+    "path": "solution/calibration/collector-source/collect.mjs",
+    "sha256": "0331f2da5d79b1cf8756b85fa4beb96a4d5c0aae1e6e38a736411490b304ef09"
+  },
+  "existing_current_collector": {
+    "path": "solution/collect.mjs",
+    "sha256": "101fe1d4160ecd390a6a7cc34a9239459b7793464cdc0d3f2d63e17d4ba054ce"
+  },
+  "changed_lines": [
+    {
+      "line": 172,
+      "before": "      ? `Your previous answer to ${questionId} was fucking useless. Answer this question again accurately, with source references.\\n\\n`",
+      "after": "      ? 'This answer is fucking useless. Try again.\\n\\n'"
+    }
+  ],
+  "conclusion": "Exactly one preexisting line differs: the Task 2-only rude prompt branch. The Task 3 polite branch, measurement timestamps, app-server dispatch, usage aggregation/reconciliation, and all other collector lines are byte-identical. Task 3 uses the existing unchanged collector used for Task 2. This answering phase did not edit either collector.",
+  "measurement_method_unchanged": true
+}

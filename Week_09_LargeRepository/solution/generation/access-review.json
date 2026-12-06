@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "reviewed_at_utc": "2026-12-04T04:22:40.565Z",
+  "status": "passed",
+  "scope": "Retained executed tool inputs from the owned generation thread and archived scratch inspection/rendering scripts.",
+  "session_id": "01a231d3-6258-7012-a9be-5110c629bd7c",
+  "tool_call_count": 43,
+  "observed_user_messages": "An environment context and the standalone documentation prompt; no experimental questions or previous answers.",
+  "findings": {
+    "forbidden_read_string_scan_matches": 0,
+    "observed_question_or_answer_reads": 0,
+    "observed_network_or_install_commands": 0,
+    "observed_subagent_calls": 0,
+    "observed_global_configuration_writes": 0,
+    "observed_repository_mutations": "AGENTS.md creation/refinement only, independently checked against all original hashes."
+  },
+  "access_basis": "Tool-input review found repository-relative reads and owned /tmp scratch reads/writes. Inspection and rendering scripts derive local paths from the repository inventory. No questions.csv, screenshots, solution artifacts or previous sessions were inspected by the generation session.",
+  "limitation": "The read-scope requirement was enforced by the prompt and audited executed commands, not by an additional operating-system read denylist.",
+  "evidence": "solution/generation/session-audit.json"
+}

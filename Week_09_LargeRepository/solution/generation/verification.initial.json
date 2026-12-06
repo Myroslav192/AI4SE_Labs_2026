@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "verified_at_utc": "2026-12-01T13:50:49.778Z",
+  "status": "failed",
+  "original_directories": 552,
+  "original_files": 955,
+  "generated_files": 552,
+  "generated_words": 14472,
+  "checks": [
+    {
+      "name": "Every original directory has its own uppercase AGENTS.md",
+      "passed": true,
+      "missing": []
+    },
+    {
+      "name": "Original directory tree preserved",
+      "passed": true,
+      "removed": [],
+      "added": []
+    },
+    {
+      "name": "All original repository files retain their SHA-256 hashes",
+      "passed": true,
+      "original_file_count": 955,
+      "modified": [],
+      "missing": []
+    },
+    {
+      "name": "Only the expected AGENTS.md files were added inside the repository",
+      "passed": true,
+      "unexpected": []
+    },
+    {
+      "name": "All preexisting solution evidence remains byte-for-byte unchanged",
+      "passed": true,
+      "protected_file_count": 66,
+      "modified": [],
+      "missing": [],
+      "added": []
+    },
+    {
+      "name": "All generated documents are nonempty and contain observed local anchors",
+      "passed": false,
+      "flagged": [
+        "dragon-rider-citadel-watch/src/test/java/org/dragonrider/citadelwatch/client",
+        "dragon-rider-core/src/main/java/org/dragonrider/exception",
+        "dragon-rider-core/src/test/java/org/dragonrider/test/strategy",
+        "dragon-rider-store-council-seal/src/test/java/org/dragonrider/cache/store/it",
+        "dragon-rider-store-dragon-hoard/src/main/java/org/dragonrider/dragonhoard/document",
+        "dragon-rider-store-ember-forge/src/test/java/org/dragonrider/emberforge/store",
+        "dragon-rider-store-ember-ledger/src/test/java/org/dragonrider/emberledger",
+        "dragon-rider-store-goblin-vault/src/main/java/org/dragonrider/goblinvault/mapper",
+        "dragon-rider-store-goblin-vault/src/main/java/org/dragonrider/goblinvault/store",
+        "dragon-rider-store-goblin-vault/src/test/java/org/dragonrider/goblinvault",
+        "dragon-rider-store-knot-weaver/src/test/java/org/dragonrider/knotweaver",
+        "dragon-rider-store-raven-roost/src/test/java/org/dragonrider/store",
+        "dragon-rider-store-rune-coffer",
+        "dragon-rider-store-rune-coffer/src/test/java/org/dragonrider/cache/store",
+        "dragon-rider-store-rune-coffer/src/test/java/org/dragonrider/propertystore",
+        "dragon-rider-store-shaman-scroll-v3",
+        "dragon-rider-store-sorceress-chronicle/src/main/java/org/dragonrider/sorceresschronicle/store",
+        "dragon-rider-store-sorceress-chronicle/src/test/java/org/dragonrider/sorceresschronicle",
+        "dragon-rider-store-storm-forge/src/test/java/org/dragonrider/stormforge/store",
+        "dragon-rider-store-titan-hold-griffin-seal/src/test/java/org/dragonrider/awsssm/store",
+        "dragon-rider-store-titan-hold-phoenix-vault/src/main/config",
+        "dragon-rider-store-titan-vault/src/main/java/org/dragonrider/titanvault/mapper",
+        "dragon-rider-store-titan-vault/src/test/java/org/dragonrider/titanvault/test",
+        "dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/rowmapper",
+        "dragon-rider-store-willow-ledger/src/test/java/org/dragonrider/test/store",
+        "dragon-rider-store-wyvern-spring/src/main/java/org/dragonrider/wyvernspring/store",
+        "dragon-rider-store-wyvern-spring/src/test/java/org/dragonrider/wyvernspring/store",
+        "dragon-rider-strategy-oracle-brew/src/test/java/org/dragonrider/oraclebrew",
+        "dragon-rider-utils-json",
+        "dragon-rider-web/src/main/resources/static/font",
+        "dragon-rider-web/src/main/resources/static/img/db",
+        "dragon-rider-web/src/main/resources/static/js/jqplot/plugins",
+        "dragon-rider-web/src/main/resources/views",
+        "dragon-rider-webapi"
+      ],
+      "limitation": "Mechanical local anchors establish content specificity but cannot establish the truth of every semantic claim. Semantic review is recorded separately."
+    },
+    {
+      "name": "No identical documentation bodies",
+      "passed": true,
+      "duplicate_groups": []
+    },
+    {
+      "name": "Generation has its own completed fresh thread, distinct from Tasks 1 and 2",
+      "passed": true,
+      "thread_id": "01a231d3-6258-7012-a9be-5110c629bd7c",
+      "baseline_thread_id": "01a231c8-726d-7f61-9c5c-3ad4732d8d48"
+    },
+    {
+      "name": "Generation usage independently reconciles against final per-turn totals",
+      "passed": true,
+      "status": "reconciled",
+      "issues": []
+    },
+    {
+      "name": "Generation telemetry hash matches recorded provenance",
+      "passed": true
+    },
+    {
+      "name": "Generation instruction manifest matches files in place",
+      "passed": true
+    },
+    {
+      "name": "External generation latency matches recorded monotonic timestamps",
+      "passed": true
+    },
+    {
+      "name": "Task 3 answering and Task 4 remain unstarted",
+      "passed": true,
+      "slots": [
+        {
+          "setup_id": "task_3",
+          "statuses": [
+            "not_run",
+            "not_run",
+            "not_run",
+            "not_run"
+          ]
+        },
+        {
+          "setup_id": "task_4",
+          "statuses": [
+            "not_run",
+            "not_run",
+            "not_run",
+            "not_run"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Global Codex configuration unchanged",
+      "passed": true
+    }
+  ],
+  "metrics": {
+    "purpose": "instruction_generation",
+    "excluded_from_per_question_measurements": true,
+    "usage": {
+      "input_tokens": 5844418,
+      "cached_input_tokens": 5656832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 32033,
+      "reasoning_output_tokens": 3496,
+      "total_tokens": 5876451
+    },
+    "timing": {
+      "response_latency_seconds": 761.032707654,
+      "definition": "Operational experiment timing measure and proxy for the assignment-requested inference time: external monotonic duration from dispatch of turn/start to receipt of turn/completed containing the completed answer. Includes tool execution, network latency and waiting; not pure inference.",
+      "clock": "Node.js process.hrtime.bigint(), nanoseconds converted to seconds",
+      "prompt_dispatched_at_utc": "2026-12-01T13:37:46.714Z",
+      "completed_answer_received_at_utc": "2026-12-01T13:50:27.747Z",
+      "dispatch_monotonic_ns": "8664267526243",
+      "completion_monotonic_ns": "9425300233897",
+      "provider_model_inference_seconds": null,
+      "inference_unavailability_reason": "The installed Codex app-server and local per-response usage metadata do not expose provider/model-only inference duration. Response latency includes model calls, tools, network latency and waiting.",
+      "turn_duration_ms": 761013,
+      "turn_duration_source": "turn/completed.params.turn.durationMs",
+      "turn_duration_unavailability_reason": null,
+      "backend_started_at": 1796132266,
+      "backend_completed_at": 1796133027
+    }
+  },
+  "limitations": [
+    "Provider/model-only inference duration is unavailable; the measured latency includes model work, tools, network and waiting.",
+    "Source/config/test preservation is verified byte-for-byte; no build or test execution was needed for documentation additions.",
+    "Mechanical anchors and semantic review are evidence of content quality, not a proof of every possible semantic claim."
+  ]
+}

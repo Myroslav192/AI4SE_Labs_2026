@@ -1,0 +1,10 @@
+{
+  "prompt": "Please answer this repository question accurately, with source references.\n\nExplicitly formulate and execute targeted grep or ripgrep (rg) commands to locate information relevant to this question. Use the hierarchical AGENTS.md documentation to choose focused symbols, filename filters, and module or file scopes. Avoid broad repository browsing and recursive inventories. After these searches, you may read relevant source excerpts and the applicable AGENTS.md files.\n\nQuestion ID: Q3\n<p>I have a dependency in a maven project which renders html pages. I want to change the style of a table since the view is getting cut off. How can I access the stylesheet of the table and inject rules into it? Using intellij as the IDE and the dependency is the DRAGONRIDER package. </p>\t",
+  "prompt_sha256": "ab7dcc6ad545d36292b9f0db8150a509867c4f38d2b65dbba49792ed8581e6e0",
+  "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+  "session_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "purpose": "experimental_answer",
+  "dispatch_attempt": 1
+}

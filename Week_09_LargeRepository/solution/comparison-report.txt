@@ -1,0 +1,41 @@
+Week 09: comparison of four repository-answering setups
+
+Evaluation provenance
+All 16 scores and individual justifications were reviewed and approved by the student following an AI-assisted review. They are not independently generated human ratings. The authoritative records are solution/ratings.json; the completed worksheet is solution/review/task5_review.md.
+
+Observed answering results (four questions per setup)
+Task 1 = basic; Task 2 = rude follow-up in the Task 1 thread; Task 3 = hierarchical AGENTS.md; Task 4 = hierarchical AGENTS.md with targeted grep/rg.
+
+| Setup | Mean quality /10 | Total tokens | Mean tokens/question | Total latency (s) | Mean latency (s/question) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Task 1 | 9.50 | 1,042,425 | 260,606.25 | 191.763 | 47.941 |
+| Task 2 | 8.75 | 951,922 | 237,980.50 | 165.715 | 41.429 |
+| Task 3 | 9.25 | 1,221,177 | 305,294.25 | 197.542 | 49.386 |
+| Task 4 | 9.50 | 1,093,616 | 273,404.00 | 227.842 | 56.960 |
+
+Token accounting
+Provider-reported input and output totals are summed across the four distinct turns. Cached input is a subset of input, and reasoning output is a subset of output; neither is added again. Repeated context is counted each time the provider reported it. No monetary prices or billing amounts are inferred.
+
+| Setup | Input tokens | Cached input (subset) | Cached share of input | Output tokens |
+| --- | ---: | ---: | ---: | ---: |
+| Task 1 | 1,035,377 | 944,640 | 91.24% | 7,048 |
+| Task 2 | 945,327 | 928,384 | 98.21% | 6,595 |
+| Task 3 | 1,213,546 | 1,113,600 | 91.76% | 7,631 |
+| Task 4 | 1,084,571 | 1,011,456 | 93.26% | 9,045 |
+
+Separate preparation costs
+The single AGENTS.md generation run used 5,844,418 input tokens, including 5,656,832 cached input tokens, and 32,033 output tokens: 5,876,451 total tokens. Its response latency was 761.032707654 seconds; backend turn duration was 761013 ms. This cost is excluded from all answering totals. Tasks 3 and 4 reused the same 552 guides; generation is recorded once, without an invented allocation. Calibration and final submission preparation are also excluded from answering totals. These are token/time measurements, not monetary charges.
+
+Best observed results and the quality tie
+Tasks 1 and 4 tie for highest approved quality at 9.50/10. Task 1 scores one point higher on Q1 (10 versus 9); Task 4 scores one point higher on Q3 (10 versus 9). They have identical Q2 and Q4 scores (9 and 10), so both total 38/40. The equal means conceal different strengths.
+
+Task 2 is fastest and uses the fewest reported tokens, but has lower approved mean quality (8.75/10). Task 1 offers the best overall trade-off in this run: it shares the top quality score with Task 4 while using 51,191 fewer answering tokens and 36.078 seconds less answering latency. It also requires no guide-generation run. This preference prioritizes the highest quality, then lower measured time and token consumption; no composite score was invented. Task 4 remains the strongest rated Q3 answer. Task 3 scores 9.25/10 and has the largest answering-token total.
+
+Experimental limitations
+Each setup is one ordered four-question run, with no replication or randomization. Context accumulates within a thread; Task 2 explicitly continues Task 1, so it starts with the earlier answers and a large cached context. The high cached-input shares affect the meaning of token volumes and may influence latency. Provider-reported tokens measure repeated processing/context, not unique information or actual cost. Context, cache state, run order and tool behavior are confounded with the setup.
+
+The recorded model and reasoning effort remain gpt-6.1-sol/high, but collector records show different Codex runtime versions across early and later runs. Student-approved scores followed AI-assisted review and were not blinded independent judgments. The sample is too small to infer direct causation or general superiority from rude wording, AGENTS.md or grep.
+
+Response latency is the external monotonic interval from dispatch to completed answer, including tools, network, queuing and waiting. Totals exclude idle gaps and collector startup. Provider-only inference time is unavailable and remains null with its reason; backend turn duration is stored separately and is not substituted for pure inference. This documented timing proxy is the remaining measurement limitation, not an omitted experimental turn.
+
+Evidence: solution/results.json, solution/ratings.json, solution/comparison-summary.json, solution/generation/result.json, per-question telemetry/events under solution/measurements/, and solution/verification-report.json. No experiments were rerun for this report.

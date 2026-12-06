@@ -1,0 +1,18 @@
+{
+  "originalFiles": 955,
+  "unchanged": 955,
+  "changed": [],
+  "missing": [],
+  "originalDirectories": 556,
+  "currentDirectories": 556,
+  "addedDirectories": [],
+  "removedDirectories": [],
+  "newFiles": 552,
+  "nonAGENTSAdditions": [],
+  "uncovered": [
+    ".agents",
+    ".aws",
+    ".codex",
+    ".git"
+  ]
+}

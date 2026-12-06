@@ -1,0 +1,17 @@
+{
+  "scope": "Metadata-only control check of the owned calibration thread",
+  "status": "passed",
+  "model_turns_dispatched": 0,
+  "methods": [
+    "initialize",
+    "thread/unarchive",
+    "thread/resume",
+    "thread/archive"
+  ],
+  "thread_id": "01a231c3-2ffc-7133-9182-2046576ca72f",
+  "resumed_thread_id": "01a231c3-2ffc-7133-9182-2046576ca72f",
+  "resumed_session_id": "01a231c3-2ffc-7133-9182-2046576ca72f",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "archived_after_check": true
+}

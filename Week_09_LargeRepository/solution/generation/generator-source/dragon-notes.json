@@ -1,0 +1,1064 @@
+{
+  ".": [
+    "`pom.xml` is the `org.dragon-rider:dragon-rider-parent:1.8.3` Maven aggregator (`pom` packaging), targeting Java 8 with UTF-8 sources. Its 29 listed modules inherit dependency and plugin versions. `.java-version` records `1.8.0.162`.",
+    "`dragon-rider-core` defines feature checks, `RelicVault`, `PropertyStore`, `EventRepository`, cache and authorization contracts. Store modules implement these boundaries; `dragon-rider-test` publishes reusable JUnit support from `src/main/java`.",
+    "Integration modules cover Spring AOP (`rune-ward`), Spring Security, rule evaluation (`strategy-oracle-brew`), JSON mapping, JMX (`citadel-watch`), the command line (`herald-hall`), servlet administration (`web`), REST resources (`webapi`) and Jersey 2 hosting/HTTP stores (`webapi-gryphon-codex`). Check imports and module dependencies before moving shared types.",
+    "`dragon-rider-store-spring-sky-charter` is present with a child POM but is not in the root `<modules>` list. The remaining store directories are reactor modules; their local documentation identifies the actual driver or framework.",
+    "Maven lifecycle entry points supported by the POM include `mvn test` for unit tests and `mvn verify` through integration testing; `mvn -pl dragon-rider-core -am test` selects core and required reactor projects. Surefire has separate executions excluding `**/*IT.java` at `test` and including them at `integration-test`, controlled by `maven.test.skip` and `skipITs`. These commands were not run during documentation generation. The license plugin can update Java/test headers at `process-sources`.",
+    "Production code and packaged assets generally live under each module’s `src/main/java` and `src/main/resources`; tests and fixtures use `src/test/java` and `src/test/resources`. Root `src/license` supplies shared license text. Some adapters depend on external services; inspect their test setup before executing them."
+  ],
+  "dragon-rider-core": [
+    "Core JAR containing `DragonRider`, feature/property contracts, built-in strategies, caches, audit repositories and in-memory/JDBC implementations.",
+    "The POM declares its JUnit, HSQLDB, DBCP, Mockito, Spring JDBC and Jackson dependencies with test scope; avoid making optional integrations mandatory for core.",
+    "Core tests are under `src/test/java/org/dragonrider/test`; parser/SQL fixtures are in `src/test/resources`, while schemas and DDL shipped to consumers are in `src/main/resources`."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider": [
+    "`DragonRider.check` reads the feature, checks its enabled state, applies configured user permissions and then its `ToggleDoctrine`; it publishes a check event when audit is enabled.",
+    "`DragonRider.java` coordinates the separate feature, property, authorization, cache and event components. Preserve their interfaces when changing the facade."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/audit": [
+    "`Event` records UUID, timestamp, host, source, user, action and target information; `EventBuilder` supplies fluent feature/group/property construction.",
+    "`EventPublisher` and `EventWorker` submit repository writes asynchronously; rejection handling and thread creation are separate classes.",
+    "`EventQueryDefinition.match` filters events; `EventSeries` bounds an ordered event set and calculates average duration. Chart, proxy and repository subpackages use these shared objects."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/audit/chart": [
+    "`BarChart` serializes a `bars` list and `PieChart` serializes sectors; both carry an `AbstractChart` title and `Serie` label/value/color entries.",
+    "`TimeSeriesChart` creates time slots and accumulates per-series `MutableHitCount` values from events. Keep serialization changes aligned with web chart consumers."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/audit/proxy": [
+    "`RelicVaultAuditProxy` and `PropertyStoreAuditProxy` delegate store operations and publish corresponding events through the owning `DragonRider`.",
+    "Mutations measure duration with `System.nanoTime`; feature and property actions include target identifiers and, for property writes, the value. Preserve delegation and event metadata together."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/audit/repository": [
+    "`EventRepository` is the persistence/query boundary; `AbstractEventRepository` turns hit-count maps into pie and bar charts.",
+    "`InMemoryEventRepository` stores bounded events; `SettlementLedger` implements JDBC persistence with a `DataSource` and `JdbcQueryBuilder`. Query/purge and time-series methods belong to the same contract."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/cache": [
+    "`DragonRiderCacheProxy` implements both feature and property store contracts around separate target stores and a `DRAGONRIDERCacheManager`.",
+    "`InMemoryCacheEntry` tracks insertion time and TTL; `InMemoryCacheManager` maintains feature and property caches separately.",
+    "`Store2CachePollingScheduler` and `Store2CachePollingWorker` refresh from stores. Polling must be initialized before `startPolling`; retain lifecycle cleanup when adding callers."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/conf": [
+    "`XmlParser.parseConfigurationFile` reads feature and property sections into `XmlConfig`; duplicate top-level sections are rejected.",
+    "Feature parsing supports groups, roles, custom properties and strategy parameters; export methods return UTF-8 streams. Coordinate format changes with the core XSDs and parser fixtures.",
+    "`XmlParserErrorHandler` implements SAX warning/error callbacks. Treat invalid-input tests as part of the parser contract."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/core": [
+    "`Feature` holds a nonempty UID, enabled state, group, permissions, optional `ToggleDoctrine` and custom typed properties. The one-argument constructor starts disabled.",
+    "`RelicVault` defines feature CRUD, group and role operations. `ToggleDoctrine` receives a feature name, store and `ToggleContext` for evaluation.",
+    "`ToggleContext` carries named typed execution values, including required-value accessors; preserve validation when extending context handling."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/exception": [
+    "Runtime exceptions distinguish missing/duplicate features and properties, missing groups, invalid property types and access failures.",
+    "Access exceptions accept a message and optional cause; identifier-specific exceptions build messages from feature/property/group names. Keep adapters consistent with these failure types."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/mapper": [
+    "`Mapper<JAVA_OBJ, STORE_OBJ>` defines conversion between domain objects and storage representations.",
+    "`FeatureMapper`, `EventMapper` and `PropertyMapper` specialize that contract for adapters; avoid binding these interfaces to a particular driver type."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/property": [
+    "`Property<T>` centralizes string conversion, typed value access, fixed-value constraints, descriptions and read-only metadata; concrete types implement `fromString`.",
+    "`EstateScroll` is the string property and rejects null input. Numeric, boolean, class, log-level and date/time implementations live alongside it.",
+    "Date formats are explicit in each type: `PropertyDate` uses seconds, `PropertyCalendar` uses minutes, and `PropertyInstant`/`PropertyLocalDateTime` include milliseconds. Preserve these persisted string formats."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/property/multi": [
+    "Abstract list, set and map properties expose Java collection interfaces over property values.",
+    "`AbstractPropertyMultiValued` parses delimited strings with a default comma separator; list/set subclasses choose their collection representation. `AbstractPropertyMap.value()` rejects an uninitialized value."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/property/store": [
+    "`PropertyStore` defines typed property CRUD; `AbstractPropertyStore` provides XML import, default-value reads and shared validation.",
+    "`InMemoryPropertyStore` loads maps/XML into memory; `EstateLedger` persists through JDBC and `JdbcPropertyMapper` reconstructs properties from result sets.",
+    "`EstateLedger.createSchema` checks table existence using its `JdbcQueryBuilder` before creating the property table. Align SQL changes with core DDL and JDBC tests."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/property/util": [
+    "`PropertyFactory.createProperty` maps supported Java values to property classes and reconstructs properties from type names using reflection.",
+    "`PropertyJsonBean` carries name, description, type, value and fixed values; `asProperty()` delegates to the factory. Preserve these fields across serialization and adapter mappings."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/security": [
+    "`AuthorizationsManager` supplies current-user identity, current permissions and the complete permission set used by feature authorization.",
+    "`AbstractAuthorizationManager` serializes the manager type and available permissions; framework-specific authentication belongs in integration modules."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/store": [
+    "`AbstractRelicVault` supplies XML import, validation and shared group/role mutations; `InMemoryRelicVault` maintains features and rebuilds group membership after changes.",
+    "`RelicLedger` implements feature persistence through a JDBC `DataSource`; `JdbcFeatureMapper` and `JdbcEventMapper` map result sets.",
+    "`JdbcQueryBuilder` constructs feature, role, custom-property, property and audit SQL with configurable table prefix, suffix and schema. Keep table naming consistent across all stores."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/store/kv": [
+    "`KeyValueDriver` abstracts keys, values and event-key conventions; generic feature/property/event adapters use mapper interfaces to convert stored values.",
+    "`KeyValueEventRepository.saveEvent` routes successful checks, failed checks and other actions to different driver keys. Feature and property implementations retain the core store validation contract."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/strategy": [
+    "`RevolvingDoctrine` holds initialization parameters shared by concrete strategies.",
+    "`ClientFilterStrategy` matches the `clientHostName` execution value against `grantedClients`; `BlackListStrategy` negates it, and server filtering is separate.",
+    "`PonderationStrategy` evaluates `Math.random() <= weight` and validates constructor/init weights between 0 and 1. `DarkLaunchStrategy` extends this weighted strategy; preserve behavior rather than relying on class comments."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/strategy/el": [
+    "`ExpressionParser` builds an `ExpressionNode` tree for feature expressions with AND, OR and NOT operators. Nodes evaluate a map of feature states.",
+    "`ExpressionFlipStrategy` requires an `expression` init parameter and also permits an expression supplied in `ToggleContext`. Coordinate grammar changes with the parser and strategy tests."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/strategy/time": [
+    "`HourInterval` parses hour ranges and matches a calendar time; `OfficeHourStrategy` builds per-weekday intervals and holiday exclusions.",
+    "`ReleaseDateFlipStrategy` gates evaluation on a configured release date. Keep parsing formats and override-context behavior aligned with tests in `test/strategy`."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/utils": [
+    "`JdbcUtils` manages statements, result sets, connections, rollback and table-existence checks; `MappingUtil` resolves property types and instantiates strategies.",
+    "`GeneratorUtils` exports Java constants for configured features/properties; `JsonUtils` handles collection/map JSON without adding a Jackson runtime dependency.",
+    "`IOUtil` resolves the host name; `TimeUtils` computes midnight boundaries. `Util` contains validation, collection and chart-color helpers used throughout core."
+  ],
+  "dragon-rider-core/src/main/java/org/dragonrider/web": [
+    "`ApiConfig` stores host/port/context settings, API keys, users and per-principal permissions without requiring a web framework.",
+    "`createUser` and `createApiKey` add read/write roles plus supplied permissions; `ApiConfigBuilder` exposes fluent configuration.",
+    "`RuneProvider` supplies a `DragonRider` instance to consumers; constants in this package are shared by REST/console integrations."
+  ],
+  "dragon-rider-core/src/license": [
+    "`header.ftl` is a short FreeMarker file/project attribution template; `licenses.properties` is empty. The module POM points its license resolver at the root shared license directory."
+  ],
+  "dragon-rider-core/src/main/resources": [
+    "Versioned `dragon-rider-*.xsd` files define feature/property XML layouts; earlier schemas use a `features` root while later ones describe `dragon-rider` configuration.",
+    "`schema-ddl.sql` defines prefixed feature, role, property, custom-property and audit tables; `schema-drop.sql` drops dependent tables before features. `schema-ddl-db2.sql` is a separate schema-qualified variant."
+  ],
+  "dragon-rider-core/src/test/java/org/dragonrider/lab": [
+    "Test-source prototypes include conditional property evaluation and `PropertyFeature`, which converts a feature from its JSON representation.",
+    "`RelicVaultOverPropertyStore` experiments with storing feature representations through `PropertyStore`; these classes are not production-source APIs."
+  ],
+  "dragon-rider-core/src/test/java/org/dragonrider/test": [
+    "`AbstractDragonRiderTest` supplies mocked authorization and strategy collaborators; `AssertDragonRider` provides fluent feature/property/group assertions.",
+    "Facade tests cover construction, enable/disable, imports, audit/cache setup and auto-creation; `FeatureTest` covers model/context validation. The multithreaded auto-create test is separate."
+  ],
+  "dragon-rider-core/src/test/java/org/dragonrider/test/audit": [
+    "`AbstractEventRepositoryTest` supplies event generation and query/chart/purge checks shared by in-memory and JDBC suites.",
+    "Proxy tests reuse feature/property store contracts; `AuditBeanTest` checks event builders, counts and chart beans. `EventWorkerTest` exercises worker and publisher error paths.",
+    "Schema-focused `SettlementLedger` tests create an HSQL-backed repository and inspect table creation."
+  ],
+  "dragon-rider-core/src/test/java/org/dragonrider/test/cache": [
+    "`CacheProxyTest` checks target validation and feature/property delegation; `InMemoryCacheTest` checks cache values, eviction and TTL.",
+    "`CacheProxyWithPollingTest` starts a poller, changes the underlying store and waits for refresh. Keep thread cleanup and timing assumptions visible when editing these tests."
+  ],
+  "dragon-rider-core/src/test/java/org/dragonrider/test/parser": [
+    "Parser tests load matching XML fixtures from `src/test/resources` and inspect features, permissions, strategies and typed properties.",
+    "`FeatureXmlParserTest` includes import/export and missing-attribute cases; `XmlParserTest` covers malformed sections and invalid property/strategy definitions. Invalid fixtures are intentional."
+  ],
+  "dragon-rider-core/src/test/java/org/dragonrider/test/property": [
+    "`AbstractPropertyStoreJunitTest` supplies CRUD, fixed-value, invalid-input and default-value checks reused by JDBC and in-memory tests.",
+    "`PropertyTest`, `PropertyFactoryTest` and `MultiValuedPropertyTest` cover conversions and collection properties; `CardinalPoint` is a custom enum property fixture.",
+    "`EstateLedger` suites distinguish SQL errors, prefixed tables and schema creation; embedded HSQL databases are shut down in teardown."
+  ],
+  "dragon-rider-core/src/test/java/org/dragonrider/test/security": [
+    "`AuthorizationManagementTest` installs the shared mock authorization manager and compares allowed and denied feature roles.",
+    "It also checks behavior without a manager and authorization JSON; preserve the distinction between feature enabled state and user permission."
+  ],
+  "dragon-rider-core/src/test/java/org/dragonrider/test/store": [
+    "`CoreRelicVaultTestSupport` defines feature CRUD, validation, roles and group expectations shared by concrete stores.",
+    "In-memory tests exercise XML/map initialization; `RelicLedger` suites cover JDBC errors, prefix/schema variants, invalid data and XML setup. `JdbcFeatureDataSourceTest` covers data-source configuration."
+  ],
+  "dragon-rider-core/src/test/java/org/dragonrider/test/strategy": [
+    "Tests construct `DragonRider` from strategy-specific XML files and evaluate feature checks with explicit contexts.",
+    "Office-hour tests inject a calendar using `OfficeHourStrategy.OVERRIDE_DATE`; weighted, release-date, client and server filtering each have separate cases."
+  ],
+  "dragon-rider-core/src/test/java/org/dragonrider/test/strategy/el": [
+    "`ExpressionParserTest` supplies feature-state maps for boolean expressions; `ExpressionFlipStategyTest` changes feature states and evaluates the resulting dependent flag.",
+    "The strategy suite also passes context expressions; retain parser-tree expectations alongside end-to-end feature evaluation."
+  ],
+  "dragon-rider-core/src/test/java/org/dragonrider/test/utils": [
+    "Tests cover mapping/type resolution, validation, JSON marshaling, generated constants, IO and exception constructors.",
+    "`JdbcTestHelper` and `SqlScriptRunner` initialize SQL fixtures for JDBC suites; changes to script parsing affect multiple tests."
+  ],
+  "dragon-rider-core/src/test/java/org/dragonrider/test/web": [
+    "`ApiConfigTest` exercises API configuration setters and fluent builder methods, including authentication, authorization, documentation, host and port.",
+    "These are core configuration tests and do not start a REST server."
+  ],
+  "dragon-rider-core/src/test/resources": [
+    "XML fixtures cover valid feature/property imports, strategy parameters, missing attributes and deliberately invalid sections (`*-ko*` and `test-property*`). Preserve invalid inputs used by negative tests.",
+    "SQL fixtures populate ordinary, prefixed and named-schema stores; `ff-invalidstore.sql` supplies invalid store data. `applicationContext.xml` configures test beans and `logback.xml` controls test logging."
+  ],
+  "dragon-rider-rune-ward": [
+    "Spring integration JAR depending on core and `spring-context`; the POM uses Spring Test/aspects and `dragon-rider-test` for tests.",
+    "`runeward` contains AOP feature interception; `spring` contains annotation injection, XML namespace parsing and placeholder processing. Packaged Spring registration lives in `src/main/resources/META-INF`."
+  ],
+  "dragon-rider-rune-ward/src/main/java/org/dragonrider/runeward": [
+    "`FeatureAdvisor.invoke` interprets `@Flip`, checks the flag and can invoke an alternate Spring bean or alternate class. Disabled calls without an alternate can return null.",
+    "`FeatureAutoProxy` hooks Spring auto-proxy creation; `ContextLocation` selects how execution context is obtained. Preserve exception propagation and method resolution when changing interception."
+  ],
+  "dragon-rider-rune-ward/src/main/java/org/dragonrider/spring/autowire": [
+    "`AutowiredDRAGONRIDERBeanPostProcessor` scans fields after initialization for `@DRAGONRIDERProperty` and `@DRAGONRIDERFeature`, including inherited fields.",
+    "These annotations support injecting configured properties/features or their values; coordinate supported field types and required-value behavior with `PlaceHolderTest`."
+  ],
+  "dragon-rider-rune-ward/src/main/java/org/dragonrider/spring/namespace": [
+    "`DragonRiderNameSpaceHandler` registers parsers for the custom Spring XML namespace; constants centralize element/attribute names.",
+    "`DragonRiderBeanDefinitionParser` can initialize in-memory feature and property stores from an XML filename. The placeholder parser creates a configurer referring to the `dragonrider` bean."
+  ],
+  "dragon-rider-rune-ward/src/main/java/org/dragonrider/spring/placeholder": [
+    "`DragonRiderPropertiesPlaceHolderConfigurer` visits Spring bean definitions, skipping its own definition.",
+    "`PropertiesPlaceHolderBeanDefinitionVisitor` resolves `@dragonriderProperty{...}` and `@dragonriderFeature{...}` against configured maps; preserve missing-placeholder and recursion checks."
+  ],
+  "dragon-rider-rune-ward/src/main/resources": [
+    "`springns-tags-1.4.xsd` defines custom Spring bean/placeholder elements. Keep it aligned with the namespace parsers and `META-INF` mappings."
+  ],
+  "dragon-rider-rune-ward/src/main/resources/META-INF": [
+    "`spring.handlers` maps the custom namespace URI to a handler; `spring.schemas` maps the schema URI to the bundled XSD.",
+    "The checked-in handler string uses `org.dragon-rider...`, while Java packages use `org.dragonrider...`; do not assume resource registration was validated at runtime."
+  ],
+  "dragon-rider-rune-ward/src/test/java/META-INF": [
+    "`MANIFEST.MF` contains `Manifest-Version: 1.0` and an empty `Class-Path`; it is a test-tree manifest, not a Java package."
+  ],
+  "dragon-rider-rune-ward/src/test/java/org/dragonrider/placeholder": [
+    "`PlaceHolderTest` checks XML replacement and annotation injection into property objects, boxed/primitives and feature values.",
+    "`PropertyExotic.fromString` uppercases strings; `SampleBean` holds values asserted by the tests."
+  ],
+  "dragon-rider-rune-ward/src/test/java/org/dragonrider/runeward": [
+    "`FeatureAdvisorTest` toggles language flags to select alternate beans/classes and exercises invocation exceptions and namespace configuration.",
+    "Setup creates missing flags and teardown disables them. `FeatureAdvisorBisTest` contains an ignored invalid-use case; do not describe it as executed coverage."
+  ],
+  "dragon-rider-rune-ward/src/test/java/org/dragonrider/runeward/cglib": [
+    "CGLIB-focused advisor tests repeat alternate-bean/class and whole-class scenarios with an additional pass-through AspectJ aspect.",
+    "`AspectConfiguration` and `Aspect.aroundRestService` configure the extra interception layer; preserve proxy composition when editing."
+  ],
+  "dragon-rider-rune-ward/src/test/java/org/dragonrider/runeward/tag": [
+    "`DRAGONRIDERBeanPostProcessorTest` checks null-bean processing, custom Spring tags, authorization-manager wiring and context-location parsing.",
+    "Test resource strings should be checked against the actual `springctx-dragonridertags-*.xml` filenames before assuming a scenario loads successfully."
+  ],
+  "dragon-rider-rune-ward/src/test/java/org/dragonrider/runeward/test/context": [
+    "`ContextService` has thread-local and explicit-parameter greeting methods, with English/French implementations and a custom `ContextStrategy.evaluate`.",
+    "These service fixtures exercise context selection by the advisor rather than defining application services."
+  ],
+  "dragon-rider-rune-ward/src/test/java/org/dragonrider/runeward/test/exception": [
+    "`ApplicationException` is the runtime exception fixture thrown by alternate-service invocation tests."
+  ],
+  "dragon-rider-rune-ward/src/test/java/org/dragonrider/runeward/test/goodbye": [
+    "English/French `GoodbyeService` implementations provide alternate-bean and alternate-class methods.",
+    "Exception variants throw `ApplicationException` or `InvocationTargetException(null)` to exercise advisor unwrapping/error handling."
+  ],
+  "dragon-rider-rune-ward/src/test/java/org/dragonrider/runeward/test/greeting": [
+    "`GreetingService` and its English/French implementations return distinct greetings for advisor selection tests.",
+    "`GreetingServiceTest` toggles flags and checks ordinary, explicit-parameter and thread-local context calls."
+  ],
+  "dragon-rider-rune-ward/src/test/java/org/dragonrider/runeward/test/limit": [
+    "`InvalidParameter` builds a synthetic `MethodInvocation` and expects `IllegalArgumentException` from invalid advisor context use.",
+    "Nested service implementations are test fixtures for this validation case."
+  ],
+  "dragon-rider-rune-ward/src/test/java/org/dragonrider/runeward/test/noalterbean": [
+    "`SampleServiceFeature` echoes its argument for a feature-controlled method without an alternate bean.",
+    "`SampleServiceFeatureTest` exercises this no-alternative interception case."
+  ],
+  "dragon-rider-rune-ward/src/test/java/org/dragonrider/runeward/test/noannotation": [
+    "`GreetingService2` and English/French/German implementations exercise method selection where annotations are not supplied uniformly by the interface.",
+    "`RuneWardWithoutAnnotationTest` covers alternate Spring beans and classes; the English implementation also contains a self-call through `sayHallow`."
+  ],
+  "dragon-rider-rune-ward/src/test/java/org/dragonrider/runeward/test/service": [
+    "Repository and service stereotypes define two greeting methods backed by English/French implementations with distinct return values.",
+    "`FlippingRepositoryTest` and `FlippingServiceTest` toggle language features to check class-level selection through Spring stereotypes."
+  ],
+  "dragon-rider-rune-ward/src/test/java/org/dragonrider/runeward/test/wholeclass": [
+    "`WholeClassFlipping` has two methods implemented by English/French classes, returning different language/location strings.",
+    "`WholeClassFlippingTest` toggles the class-level feature and restores flags after each scenario."
+  ],
+  "dragon-rider-rune-ward/src/test/resources": [
+    "Spring contexts configure placeholder processing, advisor beans, unannotated services and custom namespace tags. `dragon-rider-test.xml` supplies an enabled sample flag.",
+    "Keep bean IDs and language-feature names synchronized with service fixtures; checked-in filenames and Java lookup strings are not always identical."
+  ],
+  "dragon-rider-security-spring": [
+    "Adapts core authorization to Spring Security; its POM declares Spring context and security core/web/config dependencies.",
+    "Tests use Spring contexts and a feature XML fixture under `src/test/resources`; this module supplies authorization integration, not feature persistence."
+  ],
+  "dragon-rider-security-spring/src/main/java/org/dragonrider/security": [
+    "`SpringSecurityAuthorisationManager` reads `Authentication` from `SecurityContextHolder` and converts granted authorities to feature permissions.",
+    "Anonymous authentication returns the name `anonymous`; `listAllPermissions` delegates to current-user permissions. Keep behavior aligned with authenticated/anonymous test contexts."
+  ],
+  "dragon-rider-security-spring/src/test/java/org/dragonrider/security/test": [
+    "`FlipSecurityTests` and `FlipSecurityTests2` install Spring security contexts and check allowed `first` versus denied `third` features.",
+    "Teardown restores the prior `SecurityContext`; retain isolation when extending these tests."
+  ],
+  "dragon-rider-security-spring/src/test/resources": [
+    "`applicationContext-dragon-rider-security.xml` wires test security beans; `test-dragon-rider-security-spring.xml` grants `ROLE_USER` to `first` and `X`/`Y` to `third`.",
+    "`logback.xml` configures console logging for these Spring tests."
+  ],
+  "dragon-rider-utils-json": [
+    "Jackson-based parsing/mapping JAR depending on core and `jackson-databind`; test support and JUnit are test dependencies.",
+    "Parsers reconstruct core objects from JSON while `utils/mapping` implements string-valued storage mapper contracts."
+  ],
+  "dragon-rider-utils-json/src/main/java/org/dragonrider/utils/json": [
+    "`EventJsonParser`, `FeatureJsonParser` and `PropertyJsonParser` reconstruct domain objects and collections from Jackson-parsed JSON.",
+    "Event parsing restores fields such as `id`, `timestamp`, host and action; feature parsing restores permissions and strategies. Invalid JSON is wrapped as `IllegalArgumentException`.",
+    "`DragonRiderCustomObjectMapper` provides shared mapper configuration; preserve core JSON field names across parser changes."
+  ],
+  "dragon-rider-utils-json/src/main/java/org/dragonrider/utils/mapping": [
+    "`JsonStringEventMapper`, `JsonStringFeatureMapper` and `JsonStringPropertyMapper` implement core mapper interfaces for JSON strings.",
+    "`toStore` uses domain JSON serialization and returns null for a null domain object; `fromStore` delegates to the corresponding parser."
+  ],
+  "dragon-rider-utils-json/src/test/java/org/dragonrider/utils/json": [
+    "Parser tests cover object/array round trips, serialization, empty arrays and malformed JSON; feature tests also exercise strategy JSON.",
+    "`CustomObjectMapperTest` checks mapper construction. The XML fixture supplies features with roles and typed custom properties."
+  ],
+  "dragon-rider-utils-json/src/test/resources": [
+    "`test-dragon-rider-parser.xml` defines `sayHello`/`sayGoodBye` feature data with roles and custom properties for JSON round-trip tests."
+  ],
+  "dragon-rider-test": [
+    "Publishes reusable JUnit test support as a normal JAR: its abstract suites and assertion helpers intentionally live in `src/main/java`.",
+    "The POM makes core, JUnit and logging available to consumers; HSQLDB, Mockito and Spring JDBC are test dependencies for validating this support library."
+  ],
+  "dragon-rider-test/src/main/java/org/dragonrider/test": [
+    "`AssertDragonRider` offers fluent assertions for feature/property existence, group membership, roles and strategy metadata.",
+    "`TestsDragonRiderConstants` centralizes fixture names/expected values used by downstream adapter suites. Changes can affect many modules."
+  ],
+  "dragon-rider-test/src/main/java/org/dragonrider/test/audit": [
+    "`EventRepositoryTestSupport` generates audit/feature-usage events and supplies inherited repository query, hit-count, time-series and purge tests.",
+    "Concrete adapter tests implement `initRepository`; preserve shared query expectations when extending the contract."
+  ],
+  "dragon-rider-test/src/main/java/org/dragonrider/test/cache": [
+    "`AbstractCacheManagerJUnitTest` initializes a supplied cache manager and clears feature/property caches after tests.",
+    "Inherited tests check insertion, duplicate puts, eviction and clearing; concrete modules supply `getCacheManager()`."
+  ],
+  "dragon-rider-test/src/main/java/org/dragonrider/test/propertystore": [
+    "`PropertyStoreTestSupport` defines inherited typed-property CRUD, fixed-value and invalid-name/error tests.",
+    "Concrete adapters implement `initPropertyStore`; keep expected exception behavior aligned with core property store contracts."
+  ],
+  "dragon-rider-test/src/main/java/org/dragonrider/test/security": [
+    "`DefaultAuthorisationManager` is a configurable test implementation exposing current and complete permission sets.",
+    "Constructors/setters seed permissions for feature checks; its `toJson` returns the class name rather than a full authorization document."
+  ],
+  "dragon-rider-test/src/main/java/org/dragonrider/test/store": [
+    "`RelicVaultTestSupport` supplies inherited feature CRUD, group, role and invalid-input checks for storage adapters.",
+    "Concrete tests provide `initStore`; `enablePause` defaults to zero and lets implementations account for delayed persistence visibility."
+  ],
+  "dragon-rider-test/src/main/resources": [
+    "`test-dragon-rider-features.xml` is a published fixture used by reusable suites and module tests.",
+    "`logback-test.xml` and `logback.xml` configure console logging with different Spring logger levels. The parent JAR plugin excludes `**/logback.xml` from packaged JARs; distinguish source resources from artifact contents."
+  ],
+  "dragon-rider-test/src/test/java/org/dragonrider/test/security": [
+    "`AssertTest` seeds in-memory stores and a default permission manager to test fluent assertions.",
+    "`DefaultAuthorisationTest` checks permission setters/constructors and the manager serialization method."
+  ],
+  "dragon-rider-test/src/test/java/org/dragonrider/test/store": [
+    "In-memory subclasses validate the published event, feature, property and cache support suites.",
+    "`AbstractCacheManagerTest` invokes shared suite methods directly; `MockPropertyStore` and `MockRelicVault` supply stub behavior for error/coverage cases."
+  ],
+  "dragon-rider-citadel-watch": [
+    "Spring JMX management integration over core, with Spring context declared in its POM.",
+    "`README.md` describes management operations; source and tests distinguish implemented MBeans from empty client shells."
+  ],
+  "dragon-rider-citadel-watch/src/main/java/org/dragonrider/citadelwatch": [
+    "`DRAGONRIDERMBean` exposes feature status, enable/disable and permission operations using Spring managed-resource annotations.",
+    "`RelicVaultMBeanSpring` delegates the feature store interface. `RelicVaultMBean` has no operational implementation; inspect source before extending the management surface."
+  ],
+  "dragon-rider-citadel-watch/src/main/java/org/dragonrider/citadelwatch/client": [
+    "`EventRepositoryCitadelWatchClient`, `PropertyStoreCitadelWatchClient` and `RelicVaultCitadelWatchClient` are empty classes.",
+    "No remote repository protocol is implemented here; their current tests only instantiate them."
+  ],
+  "dragon-rider-citadel-watch/src/test/java/org/dragonrider/citadelwatch": [
+    "`DRAGONRIDERMBeanTest` uses an MBean connection to inspect feature status and invoke enable/disable and role changes.",
+    "Connection/server teardown is explicit. `SampleCITADELWATCH.main` is an empty sample entry point."
+  ],
+  "dragon-rider-citadel-watch/src/test/java/org/dragonrider/citadelwatch/client": [
+    "Each client test asserts that its corresponding empty client class can be constructed; these are not remote-store behavior tests."
+  ],
+  "dragon-rider-citadel-watch/src/test/resources": [
+    "The Spring application context configures management test beans; `test-dragon-rider-citadel-watch.xml` defines enabled, disabled and role-protected sample features."
+  ],
+  "dragon-rider-herald-hall": [
+    "Interactive command-line integration using Commons CLI, Jansi and Spring-backed configuration; its POM also depends on rune-ward and rune-coffer.",
+    "`MainHeraldHall` is the source entry point; command parsing and terminal display are separated. The exec plugin appears under plugin management and its configured class spelling should be checked against source."
+  ],
+  "dragon-rider-herald-hall/src/main/java/org/dragonrider/heraldhall": [
+    "`MainHeraldHall` drives the prompt loop; `DragonRiderHeraldHallProcessor.evaluate` handles commands and loads environments from a Spring context.",
+    "`DragonRiderHeraldHallOptions` builds Commons CLI options for connection, feature/group, role and property operations; `DragonRiderHeraldHallDisplay` renders help and store contents."
+  ],
+  "dragon-rider-herald-hall/src/main/java/org/dragonrider/heraldhall/ansi": [
+    "Color and text-attribute enums plus `AnsiConstants` define escape sequences used by `AnsiTerminal`.",
+    "`AnsiTerminal` provides fluent print/color helpers and warning/info/error output; preserve terminal reset sequences when adjusting display methods."
+  ],
+  "dragon-rider-herald-hall/src/main/java/org/dragonrider/heraldhall/util": [
+    "`OSUtil` detects the operating system using `OSSupported`; the command-line module uses this utility for platform-dependent behavior.",
+    "Keep OS detection separate from ANSI rendering and command parsing."
+  ],
+  "dragon-rider-herald-hall/src/license": [
+    "`header.ftl` contains the local FreeMarker attribution line; `licenses.properties` is empty. The POM resolves shared licenses through root `src/license`."
+  ],
+  "dragon-rider-herald-hall/src/test/java/org/dragonrider/heraldhall": [
+    "`AbstractCommandLineTest` captures standard output/error for command-result assertions. Connected and disconnected tests exercise different processor states.",
+    "`ParserTest` covers CLI parsing; `AnsiTerminalTest` checks ANSI enums, OS helpers and entry-point simulation. Preserve stream cleanup when changing fixtures."
+  ],
+  "dragon-rider-herald-hall/src/test/resources": [
+    "`dragon-rider-herald-hall-config.xml` defines Spring environments and `dragon-rider-herald-hall-features.xml` supplies sample flags/custom properties.",
+    "`main.cmd` is a Windows launcher fixture. Inspect its actual classpath and entry-point strings before using it."
+  ],
+  "dragon-rider-strategy-oracle-brew": [
+    "Implements a core `ToggleDoctrine` using Drools core/compiler 6.3.0.Final as declared in the POM.",
+    "Tests demonstrate both DRL-file and named KIE-base configuration; rule resources live under `src/test/resources`."
+  ],
+  "dragon-rider-strategy-oracle-brew/src/main/java/org/dragonrider/oraclebrew": [
+    "`DragonRiderOracleBrewToggleDoctrine` initializes/evaluates a rule-backed feature strategy; request objects carry feature name, context and evaluated/toggled flags.",
+    "`DragonRiderOracleBrewService` maintains a shared initialized KIE session and fires rules. Its initialization guards reject uninitialized access and repeated initialization; account for this shared state in callers/tests."
+  ],
+  "dragon-rider-strategy-oracle-brew/src/test/java/org/dragonrider/oraclebrew": [
+    "Four test classes demonstrate programmatic versus XML configuration using DRL files or a named KIE base.",
+    "Each creates/loads feature `f1` and checks its existence/evaluation; resource names in lookup strings should be compared with the checked-in files before execution."
+  ],
+  "dragon-rider-strategy-oracle-brew/src/test/resources": [
+    "`dragon-rider-drl.xml` and `dragon-rider-kbase.xml` configure rule strategies; `dragon-riderOracleBrewSample.drl` imports the request type and declares a store global.",
+    "Keep rule package/import names and XML strategy parameters aligned with the Java implementation and KIE metadata."
+  ],
+  "dragon-rider-strategy-oracle-brew/src/test/resources/META-INF": [
+    "`kmodule.xml` declares the `SampleDRAGONRIDEROracleBrewtrategy` KIE base and `dragon-riderOracleBrewStrategy` session used by named-base examples."
+  ],
+  "dragon-rider-store-ember-ledger": [
+    "Archaius integration built on `dragon-rider-store-guild-charter`; the POM declares `archaius-core` 0.7.3 and Spring context/core.",
+    "Adapters expose a core property store to Archaius polling and wrap configuration as a property store. Tests live under `emberledger` with XML/properties fixtures."
+  ],
+  "dragon-rider-store-ember-ledger/src/main/java/org/dragonrider/emberledger": [
+    "`DragonRiderPolledConfigurationSource.poll` converts every property to `asString()` and returns a full `PollResult`; it rejects a missing source store.",
+    "`PropertyStoreEmberLedger` extends the Commons Configuration adapter, including construction from a core `PropertyStore`. Preserve the string-valued configuration boundary."
+  ],
+  "dragon-rider-store-ember-ledger/src/test/java/org/dragonrider/emberledger": [
+    "Tests install Archaius dynamic configuration with a fixed-delay polling scheduler and verify property reads from a core store.",
+    "Other suites reuse `PropertyStoreTestSupport` through Commons Configuration/polled sources; overrides document limits around fixed values and typed properties."
+  ],
+  "dragon-rider-store-ember-ledger/src/test/resources": [
+    "`application.properties` supplies keys `a`–`g` with strings, numbers, boolean/list text and a log level.",
+    "The two XML files supply core property metadata and configuration values used by the Archaius bridge tests."
+  ],
+  "dragon-rider-store-guild-charter": [
+    "Bidirectional core property-store/Apache Commons Configuration bridge; the POM declares Commons Configuration 1.10.",
+    "Production adapters live in `commonsconf`; tests compare configuration getters and property-store contract behavior using XML and `.properties` inputs."
+  ],
+  "dragon-rider-store-guild-charter/src/main/java/org/dragonrider/commonsconf": [
+    "`DragonCharter` extends `AbstractConfiguration` over a core `PropertyStore`, supporting key iteration, property mutation and prefix-based subsets. Subset keys retain their original names.",
+    "`PropertyStoreGuildCharter` adapts Commons Configuration back to the core store API; it tests key existence with `containsKey` and deletes with `clearProperty`. Keep type/metadata limitations visible."
+  ],
+  "dragon-rider-store-guild-charter/src/test/java/org/dragonrider/commonsconf": [
+    "`DragonCharterTest` covers subsets, key lookup, primitive getters, defaults, mutations and missing values.",
+    "`GuildCharterWithPropertyStoreTest` places the adapter in a `CompositeConfiguration`; `PropertyStoreGuildCharterTest` reuses shared store tests with overrides for configuration limitations."
+  ],
+  "dragon-rider-store-guild-charter/src/test/resources": [
+    "`application.properties` contains simple keys `a`–`g`; XML fixtures supply typed core properties, fixed values and descriptions for conversion tests."
+  ],
+  "dragon-rider-store-spring-sky-charter": [
+    "Spring Cloud Config integration directory with its own POM, absent from the root reactor module list.",
+    "The POM references `dragon-rider-spring-boot-starter` and JSON/test artifacts at `1.6.6-SNAPSHOT`, plus Spring Cloud Config Server 1.4.6; these differ from the root project version.",
+    "There is no test source tree here. `DragonRiderEnvironmentRepository.findOne` is a stub returning null; do not describe this integration as complete."
+  ],
+  "dragon-rider-store-spring-sky-charter/src/main/java/org/dragonrider/spring/skycharter/source": [
+    "`DragonRiderPropertySource` enumerates core property names and returns property objects; a missing name yields null.",
+    "`DragonRiderPropertySourceLocator.locate` supplies this source during bootstrap, and `DragonRiderBootstrapConfiguration` registers the locator bean. Keep registration strings aligned with actual packages."
+  ],
+  "dragon-rider-store-spring-sky-charter/src/main/java/org/dragonrider/spring/skycharter/store": [
+    "`DragonRiderPropertyStoreSpringConfig` reads from a Spring `PropertySource`; create, delete and clear throw `UnsupportedOperationException` for read-only sources.",
+    "`DragonRiderEnvironmentRepository.findOne` currently returns null. Do not infer server-side configuration lookup behavior from its interface alone."
+  ],
+  "dragon-rider-store-spring-sky-charter/src/main/resources": [
+    "`application.properties` is empty. `META-INF/spring.factories` carries bootstrap registration; there are no application settings defined in this file."
+  ],
+  "dragon-rider-store-spring-sky-charter/src/main/resources/META-INF": [
+    "`spring.factories` registers a Spring Cloud bootstrap configuration using a class-name string.",
+    "The string uses `org.dragon-rider.spring.sky-charter...` while Java declares `org.dragonrider.spring.skycharter...`; runtime discovery is not established by this metadata alone."
+  ],
+  "dragon-rider-store-willow-ledger": [
+    "Spring JDBC implementations of core feature, property and event repositories; the POM declares Spring JDBC/context and test-scoped HSQLDB.",
+    "`TreasuryLedger`, `CustodyLedger` and `AuditLedger` share core SQL conventions via `JdbcQueryBuilder`, with local Spring row mappers."
+  ],
+  "dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store": [
+    "`TreasuryLedger` handles features/roles/groups, `CustodyLedger` handles typed properties and `AuditLedger` handles audit events through Spring `JdbcTemplate`.",
+    "Schema creation checks table existence before issuing core query-builder DDL. Keep configurable prefix/schema handling aligned across these stores."
+  ],
+  "dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/dto": [
+    "`HitCountDto` is the serializable aggregation result bean used by hit-count row mapping and audit queries."
+  ],
+  "dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/rowmapper": [
+    "Spring `RowMapper` implementations reconstruct features, events, custom properties, role information and `HitCountDto` aggregation rows.",
+    "Event/custom-property mappers delegate to core JDBC mappers; preserve query column names and the hit-count mapper configuration when changing SQL."
+  ],
+  "dragon-rider-store-willow-ledger/src/test/java/org/dragonrider/test/store": [
+    "Shared feature/property/event support suites are instantiated with embedded HSQL data sources and Spring JDBC stores.",
+    "Separate tests cover prefixed/named schemas, XML data sources, schema creation and missing data-source errors. Teardown shuts down embedded databases."
+  ],
+  "dragon-rider-store-willow-ledger/src/test/resources": [
+    "`applicationContext-jdbc-test.xml` wires JDBC test beans; `ff-store.sql` seeds ordinary tables and `schemanamed-ff-store.sql` seeds schema-qualified tables.",
+    "`ddl-prefix-schema.sql` and `ddl-prefix-data.sql` use `T_DRAGONRIDER_*_01` tables for query-builder prefix/suffix tests."
+  ],
+  "dragon-rider-store-titan-hold-griffin-seal": [
+    "AWS Systems Manager Parameter Store property adapter; its POM declares `aws-java-sdk-ssm` 1.11.505 and core.",
+    "Only properties are implemented. The test tree contains unit-named and `*IT` suites; inspect ignore annotations and service setup before treating them as runnable checks."
+  ],
+  "dragon-rider-store-titan-hold-griffin-seal/src/main/java/org/dragonrider/awsssm/store": [
+    "`PropertyStoreTitanHoldGRIFFINSEAL` addresses SSM parameters as `path + \"/\" + name`; reads return string-valued `EstateScroll` objects.",
+    "The adapter translates parameter-not-found errors to core property errors, supports XML loading and validates path shape. Typed metadata/fixed-value constraints are not reconstructed by its string reads."
+  ],
+  "dragon-rider-store-titan-hold-griffin-seal/src/test/java/org/dragonrider/awsssm/store": [
+    "Suites initialize `/Dev/dragonrider`, seed string parameters and clear the store in teardown; they validate leading/trailing slash rules.",
+    "The unit-named test class is marked `@Ignore`, and some typed/fixed-value checks are ignored or overridden. The IT suite adds XML import scenarios; these are service-facing tests."
+  ],
+  "dragon-rider-store-titan-hold-griffin-seal/src/test/resources": [
+    "`dragon-rider-properties.xml` provides property values including `c` and `d` for the SSM adapter XML-import tests."
+  ],
+  "dragon-rider-store-council-seal": [
+    "Consul key/value adapters for core feature/property stores; the POM declares Orbitz `consul-client`, JSON utilities and embedded-consul for tests.",
+    "`CouncilSealConnection` implements the core key/value driver; concrete stores reuse generic key/value CRUD with JSON mappings."
+  ],
+  "dragon-rider-store-council-seal/src/main/java/org/dragonrider/councilseal": [
+    "`CouncilSealConnection` reads/writes Consul keys and registers/unregisters feature/property dictionary entries.",
+    "Missing stored values produce an error mentioning dictionary consistency. `CouncilSealConstants` centralizes key conventions; update registrations alongside deletes."
+  ],
+  "dragon-rider-store-council-seal/src/main/java/org/dragonrider/councilseal/store": [
+    "`RelicVaultCouncilSeal` and `PropertyStoreCouncilSeal` specialize the generic core key/value stores with string JSON mappers and a `CouncilSealConnection`.",
+    "Keep constructors wiring both driver and mapper; CRUD behavior otherwise comes from the core base classes."
+  ],
+  "dragon-rider-store-council-seal/src/test/java/org/dragonrider/cache/store": [
+    "Embedded Consul tests create clients targeting `http://localhost:8800`, import feature/property XML and inherit common store contracts.",
+    "Class cleanup closes the embedded Consul process; these tests involve service lifecycle despite residing outside the `it` subpackage."
+  ],
+  "dragon-rider-store-council-seal/src/test/java/org/dragonrider/cache/store/it": [
+    "`*TestIT` suites instantiate the default Consul connection, import XML fixtures and inherit property/feature store checks.",
+    "These depend on the default connection endpoint; they do not start an embedded process in their local setup."
+  ],
+  "dragon-rider-store-council-seal/src/test/resources": [
+    "`dragon-rider.xml` defines features, groups, permissions and properties imported by both embedded and external Consul suites."
+  ],
+  "dragon-rider-store-ember-forge": [
+    "Ignite integration layered on the rune-coffer JCache adapter; the POM declares `ignite-core`.",
+    "Local JCache provider/manager wrappers supply the engine to shared feature/property stores. Tests start an engine with `Ignition.start()` and close it afterward."
+  ],
+  "dragon-rider-store-ember-forge/src/main/java/org/dragonrider/emberforge": [
+    "`DragonRiderCacheManagerEmberForge` extends the shared JCache manager and supplies `EmberForgeCachingProviderImpl`.",
+    "Provider initialization rejects a missing engine instance; preserve explicit engine ownership when constructing this manager."
+  ],
+  "dragon-rider-store-ember-forge/src/main/java/org/dragonrider/emberforge/runecoffer": [
+    "`EmberForgeCachingManagerImpl.createCache` names the cache, selects transactional atomicity and calls the engine’s `getOrCreateCache`.",
+    "`EmberForgeCachingProviderImpl` wraps that manager and closes the engine from its `close` overloads; optional features report unsupported."
+  ],
+  "dragon-rider-store-ember-forge/src/main/java/org/dragonrider/emberforge/store": [
+    "`RelicVaultEmberForge` and `PropertyStoreEmberForge` extend rune-coffer stores, configuring the local engine-backed cache manager.",
+    "Feature/property CRUD is inherited; adapt provider construction here rather than duplicating the shared store logic."
+  ],
+  "dragon-rider-store-ember-forge/src/test/java/org/dragonrider/emberforge": [
+    "`CacheManagerEmberForgeTest` supplies an engine-backed manager to `AbstractCacheManagerJUnitTest`.",
+    "Class setup starts the engine with `Ignition.start`; teardown closes it."
+  ],
+  "dragon-rider-store-ember-forge/src/test/java/org/dragonrider/emberforge/store": [
+    "Feature and property tests instantiate the engine-backed stores, import `dragonrider.xml` by lookup string and reuse the published store contracts.",
+    "Each class starts and closes its engine; compare lookup strings with the actual resource filenames before execution."
+  ],
+  "dragon-rider-store-ember-forge/src/test/resources": [
+    "`dragon-rider.xml` is the checked-in feature/property fixture for engine store tests; Java resource lookups use a different spelling."
+  ],
+  "dragon-rider-store-storm-forge": [
+    "Hazelcast cache/store adapter extending rune-coffer JCache implementations; the POM pins Hazelcast 3.5.3.",
+    "Production code provides manager initialization and thin feature/property constructors; tests include a separate cluster configuration XML."
+  ],
+  "dragon-rider-store-storm-forge/src/main/java/org/dragonrider/stormforge": [
+    "`CacheManagerStormForge.initCachingProvider` requires a configuration and creates an instance before using `HazelcastServerCachingProvider`.",
+    "It extends `DragonRiderRuneCofferManager`; cache operations come from that shared manager."
+  ],
+  "dragon-rider-store-storm-forge/src/main/java/org/dragonrider/stormforge/store": [
+    "`PropertyStoreStormForge` and `RelicVaultStormForge` specialize rune-coffer stores using the configured StormForge cache manager.",
+    "Keep provider-specific construction here while preserving shared feature/property semantics."
+  ],
+  "dragon-rider-store-storm-forge/src/test/java/org/dragonrider/stormforge": [
+    "`CacheManagerStormForgeTest` supplies a `CacheManagerStormForge` to the shared cache contract tests. Inspect its configured provider setup before running it."
+  ],
+  "dragon-rider-store-storm-forge/src/test/java/org/dragonrider/stormforge/store": [
+    "Property and feature subclasses return configured local store fields to the shared JUnit contract suites.",
+    "Retain store initialization and the fixture relationship when changing constructors or cache configuration."
+  ],
+  "dragon-rider-store-storm-forge/src/test/resources": [
+    "`storm-forge-config.xml` contains group configuration and disables the management center; it is a separate format from core feature XML.",
+    "`dragon-rider.xml` seeds feature/property data and `logback.xml` configures console logging."
+  ],
+  "dragon-rider-store-raven-roost": [
+    "Ehcache 2 adapter with feature/property stores and a cache provider; the POM declares `net.sf.ehcache:ehcache` 2.10.6.",
+    "Terracotta dependencies and a `pre-integration-test` system-property configuration support a separate distributed-store IT. The event repository source is a stub."
+  ],
+  "dragon-rider-store-raven-roost/src/main/java/org/dragonrider/cache": [
+    "`FeatureCacheProviderRavenRoost` implements core caching using separate Ehcache feature/property caches.",
+    "Initialization creates a `CacheManager` from optional configuration and adds the named caches if absent; eviction/list operations use native cache keys."
+  ],
+  "dragon-rider-store-raven-roost/src/main/java/org/dragonrider/ravenroost": [
+    "`DragonRiderRavenRoostWrapper` centralizes native feature/property cache access and cache-manager configuration.",
+    "`DRAGONRIDERRavenRoostConstants` holds module constants; keep cache names consistent with store and provider consumers."
+  ],
+  "dragon-rider-store-raven-roost/src/main/java/org/dragonrider/store": [
+    "`RelicVaultRavenRoost` and `PropertyStoreRavenRoost` store domain values as Ehcache elements and expose core CRUD/group/property operations.",
+    "`EventRepositoryRavenRoost` returns false/null or performs no work in its methods; it does not implement usable audit persistence."
+  ],
+  "dragon-rider-store-raven-roost/src/test/java/org/dragonrider/cache": [
+    "Tests exercise the shared cache contract and caching proxies around feature/property stores.",
+    "`RavenRoostCacheManagerTest2` checks that feature reads/creation populate the cache; preserve cache clearing/teardown between scenarios."
+  ],
+  "dragon-rider-store-raven-roost/src/test/java/org/dragonrider/store": [
+    "Feature and property suites import XML data and exercise cache configuration constructors plus shared store contracts.",
+    "Feature cleanup deletes stored entries; property tests include date/fixed-value behavior and wrapper access."
+  ],
+  "dragon-rider-store-raven-roost/src/test/java/org/dragonrider/terracotta/it": [
+    "`RelicVaultTerracottaTestIT` builds a native cache configuration with a Terracotta URL and memory limits before reusing feature-store checks.",
+    "This distributed test has a service boundary beyond local in-memory cache tests; inspect its endpoint and `tc-config.xml`."
+  ],
+  "dragon-rider-store-raven-roost/src/test/resources": [
+    "`raven-roost.xml` defines cache expiry/heap/disk settings; `tc-config.xml` defines Terracotta server ports and paths under `target`.",
+    "`dragon-rider.xml`, `dragon-rider-properties.xml` and `test-raven-roostProvider.xml` provide feature/property fixture data for store/proxy tests."
+  ],
+  "dragon-rider-store-rune-coffer": [
+    "Provider-neutral JCache integration using `javax.cache:cache-api` 1.1.1. Ehcache, Hazelcast and the JSR107 reference implementation are test dependencies.",
+    "The shared manager and feature/property stores are extended by engine-specific modules such as ember-forge and storm-forge."
+  ],
+  "dragon-rider-store-rune-coffer/src/main/java/org/dragonrider/cache": [
+    "`DragonRiderRuneCofferManager` implements core caching through JCache providers/managers and separate typed feature/property caches.",
+    "Cache creation checks for an existing named cache before creating one with the supplied configuration. Provider class names and native-cache access are part of initialization behavior."
+  ],
+  "dragon-rider-store-rune-coffer/src/main/java/org/dragonrider/store": [
+    "`RelicVaultRuneCoffer` and `PropertyStoreRuneCoffer` implement core store operations using the shared JCache manager.",
+    "Reads translate missing cache entries into core not-found exceptions; creates reject duplicates. Preserve role/group and typed-property behavior in provider subclasses."
+  ],
+  "dragon-rider-store-rune-coffer/src/test/java/org/dragonrider/cache": [
+    "Provider tests reuse the shared cache suite with Ehcache-style and reference-implementation providers.",
+    "`FeatureCacheProviderRuneCofferRITest` also checks native-cache access, property/feature eviction and uninitialized-manager errors."
+  ],
+  "dragon-rider-store-rune-coffer/src/test/java/org/dragonrider/cache/store": [
+    "Feature-store tests exercise provider-backed CRUD, roles/groups and invalid inputs; the RI subclass reuses published `RelicVaultTestSupport`.",
+    "Initialization imports XML and cleanup deletes all features; changing provider names or cache lifecycle affects both variants."
+  ],
+  "dragon-rider-store-rune-coffer/src/test/java/org/dragonrider/propertystore": [
+    "Property tests check provider-backed CRUD, typed/fixed values, validation and missing entries.",
+    "The RI subclass uses `PropertyStoreTestSupport`; the other class contains explicit cases. Keep their provider setup and XML import consistent."
+  ],
+  "dragon-rider-store-rune-coffer/src/test/resources": [
+    "`raven-roost.xml` holds provider cache settings with expiry/storage options.",
+    "`dragon-rider.xml` and `test-raven-roostProvider.xml` supply feature/property/group fixtures consumed by the JCache store tests."
+  ],
+  "dragon-rider-store-goblin-vault": [
+    "HBase-backed feature/property/audit adapter; the POM declares `hbase-client` 1.3.1 plus core and JSON utilities.",
+    "`README.MD` describes table/column-family examples. Production connection, byte mappers and stores are separated; tests construct service connections rather than an embedded HBase server."
+  ],
+  "dragon-rider-store-goblin-vault/src/main/java/org/dragonrider/goblinvault": [
+    "`GoblinVaultConnection` validates configuration, checks server availability and creates/truncates tables through HBase admin connections.",
+    "`GoblinVaultConstants` centralizes table, column-family and qualifier identifiers; keep byte constants aligned with mapper columns."
+  ],
+  "dragon-rider-store-goblin-vault/src/main/java/org/dragonrider/goblinvault/mapper": [
+    "Feature/property/event mappers construct HBase `Put` rows using UID/name identifiers and convert result columns back to domain objects.",
+    "Feature columns include enabled state, description, group, roles and strategy/custom data. Preserve byte encoding and column-family distinctions when changing persisted fields."
+  ],
+  "dragon-rider-store-goblin-vault/src/main/java/org/dragonrider/goblinvault/store": [
+    "Stores create their required HBase tables/column families and use `Get`, `Put` and scan operations for core contracts.",
+    "Property existence checks whether a fetched row is empty; audit saves use the event mapper. IO failures are translated into feature/property/audit access exceptions."
+  ],
+  "dragon-rider-store-goblin-vault/src/test/java/org/dragonrider/goblinvault": [
+    "Feature/property/event test subclasses create connections using configured host/port values and reuse published contract tests.",
+    "Setup may create schemas and import fixtures; these cases require the configured service and are not an in-process database simulation."
+  ],
+  "dragon-rider-store-goblin-vault/src/test/resources": [
+    "`goblin-vault-site.xml` contains distributed-mode and ZooKeeper quorum/client-port settings, including a concrete remote address.",
+    "`dragon-rider.xml` supplies core feature/property fixtures. These configuration strings are checked-in inputs, not evidence that a service is available."
+  ],
+  "dragon-rider-store-knot-weaver": [
+    "Neo4j graph stores for features and properties; the POM uses Neo4j plus test-JAR dependencies and binds Failsafe integration-test/verify goals.",
+    "Graph labels/relationships, mapping and store queries are separate packages. Test fixtures use impermanent graph databases."
+  ],
+  "dragon-rider-store-knot-weaver/src/main/java/org/dragonrider/knotweaver": [
+    "`DragonRiderKnotWeaverLabels` implements Neo4j `Label`; `DragonRiderKnotWeaverRelationShips` implements `RelationshipType`.",
+    "Constants define node attributes and Cypher queries shared by stores/mappers. Preserve feature/group/property labels and relationship names across query changes."
+  ],
+  "dragon-rider-store-knot-weaver/src/main/java/org/dragonrider/knotweaver/mapper": [
+    "`KnotWeaverMapper` reconstructs features, strategies and typed properties from Neo4j nodes.",
+    "Feature mapping restores UID/enabled state and optional description/roles; property mapping validates required node data. Coordinate node attributes with graph constants."
+  ],
+  "dragon-rider-store-knot-weaver/src/main/java/org/dragonrider/knotweaver/store": [
+    "`RelicVaultKnotWeaver` implements feature, role and group operations using Cypher and graph transactions; `PropertyStoreKnotWeaver` handles typed property nodes.",
+    "Existence queries use named parameters and result counts. Keep relationship cleanup, group membership and schema constraints aligned when mutating nodes."
+  ],
+  "dragon-rider-store-knot-weaver/src/test/java/org/dragonrider/knotweaver": [
+    "Store suites create impermanent Neo4j databases and schema constraints, then inherit feature/property contracts.",
+    "Limit tests cover deleting the last element, changing groups and removing invalid groups; mapper tests mock missing property data. Database shutdown belongs in fixture cleanup."
+  ],
+  "dragon-rider-store-knot-weaver/src/test/resources": [
+    "`dragon-rider.xml` supplies domain fixture data.",
+    "Despite its `.properties` extension, `knot-weaver-queries.properties` contains Cypher examples for deletion, indexes and `PROPERTY_OF` relationships; it is not ordinary key/value configuration."
+  ],
+  "dragon-rider-store-shaman-scroll-v3": [
+    "MongoDB document adapter using `mongo-java-driver` 3.2.2 with `provided` scope; Fongo is a test dependency.",
+    "`mongo/mapper` defines BSON document conversion/builders; `mongo/store` implements feature/property/event methods. Do not assume every audit query is complete."
+  ],
+  "dragon-rider-store-shaman-scroll-v3/src/main/java/org/dragonrider/mongo": [
+    "`ShamanScrollConstants` centralizes default database/collection names and persisted feature/property field names.",
+    "Mapper and store subpackages share these constants; coordinate field-name changes with BSON builders and tests."
+  ],
+  "dragon-rider-store-shaman-scroll-v3/src/main/java/org/dragonrider/mongo/mapper": [
+    "`FeatureDocumentBuilder` and `PropertyDocumentBuilder` construct field/filter documents for Mongo operations.",
+    "`MongoFeatureMapper` and `MongoPropertyMapper` restore typed domain metadata; `MongoEventMapper.toStore` parses event JSON into a `Document` and restores fields explicitly on reads. Preserve numeric types as well as field names."
+  ],
+  "dragon-rider-store-shaman-scroll-v3/src/main/java/org/dragonrider/mongo/store": [
+    "Feature and property stores issue collection operations such as `insertOne`, `find` and count-based existence checks using local BSON builders.",
+    "`EventRepositoryMongo.createSchema` creates the configured collection if absent; `saveEvent` rejects null then inserts mapped event data. Audit query support is incomplete: `getEventByUUID` returns null, `getAuditTrail` returns an empty series and `purgeAuditTrail` does nothing."
+  ],
+  "dragon-rider-store-shaman-scroll-v3/src/test/java/org/dragonrider/test/store": [
+    "Fongo-backed feature/property suites reuse store contracts and accept collection objects directly.",
+    "`DBObjectBuilderTest` checks query builders and event mapper round trips; the feature suite includes empty-list attribute handling. These fixtures differ from external Mongo service tests."
+  ],
+  "dragon-rider-store-shaman-scroll-v3/src/test/resources": [
+    "`dragon-rider.xml` is a `features`-root fixture with enabled flags, roles and custom properties for Mongo adapter scenarios."
+  ],
+  "dragon-rider-store-sorceress-chronicle": [
+    "Cassandra driver integration for feature/property/audit persistence; the POM declares DataStax driver 3.5.1 and Cassandra Unit for tests.",
+    "Connection/session setup, row mapping and CQL construction are grouped separately from the concrete store package. Production CQL and test query examples are distinct resources."
+  ],
+  "dragon-rider-store-sorceress-chronicle/src/main/java/org/dragonrider/sorceresschronicle": [
+    "`SorceressChronicleConnection` creates a cluster/session using host/port and optional credentials and supplies keyspace/schema helpers plus close.",
+    "`SorceressChronicleQueryBuilder` builds CQL for features, groups, roles, properties and audit events; `SorceressChronicleMapper` maps driver rows back to domain values. Keep field names aligned across both."
+  ],
+  "dragon-rider-store-sorceress-chronicle/src/main/java/org/dragonrider/sorceresschronicle/store": [
+    "Concrete feature/property/event stores execute CQL through the shared connection and create missing column families.",
+    "Audit writes include a date key, timestamp, action and custom keys, with configurable TTL. Property writes serialize fixed values into string sets; preserve type reconstruction and schema compatibility."
+  ],
+  "dragon-rider-store-sorceress-chronicle/src/main/resources": [
+    "`ddl-create.-cql.sql` contains CQL keyspace/table examples, including feature roles as a set and properties as a map.",
+    "Its filename includes an extra dot and its extension is SQL, but its statements are Cassandra CQL; compare it with the Java query builder before applying schema changes."
+  ],
+  "dragon-rider-store-sorceress-chronicle/src/test/java/org/dragonrider/sorceresschronicle": [
+    "Suites start the embedded Cassandra helper, connect to `127.0.0.1:9142` and create the keyspace/schema before inherited contract checks.",
+    "Additional tests exercise connection constructors, credentials, missing hosts, query builders, mappings and event TTL accessors. Retain the embedded-service setup boundary."
+  ],
+  "dragon-rider-store-sorceress-chronicle/src/test/resources": [
+    "`dragon-rider.xml` supplies feature fixtures; `sorceress-chronicle-test-queries.sql` contains manual CQL SELECT/INSERT examples.",
+    "These query examples use concrete keyspace/column names; they are not a generic relational schema migration."
+  ],
+  "dragon-rider-store-phoenix-nest": [
+    "Redis adapter using Jedis 3.2.0 with feature/property stores, audit persistence and a cache manager.",
+    "The POM starts Redis at `pre-integration-test`, shuts it down at `post-integration-test`, and configures Failsafe. Tests are named `*IT` and require that service lifecycle."
+  ],
+  "dragon-rider-store-phoenix-nest/src/main/java/org/dragonrider/cache": [
+    "`DragonRiderCacheManagerPhoenixNest` stores feature/property cache values through Jedis and uses distinct key prefixes.",
+    "Native cached-name listing includes prefixed Redis keys; methods close borrowed Jedis connections in `finally` blocks. Preserve key naming and pool return behavior."
+  ],
+  "dragon-rider-store-phoenix-nest/src/main/java/org/dragonrider/phoenixnest": [
+    "`PhoenixNestConnection` configures the Jedis pool, host, port, password and pool limits/timeouts; `destroyPool` destroys an initialized pool.",
+    "`PhoenixNestContants` defines storage/cache key conventions. Its class spelling is `Contants`; consumers use that observed name."
+  ],
+  "dragon-rider-store-phoenix-nest/src/main/java/org/dragonrider/store": [
+    "Feature and property stores use prefixed keys plus Redis sets for name/group/role bookkeeping and JSON/domain conversion.",
+    "`EventRepositoryPhoenixNest.saveEvent` assigns the timestamp string as event UUID and writes serialized events to a sorted set keyed by time/action. Preserve that identifier/query relationship.",
+    "Jedis resources are returned in `finally`; keep pool lifecycle separate from per-operation connections."
+  ],
+  "dragon-rider-store-phoenix-nest/src/test/java/org/dragonrider/cache": [
+    "`PhoenixNestCacheManagerTestIT` checks feature round trips, permissions and property/feature cached-name listing.",
+    "Assertions include the Redis property-key prefix; changing listing behavior requires corresponding cache tests."
+  ],
+  "dragon-rider-store-phoenix-nest/src/test/java/org/dragonrider/cache/it": [
+    "`RelicVaultWithPhoenixNestCacheTestIT` wraps in-memory feature/property stores in a `DragonRiderCacheProxy` backed by the Redis cache manager.",
+    "It reuses feature contract tests and overrides selected role/group/update cases to inspect cached behavior."
+  ],
+  "dragon-rider-store-phoenix-nest/src/test/java/org/dragonrider/store/it": [
+    "Feature/property IT subclasses import XML, run shared store checks and remove entries during cleanup; property cleanup also destroys the pool.",
+    "`EventRepositoryTestIT` has no operational test methods. Do not infer audit integration coverage from its name."
+  ],
+  "dragon-rider-store-phoenix-nest/src/test/resources": [
+    "`dragon-rider.xml` supplies feature fixtures; `logback.xml` configures test console logging.",
+    "`test-phoenix-nest-applicationContext.xml` has no active XML content after comments; do not infer Spring wiring from its filename."
+  ],
+  "dragon-rider-store-dragon-hoard": [
+    "CouchDB-oriented adapters using Ektorp/LightCouch dependencies, JSON utilities and Lombok as declared in the POM.",
+    "Connection/view classes, document wrappers and core stores are separate. Testcontainers is declared for tests, but local test bodies are largely commented out/placeholders."
+  ],
+  "dragon-rider-store-dragon-hoard/src/main/java/org/dragonrider/dragonhoard": [
+    "`DragonHoardConnection` exposes fluent database/URL/host/port/authentication/SSL settings and client initialization/disconnect.",
+    "Feature, property and event views filter documents by `type`; feature view keys use revisions while property/event views emit null keys. Keep view type constants aligned with stored wrappers."
+  ],
+  "dragon-rider-store-dragon-hoard/src/main/java/org/dragonrider/dragonhoard/document": [
+    "Lombok-annotated feature/property/event documents extend the common document base and hold a `type` discriminator plus JSON payload string.",
+    "Payload fields are named `feature`, `property` and `event`; stores use domain JSON rather than flattening every domain field into the document wrapper."
+  ],
+  "dragon-rider-store-dragon-hoard/src/main/java/org/dragonrider/dragonhoard/store": [
+    "Feature/property stores create and update typed document wrappers containing domain JSON; local helpers manage document revisions and removal.",
+    "`EventStoreDragonHoard.saveEvent` updates an existing UUID document or creates one on `DocumentNotFoundException`. Inspect other audit methods separately rather than assuming complete query support."
+  ],
+  "dragon-rider-store-dragon-hoard/src/test/java/org/dragonrider/dragonhoard/store": [
+    "The test classes contain mostly commented-out setup/scenarios; `PropertyStoreDragonHoardTest` is ignored and its live initializer returns null.",
+    "Do not treat the class names or Testcontainers dependency as evidence of executable feature/property/audit contract coverage."
+  ],
+  "dragon-rider-store-dragon-hoard/src/test/resources": [
+    "`dragon-rider.xml` contains `features`-root sample flags with roles/custom properties; the local placeholder tests do not establish that it is loaded successfully."
+  ],
+  "dragon-rider-store-titan-vault": [
+    "Couchbase feature/property adapters using `com.couchbase.client:java-client` 2.5.2 and JSON utilities.",
+    "`README.md` explicitly identifies audit repository support as unimplemented; the event source is only a view-query helper. Feature/property tests connect to configured local buckets."
+  ],
+  "dragon-rider-store-titan-vault/src/main/java/org/dragonrider/titanvault": [
+    "`TitanVaultConnection` manages cluster nodes/connection string, credentials, distinct feature/property/audit bucket names and bucket initialization/closure.",
+    "Fluent setters configure connections; keep bucket lifecycle and defaults in `TitanVaultConstants` coordinated with stores."
+  ],
+  "dragon-rider-store-titan-vault/src/main/java/org/dragonrider/titanvault/mapper": [
+    "Feature/property mappers convert core JSON to Couchbase `JsonDocument`, using the domain UID/name as document ID.",
+    "Stored content adds `_class` metadata; reads delegate to JSON parsers. Null documents/domain values map to null."
+  ],
+  "dragon-rider-store-titan-vault/src/main/java/org/dragonrider/titanvault/store": [
+    "`RelicVaultTitanVault` and `PropertyStoreTitanVault` use configured buckets for core CRUD and metadata operations.",
+    "Property schema creation throws `UnsupportedOperationException` because buckets are not created by this driver path. `EventRepositoryTitanVault` does not implement `EventRepository`; it prints results from a view query."
+  ],
+  "dragon-rider-store-titan-vault/src/test/java/org/dragonrider/titanvault/test": [
+    "Feature/property suites construct a connection to `127.0.0.1` with explicit bucket names, clear the store and import fixtures.",
+    "These inherit contract tests but use an external Couchbase service; inspect local credentials/bucket setup before execution."
+  ],
+  "dragon-rider-store-titan-vault/src/test/resources": [
+    "`dragon-rider.xml` is the checked-in features fixture for Couchbase examples; tests also reference the shared test-support XML resource."
+  ],
+  "dragon-rider-store-wyvern-spring": [
+    "Elasticsearch adapter using Jest HTTP actions and Gson conversion; the POM declares Elasticsearch 1.7.5 and Jest 6.3.1.",
+    "Production converters/query builders are separate from stores. Test-only Spring Data configuration and an embedded node helper live under `src/test/java`."
+  ],
+  "dragon-rider-store-wyvern-spring/src/main/java/org/dragonrider/wyvernspring": [
+    "`WyvernSpringConnection` executes/searches Jest actions; connection-mode/constants and `WyvernSpringQueryBuilder` define request construction.",
+    "`FeatureConverter` and `PropertyConverter` implement Gson serialization/deserialization, restoring core fields and typed properties. Keep JSON structure aligned with query expectations."
+  ],
+  "dragon-rider-store-wyvern-spring/src/main/java/org/dragonrider/wyvernspring/store": [
+    "Feature/property/event stores execute actions from `WyvernSpringQueryBuilder`; property reads search by name and return the first mapped hit.",
+    "Audit writes return Jest success status; hit-count methods derive counts from matching events. Index visibility/timing matters for tests that read immediately after mutations."
+  ],
+  "dragon-rider-store-wyvern-spring/src/test/java/org/dragonrider/wyvernspring/configuration": [
+    "`ESConfigurationTest` is Spring test configuration: it builds an `ElasticsearchTemplate` and a transport client from host and port properties.",
+    "It is wiring code, not a standalone assertion suite despite its class name."
+  ],
+  "dragon-rider-store-wyvern-spring/src/test/java/org/dragonrider/wyvernspring/server": [
+    "`EmbeddedWyvernSpringServer` is a test helper with a builder for cluster name, data path and health settings, returning a started node.",
+    "Callers own the returned node and close it in their fixture teardown."
+  ],
+  "dragon-rider-store-wyvern-spring/src/test/java/org/dragonrider/wyvernspring/store": [
+    "Shared store suites use an embedded node plus Jest connections to `http://localhost:9200` and close the node afterward.",
+    "Feature tests override the visibility pause; selected audit/property checks are ignored. Preserve asynchronous-index timing and do not claim ignored cases are covered."
+  ],
+  "dragon-rider-store-wyvern-spring/src/test/resources": [
+    "`es.properties` declares localhost and semicolon-separated ports `9200;9201;9202` for test configuration.",
+    "`dragon-rider.xml` supplies sample flags, roles and groups used by the search-backed store suites."
+  ],
+  "dragon-rider-store-titan-hold-phoenix-vault": [
+    "DynamoDB feature/property storage using AWS SDK 1.11.507; no event repository is defined in this module.",
+    "`src/main/config` contains table-creation JSON; `src/site` contains Maven site sources. IT suites target a localhost DynamoDB-compatible endpoint rather than provisioning it in test code."
+  ],
+  "dragon-rider-store-titan-hold-phoenix-vault/src/main/java/org/dragonrider/phoenixvault": [
+    "`PhoenixVaultClient<T>` centralizes table/item access, configuration loading, deletion and table-existence helpers. Missing item lookup delegates to a domain-specific exception hook.",
+    "`PhoenixVaultConstants` defines configuration keys and table attributes shared by feature/property clients. Keep classpath properties and external JSON table definitions consistent."
+  ],
+  "dragon-rider-store-titan-hold-phoenix-vault/src/main/java/org/dragonrider/phoenixvault/feature": [
+    "`RelicVaultPhoenixVault` implements core feature/group/role operations through `FeaturePhoenixVaultClient`; scans reconstruct complete feature maps.",
+    "`FeaturePhoenixVaultMapper` writes UID/enabled state plus optional group, description, strategy, roles and custom properties into DynamoDB items. Group lookup also depends on the configured group index."
+  ],
+  "dragon-rider-store-titan-hold-phoenix-vault/src/main/java/org/dragonrider/phoenixvault/property": [
+    "`PropertyStorePhoenixVault` delegates property CRUD/schema work to a specialized DynamoDB client.",
+    "`PropertyPhoenixVaultMapper` stores name, string value and type, with optional description and fixed-value string set; keep type reconstruction aligned with core property factories."
+  ],
+  "dragon-rider-store-titan-hold-phoenix-vault/src/main/config": [
+    "Feature-table JSON defines string hash key `featureUid` and a global secondary index on `groupName`; property-table JSON uses string hash key `name`.",
+    "Both definitions use provisioned billing with read/write capacity 4. Their table names differ from the test properties file; inspect configuration before using these inputs."
+  ],
+  "dragon-rider-store-titan-hold-phoenix-vault/src/site": [
+    "`dragon-rider-site.vm` is a Velocity/XHTML Maven site template; `xdoc/index.xml` is the module introduction/report-link source.",
+    "These are documentation inputs, separate from runtime configuration and Java resources. Site image assets live beneath `resources`."
+  ],
+  "dragon-rider-store-titan-hold-phoenix-vault/src/site/resources/images": [
+    "`right-arrow.png` is a 15×15 PNG site image asset. Keep its filename aligned with site references."
+  ],
+  "dragon-rider-store-titan-hold-phoenix-vault/src/site/xdoc": [
+    "`index.xml` introduces DynamoDB feature/property storage and links to coverage, Surefire, Javadoc, source and analysis report pages.",
+    "These links are site content; their presence does not establish that reports were generated or tests passed."
+  ],
+  "dragon-rider-store-titan-hold-phoenix-vault/src/test/java/org/dragonrider/phoenixvault/feature": [
+    "`RelicVaultPhoenixVaultIT` connects to `http://localhost:4569` in region `eu-central-1`, clears/imports fixture data and runs feature contracts.",
+    "Extra cases cover adding roles to role-less features and empty role strings. Class teardown clears the store and shuts down the client."
+  ],
+  "dragon-rider-store-titan-hold-phoenix-vault/src/test/java/org/dragonrider/phoenixvault/property": [
+    "`PropertyStorePhoenixVaultIT` uses the same localhost endpoint/region, imports the shared property fixture and runs inherited property contracts.",
+    "Class teardown shuts down the AWS client; the compatible service must already be available."
+  ],
+  "dragon-rider-store-titan-hold-phoenix-vault/src/test/resources": [
+    "`dragon-rider-phoenix-vault.properties` configures separate feature/property table names and provisioned billing capacities (read 10, write 8).",
+    "Compare its property keys with `PhoenixVaultConstants` and its values with `src/main/config` before changing table setup."
+  ],
+  "dragon-rider-web": [
+    "Servlet administration UI plus JSP tags and Thymeleaf integration, depending on core, Thymeleaf, Commons IO and FileUpload. Servlet/JSP APIs are provided dependencies.",
+    "The dispatcher/controller console and older embedded `HeraldServlet` renderer are separate implementations. Their view/static resources and embedded templates are shipped from `src/main/resources`.",
+    "The only checked-in Java test package covers JSP enable-tag context behavior; there is no broad controller/browser test suite here."
+  ],
+  "dragon-rider-web/src/main/java/org/dragonrider/web": [
+    "`DragonRiderServlet.init` initializes the core instance, template engine and controllers. `DragonRiderDispatcherServlet` routes requests to static resources, operations and named views.",
+    "Unknown views select the 404 view; GET routing sets response encoding and controller HTML content types. Keep controller registration aligned with view names/resources."
+  ],
+  "dragon-rider-web/src/main/java/org/dragonrider/web/bean": [
+    "`HomeBean` supplies serializable home-page data and `Interval` models time intervals used by monitoring views.",
+    "`WebConstants` centralizes request operations, feature/property names and encoding constants used by controllers and templates."
+  ],
+  "dragon-rider-web/src/main/java/org/dragonrider/web/console": [
+    "`CustomMessageResolver` loads default/localized properties and caches language bundles for console rendering.",
+    "`ImageProvider.addImageToContext` encodes an image as a data URI; its current assignment uses the fixed context variable `flagFrance`. Check that behavior before using it as a general image helper."
+  ],
+  "dragon-rider-web/src/main/java/org/dragonrider/web/controller": [
+    "`AbstractController` builds Thymeleaf contexts with uptime/version and converts POST failures into `msgType`/`msgInfo` view variables.",
+    "Feature/property/home/settings controllers mutate or display core stores; audit, feature-usage and time-series controllers build monitoring views. `OperationsController` serves the console’s operation/JSON routes.",
+    "`StaticResourceController` serves CSS, JavaScript, fonts and images from classpath assets. Keep route names, context variables and `views/view-*.html` forms synchronized."
+  ],
+  "dragon-rider-web/src/main/java/org/dragonrider/web/embedded": [
+    "`HeraldServlet` is the embedded-console servlet, separate from the dispatcher/Thymeleaf UI. `ConsoleRenderer` expands template placeholders and renders resources/messages.",
+    "`ConsoleOperations` builds features from request fields and supports property updates plus XML import/export. Keep request constants aligned with the embedded HTML templates."
+  ],
+  "dragon-rider-web/src/main/java/org/dragonrider/web/taglib": [
+    "`AbstractFeatureTag.doStartTag` locates the scoped `DragonRider` instance and evaluates a named feature, reporting missing configuration to the JSP output.",
+    "Enable/disable tags call `DragonRider.check` with a `ToggleContext` or its negation. Optional HTTP-session sharing changes context handling; `release` clears reusable tag state."
+  ],
+  "dragon-rider-web/src/main/java/org/dragonrider/web/thymeleaf": [
+    "`DRAGONRIDERDialect` and conditional visibility processors provide enable/disable attribute integration.",
+    "The enable processor currently constructs a new `DragonRider` for evaluation rather than obtaining an application instance; do not assume injected-store behavior.",
+    "This package’s `CustomMessageResolver` reads UTF-8 message properties and closes its readers/streams; a second resolver also exists in `web/console`."
+  ],
+  "dragon-rider-web/src/main/java/org/dragonrider/web/utils": [
+    "`FileUtils` loads classpath text/bytes, resizes images and emits base64 data; preserve stream handling and UTF-8 text conversion.",
+    "`WebUtils` reads cookies/session attributes without creating a session and creates one only for a non-null attribute write. Null writes remove an attribute from an existing session."
+  ],
+  "dragon-rider-web/src/main/resources": [
+    "Embedded CSS/JavaScript and `{SERVLET_CONTEXT}` HTML templates support `HeraldServlet`; the dispatcher UI uses separate `views` and `static` subtrees.",
+    "`dragon-rider-messages*.properties` supplies default/en/de/es/fr/ja/pt_BR bundles with shared message keys. Preserve encoding and fallback relationships when changing labels.",
+    "`dragon-rider.xml` defines console feature flags; `jetty.xml` contains server configuration with HTTP/secure-port defaults. These files are packaged inputs, not evidence that a server was started."
+  ],
+  "dragon-rider-web/src/main/resources/META-INF/tags": [
+    "`dragon-rider.tld` declares JSP `enable`/`disable` tags, required `featureid`, and optional `shareHttpSession`, `var` and `scope` attributes.",
+    "Its tag-class strings use `org.dragon-rider...` while Java packages use `org.dragonrider...`; verify registration names before relying on tag discovery."
+  ],
+  "dragon-rider-web/src/main/resources/static/css": [
+    "Bootstrap/responsive, date-time picker, DataTables and Font Awesome styles are bundled beside console-specific `dashboard.css` and `style.css`.",
+    "`style.css` references `../img/bodybg.png`; Font Awesome CSS references `../font` assets. Keep relative URLs aligned when changing resource layout."
+  ],
+  "dragon-rider-web/src/main/resources/static/font": [
+    "Font Awesome files are bundled in OTF, EOT, SVG/SVGZ, TTF and WOFF formats.",
+    "`font-awesome-3.2.1.css` references these font filenames; preserve alternate formats and paths for the existing icon stylesheet."
+  ],
+  "dragon-rider-web/src/main/resources/static/img": [
+    "Top-level assets include the project PNG, enabled/disabled or background imagery, donation button, pixel GIF and Bootstrap glyphicons sprites.",
+    "CSS/templates refer to these filenames; database/provider, language, security and strategy illustrations are grouped in child directories."
+  ],
+  "dragon-rider-web/src/main/resources/static/img/db": [
+    "`db-*.png` files are console illustrations for store/cache choices, including JDBC/in-memory and named adapters.",
+    "These assets are labels for UI rendering; their presence alone does not establish a working backend integration. Match image lookup names before renaming files."
+  ],
+  "dragon-rider-web/src/main/resources/static/img/flags": [
+    "Five 64×64 PNG assets are named `flagEnglish`, `flagFrance`, `flagGermany`, `flagJapanese` and `flagMexico`.",
+    "Keep these case-sensitive names aligned with image/template lookups; message bundles include additional locales without a matching flag file here."
+  ],
+  "dragon-rider-web/src/main/resources/static/img/icons": [
+    "`dragon-rider-ico.png` is the sole icon asset here, a 78×78 PNG; preserve the filename used by console resource references."
+  ],
+  "dragon-rider-web/src/main/resources/static/img/secu": [
+    "`SpringSecurity.png` (104×104) and `jhipster.png` (66×65) are security-provider PNG illustrations in the console asset set.",
+    "Keep capitalization intact when changing image references; these images contain no security configuration."
+  ],
+  "dragon-rider-web/src/main/resources/static/img/strategy": [
+    "`s-oracle-brew.png` is a 104×104 PNG and the sole strategy illustration here, separate from the rule strategy Java module."
+  ],
+  "dragon-rider-web/src/main/resources/static/js": [
+    "`dragon-rider.js` handles console modals, feature/property metadata requests and monitoring chart helpers using jQuery and relative `api/features`/`api/properties` URLs.",
+    "`base.js` adjusts navigation classes; Bootstrap, date-time picker and DataTables scripts are bundled dependencies. The `dragon-rider-client.js` file contains small prototype/example client code, not a complete REST client.",
+    "Coordinate DOM IDs and operation parameters with view fragments and controllers. Inspect existing symbol spellings before editing JavaScript; runtime validity was not tested."
+  ],
+  "dragon-rider-web/src/main/resources/static/js/jqplot": [
+    "Bundled jqPlot JavaScript and CSS provide the chart engine used by monitoring views and console chart helpers.",
+    "Renderer/axis extensions live in `plugins`; preserve script ordering so those extensions load after the core library."
+  ],
+  "dragon-rider-web/src/main/resources/static/js/jqplot/plugins": [
+    "Bundled jqPlot extensions include bar/pie/donut renderers, date/category/log axes, canvas labels, cursor/highlighter and point-label helpers.",
+    "These minified vendor files register symbols on `$.jqplot`; view scripts select the required plugins. Preserve dependency ordering and avoid duplicating application chart logic here."
+  ],
+  "dragon-rider-web/src/main/resources/static/js/jquery": [
+    "Bundled jQuery assets are named `jquery-1.7.2.min.js` and `jquery-1.9.1.js`; the latter also contains compressed library code.",
+    "Templates/scripts depend on global jQuery and plugin registration. Check actual view includes before changing versions or removing either file."
+  ],
+  "dragon-rider-web/src/main/resources/views": [
+    "Thymeleaf `view-*.html` pages cover features, properties, home/settings/info, audit, usage and time series; header/navbar/messages and modal files define shared fragments.",
+    "Feature/property forms and modals depend on controller operation names and model variables; chart views include jqPlot scripts and the table views include DataTables.",
+    "Some templates reference external scripts as well as bundled assets. Resource presence does not establish offline browser operation or successful rendering."
+  ],
+  "dragon-rider-web/src/test/java/org/dragonrider/web/taglib": [
+    "`FeatureTagEnableTest` mocks JSP/servlet collaborators and verifies `EVAL_BODY_INCLUDE` plus the context passed to `DragonRider.check`.",
+    "Its two scenarios distinguish current execution context from a new context when HTTP-session sharing is enabled. Preserve the context identity assertions."
+  ],
+  "dragon-rider-webapi": [
+    "JAX-RS resource and DTO JAR depending on core and JSON utilities, with optional JSR311 API plus Swagger annotations/configuration.",
+    "Resources define the HTTP contract; Jersey 2 hosting, authentication filters and HTTP-backed stores are in `dragon-rider-webapi-gryphon-codex`. This directory has no test/resource subtree."
+  ],
+  "dragon-rider-webapi/src/main/java/org/dragonrider/web/api": [
+    "`DragonRiderJacksonMapper` is a JAX-RS `ContextResolver<ObjectMapper>` based on the shared custom mapper.",
+    "`DragonRiderSwaggerConfiguration` creates a shared `BeanConfig`, scans `org.dragonrider.web.api.resources` and registers it with `ScannerFactory`. Keep scan scope aligned with resource packages."
+  ],
+  "dragon-rider-webapi/src/main/java/org/dragonrider/web/api/resources": [
+    "Resources are rooted at `/dragonrider`, with feature/group operations beneath `/store` and properties beneath `/propertyStore`; annotations define HTTP verbs and paths.",
+    "Feature/property upsert methods compare path IDs with payload IDs, distinguish creation/update responses and translate missing/invalid input to HTTP status codes. Feature checks support GET and parameterized form POST.",
+    "Monitoring and store/cache metadata are separate resources. `RuntimeExceptionMapper` translates domain failures to responses; align path/DTO/status changes with HTTP clients and Jersey integration tests."
+  ],
+  "dragon-rider-webapi/src/main/java/org/dragonrider/web/api/resources/domain": [
+    "API beans wrap feature/property/strategy data, group descriptions, store/cache/authorization status and monitoring chart series/sectors.",
+    "`PropertyApiBean.asProperty` reconstructs a core typed property; constructors copy domain state for serialization. Preserve transport fields independently of backend driver representations."
+  ],
+  "dragon-rider-webapi/src/main/java/org/dragonrider/web/api/security": [
+    "`DRAGONRIDERSecurityContextHolder` saves a JAX-RS `SecurityContext` in thread-local state for resource authorization integration.",
+    "`DragonRiderSecurityContext` holds principal/roles/authentication scheme; role checks use membership and `isSecure()` currently returns true. This return value alone does not configure transport security."
+  ],
+  "dragon-rider-webapi-gryphon-codex": [
+    "Jersey 2 application/filter integration and HTTP feature/property stores. The POM excludes webapi’s JSR311 API and declares JAX-RS 2.0.1 plus Jersey/Grizzly/Jackson dependencies.",
+    "The Surefire override enables failures, assertions and per-test forking with configured heap arguments; inherited `*IT` phase separation still matters.",
+    "Tests include mocked filters, Grizzly/Jersey resource scenarios and HTTP-store contracts. This module hosts the API contract defined in `dragon-rider-webapi`."
+  ],
+  "dragon-rider-webapi-gryphon-codex/src/main/java/org/dragonrider/web/api": [
+    "`DragonRiderApiApplicationGryphonCodex` extends Jersey `ResourceConfig`, scans the shared resource package and binds the configured `DragonRider` for injection.",
+    "Initialization registers listeners and conditionally authentication/authorization/documentation based on core `ApiConfig`. Keep registration and configuration flags aligned with the security tests."
+  ],
+  "dragon-rider-webapi-gryphon-codex/src/main/java/org/dragonrider/web/api/filter": [
+    "`ApiKeyValidatorFilter` requires the API-key header, validates it against a shared map and rejects expired keys with unauthorized responses. `ApiKey` stores value/user/expiration metadata.",
+    "Jersey application/request event listeners observe lifecycle events. This standalone API-key filter is distinct from the authorization-header authentication filter."
+  ],
+  "dragon-rider-webapi-gryphon-codex/src/main/java/org/dragonrider/web/api/security": [
+    "`DragonRiderAuthenticationFilter` reads the authorization header, supports configured API keys and HTTP Basic credentials, and exempts WADL/schema GETs.",
+    "`DragonRiderAuthorizationFilter` interprets resource authorization annotations; `DRAGONRIDERSecurityContextAuthenticationManager` bridges request context to core permissions. Preserve denied/missing/valid credential distinctions."
+  ],
+  "dragon-rider-webapi-gryphon-codex/src/main/java/org/dragonrider/web/api/utils": [
+    "`ClientHttpUtils` builds a Jersey client with Jackson providers and prepares requests with optional authorization and media types.",
+    "GET/POST/DELETE helpers and API-key/username header builders are used by HTTP stores; keep status/error handling aligned with server resources."
+  ],
+  "dragon-rider-webapi-gryphon-codex/src/main/java/org/dragonrider/web/jersey2/store": [
+    "`RelicVaultHttp` and `PropertyStoreHttp` implement core store contracts by calling the REST API and parsing JSON responses.",
+    "Feature reads translate HTTP 404 to `FeatureNotFoundException` and other failures to access errors; property existence distinguishes 200/404. Preserve those mappings alongside group/role/schema endpoints."
+  ],
+  "dragon-rider-webapi-gryphon-codex/src/test/java/org/dragonrider/web/api/test": [
+    "Bean/header tests cover API-key accessors and the Base64 payload of Basic credentials; Jackson tests exercise marshaling.",
+    "`SampleDragonRiderJersey2Application` provides test application configuration reused by embedded/resource suites."
+  ],
+  "dragon-rider-webapi-gryphon-codex/src/test/java/org/dragonrider/web/api/test/embedded": [
+    "`AbstractEmbeddedGrizzlyIntegrationTest` registers the Jersey servlet/application in a Grizzly web context and manages server start/stop.",
+    "`DRAGONRIDERIntegrationTest` makes a JSON GET request to the API; its body contains no response-status assertion. Avoid overstating that smoke request’s coverage."
+  ],
+  "dragon-rider-webapi-gryphon-codex/src/test/java/org/dragonrider/web/api/test/filter": [
+    "Mock-based tests cover absent/invalid/expired API keys, authentication headers and authorization annotation handling.",
+    "`MockResourceClass` supplies `@DenyAll`, `@PermitAll`, `@RolesAllowed(\"USER\")` and unannotated methods. Keep annotation precedence and error expectations together."
+  ],
+  "dragon-rider-webapi-gryphon-codex/src/test/java/org/dragonrider/web/api/test/it": [
+    "`AbstractWebResourceTestIT` uses JerseyTest and an in-memory core instance to exercise feature/store/group endpoints over HTTP.",
+    "Separate suites cover GET/DELETE, POST operations, PUT create/update of permissions/groups and feature checks with parameters; secured cases test API keys, Basic credentials and read-only access.",
+    "Some IT-suffixed classes are configuration/helpers rather than assertion suites. Preserve application setup and shared fixture reset across requests."
+  ],
+  "dragon-rider-webapi-gryphon-codex/src/test/java/org/dragonrider/web/store": [
+    "`RelicVaultHttpTest` starts a JerseyTest-backed API and runs inherited feature-store contracts through `RelicVaultHttp` at `http://localhost:9998/dragonrider`.",
+    "Teardown stops the test server; `RelicVaultHttpTestIT` supplies the underlying resource-test application fixture."
+  ],
+  "dragon-rider-webapi-gryphon-codex/src/test/resources": [
+    "`dragon-rider.xml` defines greeting flags and groups for HTTP resource examples.",
+    "`spring-context.xml` and `test-WebApi-context.xml` wire API/core test beans. Check their class/resource strings against actual Java packages before assuming successful context loading."
+  ],
+  "src": [
+    "Shared build-support source tree containing `license`; it has no application Java source sets. Root and child POM license resolvers refer to this subtree."
+  ],
+  "src/license": [
+    "`licenses.properties` maps `apache_v2` to the Apache 2 label. The `apache_v2` child supplies the header and full license text consumed by the configured Maven license resolver."
+  ],
+  "src/license/apache_v2": [
+    "`header.txt` contains the short Apache 2 licensing notice; `license.txt` contains the full January 2004 Apache License 2.0 text.",
+    "These are shared license-plugin inputs referenced by the parent/module POMs; preserve their role separately from module-local FreeMarker headers."
+  ],
+  "dragon-rider-store-titan-hold-phoenix-vault/src/site/resources": [
+    "Maven site asset root containing `images`, whose `right-arrow.png` is separate from application runtime resources."
+  ],
+  "dragon-rider-web/src/main/resources/META-INF": [
+    "Classpath metadata parent containing `tags`, which holds the JSP tag-library descriptor `dragon-rider.tld`."
+  ],
+  "dragon-rider-web/src/main/resources/static": [
+    "Packaged console assets grouped into `css`, `font`, `img` and `js`, served through the static-resource controller."
+  ]
+}

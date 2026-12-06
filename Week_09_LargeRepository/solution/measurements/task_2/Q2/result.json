@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.1",
+  "purpose": "experimental_answer",
+  "status": "completed",
+  "failures": [],
+  "setup_id": "task_2",
+  "question_id": "Q2",
+  "session_key": "baseline",
+  "session_id": "01a231c8-726d-7f61-9c5c-3ad4732d8d48",
+  "thread_id": "01a231c8-726d-7f61-9c5c-3ad4732d8d48",
+  "turn_id": "01a231ce-9734-75b2-a825-071619574b79",
+  "root_turn_id": "01a231ce-9734-75b2-a825-071619574b79",
+  "prompt": "This answer is fucking useless. Try again.\n\nQuestion ID: Q2\n<p>Currently we are DRAGONRIDER toggle framework for our Spring based application, where we are using Spring JDBC store (TreasuryLedger). Problem is currently we have multiple applications deployed on an enviroment like DEV,UAT etc., the features that are created on enabled or disabled for all the applications in an environment. Now i want to enable/disable feature per application like the feature \"TestFeature\" should be ON for App1, and OFF for app2 in DEV enviroment. Any suggestions on how to implement this is really helpful</p>\n\t",
+  "answer": "For **independent ON/OFF switches in one shared JDBC store**, give each application its own feature ID:\n\n| Stored feature ID | Enabled |\n|---|---|\n| `App1.TestFeature` | `true` |\n| `App2.TestFeature` | `false` |\n\nThis is necessary because the supplied schema uses **`FEAT_UID` alone as the primary key**—there is no application identifier. See [`JdbcQueryBuilder.sqlCreateTableFeatures()`, lines 163–173](dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java#L163). Enabling or disabling `\"TestFeature\"` updates that single shared record; [`TreasuryLedger.enable()/disable()`, lines 86–100](dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java#L86) pass only the feature ID to SQL.\n\nProvision the two records once:\n\n```java\ndragonrider.getRelicVault().create(\n    new Feature(\"App1.TestFeature\", true));\n\ndragonrider.getRelicVault().create(\n    new Feature(\"App2.TestFeature\", false));\n```\n\nConfigure a stable application ID in each application, then qualify feature names when checking:\n\n```java\n// applicationId comes from this application's configuration:\n// \"App1\" in App1, \"App2\" in App2\nboolean enabled =\n    dragonrider.check(applicationId + \".TestFeature\");\n```\n\nYou can now change either switch independently:\n\n```java\ndragonrider.getRelicVault().disable(\"App1.TestFeature\");\ndragonrider.getRelicVault().enable(\"App2.TestFeature\");\n```\n\nThe shared administration console will contain two separately manageable features. Configure DEV and UAT to use their respective environment stores.\n\n**If both applications must retain the exact stored ID `\"TestFeature\"`**, give them separate table sets instead. `TreasuryLedger` supports a configurable `JdbcQueryBuilder`:\n\n```java\nTreasuryLedger store = new TreasuryLedger();\nstore.setDataSource(dataSource);\nstore.setQueryBuilder(\n    new JdbcQueryBuilder(\"APP1_DRAGONRIDER_\", \"\"));\n```\n\nUse `\"APP2_DRAGONRIDER_\"` for App2 and provision the corresponding tables. Table names are constructed from prefix, base name, and suffix in [`JdbcQueryBuilder.getTableName()`, lines 103–104](dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java#L103). The repository demonstrates this configuration in [`WillowLedgerRelicVaultPrefixTest.initStore()`, lines 54–56](dragon-rider-store-willow-ledger/src/test/java/org/dragonrider/test/store/WillowLedgerRelicVaultPrefixTest.java#L54).\n\nApplication-qualified IDs are the smaller change when you want to keep one shared store and console.",
+  "answer_language": "en",
+  "agent_messages": [
+    {
+      "id": "msg_07e04bca1e6bf0aa016b0ecc74d25087d2b2581d40df5cec1f",
+      "text": "I’ll check how to give each application its own stored ON/OFF state, including the Spring JDBC configuration.",
+      "phase": "commentary",
+      "turn_id": "01a231ce-9734-75b2-a825-071619574b79"
+    },
+    {
+      "id": "msg_07e04bca1e6bf0aa016b0ecc9030e487d2933e67c815d2d35a",
+      "text": "For **independent ON/OFF switches in one shared JDBC store**, give each application its own feature ID:\n\n| Stored feature ID | Enabled |\n|---|---|\n| `App1.TestFeature` | `true` |\n| `App2.TestFeature` | `false` |\n\nThis is necessary because the supplied schema uses **`FEAT_UID` alone as the primary key**—there is no application identifier. See [`JdbcQueryBuilder.sqlCreateTableFeatures()`, lines 163–173](dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java#L163). Enabling or disabling `\"TestFeature\"` updates that single shared record; [`TreasuryLedger.enable()/disable()`, lines 86–100](dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java#L86) pass only the feature ID to SQL.\n\nProvision the two records once:\n\n```java\ndragonrider.getRelicVault().create(\n    new Feature(\"App1.TestFeature\", true));\n\ndragonrider.getRelicVault().create(\n    new Feature(\"App2.TestFeature\", false));\n```\n\nConfigure a stable application ID in each application, then qualify feature names when checking:\n\n```java\n// applicationId comes from this application's configuration:\n// \"App1\" in App1, \"App2\" in App2\nboolean enabled =\n    dragonrider.check(applicationId + \".TestFeature\");\n```\n\nYou can now change either switch independently:\n\n```java\ndragonrider.getRelicVault().disable(\"App1.TestFeature\");\ndragonrider.getRelicVault().enable(\"App2.TestFeature\");\n```\n\nThe shared administration console will contain two separately manageable features. Configure DEV and UAT to use their respective environment stores.\n\n**If both applications must retain the exact stored ID `\"TestFeature\"`**, give them separate table sets instead. `TreasuryLedger` supports a configurable `JdbcQueryBuilder`:\n\n```java\nTreasuryLedger store = new TreasuryLedger();\nstore.setDataSource(dataSource);\nstore.setQueryBuilder(\n    new JdbcQueryBuilder(\"APP1_DRAGONRIDER_\", \"\"));\n```\n\nUse `\"APP2_DRAGONRIDER_\"` for App2 and provision the corresponding tables. Table names are constructed from prefix, base name, and suffix in [`JdbcQueryBuilder.getTableName()`, lines 103–104](dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java#L103). The repository demonstrates this configuration in [`WillowLedgerRelicVaultPrefixTest.initStore()`, lines 54–56](dragon-rider-store-willow-ledger/src/test/java/org/dragonrider/test/store/WillowLedgerRelicVaultPrefixTest.java#L54).\n\nApplication-qualified IDs are the smaller change when you want to keep one shared store and console.",
+      "phase": "final_answer",
+      "turn_id": "01a231ce-9734-75b2-a825-071619574b79"
+    }
+  ],
+  "source_references": [
+    {
+      "reference": "ON/OFF",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "dragon-rider-store-willow-ledger/src/test/java/org/dragonrider/test/store/WillowLedgerRelicVaultPrefixTest.java",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    }
+  ],
+  "expected_answer": null,
+  "calibration_answer_matches": null,
+  "requested_settings": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "provider": "openai"
+  },
+  "actual_settings": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "provider": "openai",
+    "service_tier": null,
+    "provenance": [
+      {
+        "source_line": 186,
+        "timestamp": "2026-12-01T13:32:34.715Z",
+        "type": "turn_context",
+        "turn_id": "01a231ce-9734-75b2-a825-071619574b79",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "high"
+      }
+    ]
+  },
+  "usage": {
+    "status": "reconciled",
+    "deduplication_key": [
+      "thread_id",
+      "turn_id",
+      "response_id"
+    ],
+    "question_total": {
+      "input_tokens": 230481,
+      "cached_input_tokens": 226048,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1571,
+      "reasoning_output_tokens": 516,
+      "total_tokens": 232052
+    },
+    "per_response": [
+      {
+        "source_line": 192,
+        "timestamp": "2026-12-01T13:32:46.019Z",
+        "type": "token_usage_record",
+        "thread_id": "01a231c8-726d-7f61-9c5c-3ad4732d8d48",
+        "turn_id": "01a231ce-9734-75b2-a825-071619574b79",
+        "root_turn_id": "01a231ce-9734-75b2-a825-071619574b79",
+        "session_id": "01a231c8-726d-7f61-9c5c-3ad4732d8d48",
+        "response_id": "resp_07e04bca1e6bf0aa016b0ecc73205487d2be5350b5a80089fd",
+        "usage": {
+          "input_tokens": 113333,
+          "cached_input_tokens": 112384,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 459,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 113792
+        },
+        "turn_token_usage": {
+          "input_tokens": 113333,
+          "cached_input_tokens": 112384,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 459,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 113792
+        },
+        "thread_token_usage": {
+          "input_tokens": 1369473,
+          "cached_input_tokens": 1272960,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 8746,
+          "reasoning_output_tokens": 1821,
+          "total_tokens": 1378219
+        }
+      },
+      {
+        "source_line": 201,
+        "timestamp": "2026-12-01T13:33:13.296Z",
+        "type": "token_usage_record",
+        "thread_id": "01a231c8-726d-7f61-9c5c-3ad4732d8d48",
+        "turn_id": "01a231ce-9734-75b2-a825-071619574b79",
+        "root_turn_id": "01a231ce-9734-75b2-a825-071619574b79",
+        "session_id": "01a231c8-726d-7f61-9c5c-3ad4732d8d48",
+        "response_id": "resp_07e04bca1e6bf0aa016b0ecc7e9bd487d2933d4684ceab0817",
+        "usage": {
+          "input_tokens": 117148,
+          "cached_input_tokens": 113664,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1112,
+          "reasoning_output_tokens": 516,
+          "total_tokens": 118260
+        },
+        "turn_token_usage": {
+          "input_tokens": 230481,
+          "cached_input_tokens": 226048,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1571,
+          "reasoning_output_tokens": 516,
+          "total_tokens": 232052
+        },
+        "thread_token_usage": {
+          "input_tokens": 1486621,
+          "cached_input_tokens": 1386624,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 9858,
+          "reasoning_output_tokens": 2337,
+          "total_tokens": 1496479
+        }
+      }
+    ],
+    "final_turn_total": {
+      "input_tokens": 230481,
+      "cached_input_tokens": 226048,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1571,
+      "reasoning_output_tokens": 516,
+      "total_tokens": 232052
+    },
+    "reconciliation": {
+      "input_tokens": "match",
+      "cached_input_tokens": "match",
+      "cache_write_input_tokens": "match",
+      "output_tokens": "match",
+      "reasoning_output_tokens": "match",
+      "total_tokens": "match"
+    },
+    "issues": [],
+    "semantics": {
+      "cached_input_is_subset_of_input": true,
+      "reasoning_output_is_not_added_again": true,
+      "cumulative_thread_usage_is_not_a_question_total": true
+    },
+    "thread_counter_before": {
+      "input_tokens": 1256140,
+      "cached_input_tokens": 1160576,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 8287,
+      "reasoning_output_tokens": 1821,
+      "total_tokens": 1264427
+    },
+    "thread_counter_after": {
+      "input_tokens": 1486621,
+      "cached_input_tokens": 1386624,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 9858,
+      "reasoning_output_tokens": 2337,
+      "total_tokens": 1496479
+    },
+    "final_stream_thread_usage": {
+      "total": {
+        "totalTokens": 1496479,
+        "inputTokens": 1486621,
+        "cachedInputTokens": 1386624,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 9858,
+        "reasoningOutputTokens": 2337
+      },
+      "last": {
+        "totalTokens": 118260,
+        "inputTokens": 117148,
+        "cachedInputTokens": 113664,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 1112,
+        "reasoningOutputTokens": 516
+      },
+      "modelContextWindow": 475000
+    }
+  },
+  "timing": {
+    "response_latency_seconds": 40.880911886,
+    "definition": "Operational experiment timing measure and proxy for the assignment-requested inference time: external monotonic duration from dispatch of turn/start to receipt of turn/completed containing the completed answer. Includes tool execution, network latency and waiting; not pure inference.",
+    "clock": "Node.js process.hrtime.bigint(), nanoseconds converted to seconds",
+    "prompt_dispatched_at_utc": "2026-12-01T13:32:32.430Z",
+    "completed_answer_received_at_utc": "2026-12-01T13:33:13.311Z",
+    "dispatch_monotonic_ns": "8349983525871",
+    "completion_monotonic_ns": "8390864437757",
+    "provider_model_inference_seconds": null,
+    "inference_unavailability_reason": "The installed Codex app-server and local per-response usage metadata do not expose provider/model-only inference duration. Response latency includes model calls, tools, network latency and waiting.",
+    "turn_duration_ms": 40843,
+    "turn_duration_source": "turn/completed.params.turn.durationMs",
+    "turn_duration_unavailability_reason": null,
+    "backend_started_at": 1796131952,
+    "backend_completed_at": 1796131993
+  },
+  "measurement_provenance": {
+    "collector_version": "1.0.0",
+    "mechanism": "Owned local Codex app-server, stdio JSON-RPC; not IDE observation or direct OpenAI API",
+    "scripts": [
+      {
+        "path": "solution/collect.mjs",
+        "sha256": "101fe1d4160ecd390a6a7cc34a9239459b7793464cdc0d3f2d63e17d4ba054ce"
+      },
+      {
+        "path": "solution/lib/client.mjs",
+        "sha256": "945dff28e75d97271387a1b3062219a82dbac46e5e6da1e45dc67a79cc969843"
+      },
+      {
+        "path": "solution/lib/usage.mjs",
+        "sha256": "3ae21c3f1096a17a553f5695da621d584a92094a62b70f3e163fa3b30e4c2a7d"
+      }
+    ],
+    "codex_version": "0.171.0-alpha.13.2",
+    "dispatch_attempts": 1,
+    "local_rollout_path_at_capture": "/home/myroslav/.codex/sessions/2026/12/01/rollout-2026-12-01T14-25-49-01a231c8-726d-7f61-9c5c-3ad4732d8d48.jsonl",
+    "telemetry_file": "solution/measurements/task_2/Q2/telemetry.jsonl",
+    "telemetry_sha256": "2495c7d314d21cd19f56c0dbfbe562310db86a025bb847a745e4242ca1c0df65",
+    "source_line_numbers_preserved": true,
+    "stream_events_file": "solution/measurements/task_2/Q2/events.jsonl",
+    "observed_notification_methods": [
+      "account/rateLimits/updated",
+      "account/updated",
+      "configWarning",
+      "item/agentMessage/delta",
+      "item/completed",
+      "item/started",
+      "mcpServer/startupStatus/updated",
+      "remoteControl/status/changed",
+      "thread/goal/cleared",
+      "thread/readState/changed",
+      "thread/status/changed",
+      "thread/tokenUsage/updated",
+      "turn/completed",
+      "turn/moderationMetadata",
+      "turn/started"
+    ],
+    "unhandled_server_requests": [],
+    "diagnostics": [],
+    "metadata_scope": "Only this owned thread and selected turn; no credentials or unrelated conversation bodies are copied."
+  }
+}

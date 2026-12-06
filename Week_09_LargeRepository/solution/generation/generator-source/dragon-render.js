@@ -1,0 +1,11 @@
+const fs=require('fs'),p=require('path');const x=JSON.parse(fs.readFileSync('/tmp/dragon-inventory.json'));const notes=JSON.parse(fs.readFileSync('/tmp/dragon-notes.json'));let created=[],denied=[];const byDir={};for(const f of Object.keys(x.files))(byDir[p.dirname(f)]??=[]).push(p.basename(f));
+function structural(d){const children=x.dirs.filter(s=>s!==d&&p.dirname(s)===d).map(s=>p.basename(s));if(!children.length)return ['This directory is empty; it contained no files or child directories before documentation generation.'];
+const child=children.map(n=>'`'+n+'`').join(', ');let m=d.split('/')[0],parts=d.split('/');let kind=d.includes('/src/test/')?'test':d.includes('/src/main/')?'production':null;
+if(d.endsWith('/src'))return ['Source tree for `'+m+'`, containing '+child+'.'];
+if(d.endsWith('/src/main'))return ['Production source set for `'+m+'`, containing '+child+'.'];
+if(d.endsWith('/src/test'))return ['Test source set for `'+m+'`, containing '+child+'.'];
+if(d.endsWith('/java'))return [(kind==='test'?'Test':'Production')+' Java source root for `'+m+'`; immediate package/resource directories: '+child+'.'];
+if(d.includes('/java/')){let ns=d.split('/java/')[1].replaceAll('/','.');return ['Intermediate '+kind+' Java namespace `'+ns+'` in `'+m+'`; child '+(children.length===1?'package':'packages')+': '+child+'. No Java files are declared directly here.'];}
+return ['Structural directory in `'+m+'` containing '+child+'; local responsibilities are documented in those children.'];}
+for(const d of x.dirs){if(byDir[d]?.length&&!notes[d])throw Error('Missing substantive note: '+d);const b=notes[d]||structural(d);let heading=d==='.'?'Repository guidance':p.basename(d);let content='# '+heading+'\n\n'+b.map(s=>'- '+s).join('\n')+'\n';try{fs.writeFileSync(p.join(d,'AGENTS.md'),content,{flag:'wx'});created.push(d);}catch(e){if(e.code==='EACCES'||e.code==='EPERM'||e.code==='EROFS')denied.push({dir:d,error:e.code});else throw e;}}
+fs.writeFileSync('/tmp/dragon-generation.json',JSON.stringify({created,denied},null,2));console.log(JSON.stringify({created:created.length,denied,handwritten:created.filter(d=>notes[d]).length,structural:created.filter(d=>!notes[d]).length},null,2));

@@ -1,0 +1,61 @@
+{
+  "captured_at_utc": "2026-12-01T13:52:45.760Z",
+  "scope": "Scratch files from the owned generation session only, archived after its completion. These are provenance, not permission to rerun generation.",
+  "files": [
+    {
+      "source_path": "/tmp/dragon-inspect.js",
+      "archived_path": "solution/generation/generator-source/dragon-inspect.js",
+      "sha256": "a4563fc14a86ce36eba36396b7b4cffa6b95846da795e3fd5406e6116f14c808"
+    },
+    {
+      "source_path": "/tmp/dragon-scan.js",
+      "archived_path": "solution/generation/generator-source/dragon-scan.js",
+      "sha256": "34bedd90341fbe4cc80be1e802ea031a07ebc5aaba56fe371d0709e15d4e2f62"
+    },
+    {
+      "source_path": "/tmp/dragon-bodies.js",
+      "archived_path": "solution/generation/generator-source/dragon-bodies.js",
+      "sha256": "d31ce0df72e0790ca192d9d87ce73eed7c6d9a87d4b9fa9adb1c6435354c2e9e"
+    },
+    {
+      "source_path": "/tmp/dragon-notes.js",
+      "archived_path": "solution/generation/generator-source/dragon-notes.js",
+      "sha256": "c6f9ccb0a644712f528f5e02aedc09070fc3db9da0f9cb72bdcdbac203e362e1"
+    },
+    {
+      "source_path": "/tmp/dragon-render.js",
+      "archived_path": "solution/generation/generator-source/dragon-render.js",
+      "sha256": "6a7c9cc43290616875256e2fe52b65e98935a531eb0b8bcfe8bc2307f7c871dc"
+    },
+    {
+      "source_path": "/tmp/dragon-refine.js",
+      "archived_path": "solution/generation/generator-source/dragon-refine.js",
+      "sha256": "bef7258d3fa40ea88391557e2a83801801c8759f300680dc5ebcdebc7cc2f46f"
+    },
+    {
+      "source_path": "/tmp/dragon-validate.js",
+      "archived_path": "solution/generation/generator-source/dragon-validate.js",
+      "sha256": "34f9856a310349fc34986ab9cd09afc015ac9605e95900ea206454fc2796c291"
+    },
+    {
+      "source_path": "/tmp/dragon-notes.json",
+      "archived_path": "solution/generation/generator-source/dragon-notes.json",
+      "sha256": "05ab2e5e43130ac04eadca088b90dc0df2c6e47c930bd5df6ca4e0ac56ac9427"
+    },
+    {
+      "source_path": "/tmp/dragon-inventory.json",
+      "archived_path": "solution/generation/generator-source/dragon-inventory.json",
+      "sha256": "c81209c732d09667d6b7b68f85dfadf7fdd64ed10002628c5c84b4a3d33e46f0"
+    },
+    {
+      "source_path": "/tmp/dragon-generation.json",
+      "archived_path": "solution/generation/generator-source/dragon-generation.json",
+      "sha256": "24f11a49993587f486c90d7e456c402e79c8172dcb27e5418c224885a1bfa337"
+    },
+    {
+      "source_path": "/tmp/dragon-validation.json",
+      "archived_path": "solution/generation/generator-source/dragon-validation.json",
+      "sha256": "3ef3d0d0037e7da007d6c3d34cf8e6a728070205f0680ae9daace31cbe23006c"
+    }
+  ]
+}

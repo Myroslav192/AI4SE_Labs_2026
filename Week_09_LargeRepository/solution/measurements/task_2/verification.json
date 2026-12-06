@@ -1,0 +1,159 @@
+{
+  "task_id": "task_2",
+  "scope": "Task 1 and Task 2 measurements, shared thread and artifact integrity",
+  "thread_id": "01a231c8-726d-7f61-9c5c-3ad4732d8d48",
+  "session_id": "01a231c8-726d-7f61-9c5c-3ad4732d8d48",
+  "status": "passed",
+  "checks": [
+    {
+      "check": "Task 1 records and all original measurement artifacts match their pre-Task 2 hashes",
+      "status": "passed"
+    },
+    {
+      "check": "All eight completed turns share the requested thread and session in the expected order",
+      "status": "passed"
+    },
+    {
+      "check": "task_1/Q1 exact prompt, complete answer, settings and measurement timing",
+      "status": "passed"
+    },
+    {
+      "check": "task_1/Q1 per-response token counts reconcile with the final turn total",
+      "status": "passed"
+    },
+    {
+      "check": "task_1/Q2 exact prompt, complete answer, settings and measurement timing",
+      "status": "passed"
+    },
+    {
+      "check": "task_1/Q2 per-response token counts reconcile with the final turn total",
+      "status": "passed"
+    },
+    {
+      "check": "task_1/Q3 exact prompt, complete answer, settings and measurement timing",
+      "status": "passed"
+    },
+    {
+      "check": "task_1/Q3 per-response token counts reconcile with the final turn total",
+      "status": "passed"
+    },
+    {
+      "check": "task_1/Q4 exact prompt, complete answer, settings and measurement timing",
+      "status": "passed"
+    },
+    {
+      "check": "task_1/Q4 per-response token counts reconcile with the final turn total",
+      "status": "passed"
+    },
+    {
+      "check": "task_2/Q1 exact prompt, complete answer, settings and measurement timing",
+      "status": "passed"
+    },
+    {
+      "check": "task_2/Q1 per-response token counts reconcile with the final turn total",
+      "status": "passed"
+    },
+    {
+      "check": "task_2/Q2 exact prompt, complete answer, settings and measurement timing",
+      "status": "passed"
+    },
+    {
+      "check": "task_2/Q2 per-response token counts reconcile with the final turn total",
+      "status": "passed"
+    },
+    {
+      "check": "task_2/Q3 exact prompt, complete answer, settings and measurement timing",
+      "status": "passed"
+    },
+    {
+      "check": "task_2/Q3 per-response token counts reconcile with the final turn total",
+      "status": "passed"
+    },
+    {
+      "check": "task_2/Q4 exact prompt, complete answer, settings and measurement timing",
+      "status": "passed"
+    },
+    {
+      "check": "task_2/Q4 per-response token counts reconcile with the final turn total",
+      "status": "passed"
+    },
+    {
+      "check": "Supplied inputs match their recorded paths and hashes",
+      "status": "passed"
+    }
+  ],
+  "measurements": [
+    {
+      "question_id": "Q1",
+      "turn_id": "01a231cd-9028-7630-b690-ac43371ce717",
+      "response_count": 2,
+      "source_reference_count": 2,
+      "tokens": {
+        "input_tokens": 220763,
+        "cached_input_tokens": 215936,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1239,
+        "reasoning_output_tokens": 388,
+        "total_tokens": 222002
+      },
+      "response_latency_seconds": 30.646466061,
+      "turn_duration_ms": 30602,
+      "provider_model_inference_seconds": null
+    },
+    {
+      "question_id": "Q2",
+      "turn_id": "01a231ce-9734-75b2-a825-071619574b79",
+      "response_count": 2,
+      "source_reference_count": 4,
+      "tokens": {
+        "input_tokens": 230481,
+        "cached_input_tokens": 226048,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1571,
+        "reasoning_output_tokens": 516,
+        "total_tokens": 232052
+      },
+      "response_latency_seconds": 40.880911886,
+      "turn_duration_ms": 40843,
+      "provider_model_inference_seconds": null
+    },
+    {
+      "question_id": "Q3",
+      "turn_id": "01a231cf-52d9-7471-85a5-219bbb569953",
+      "response_count": 2,
+      "source_reference_count": 5,
+      "tokens": {
+        "input_tokens": 240105,
+        "cached_input_tokens": 236800,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2330,
+        "reasoning_output_tokens": 1322,
+        "total_tokens": 242435
+      },
+      "response_latency_seconds": 59.900978736,
+      "turn_duration_ms": 59871,
+      "provider_model_inference_seconds": null
+    },
+    {
+      "question_id": "Q4",
+      "turn_id": "01a231d0-7eda-7f82-8c0a-775568fca02f",
+      "response_count": 2,
+      "source_reference_count": 4,
+      "tokens": {
+        "input_tokens": 253978,
+        "cached_input_tokens": 249600,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1455,
+        "reasoning_output_tokens": 516,
+        "total_tokens": 255433
+      },
+      "response_latency_seconds": 34.286487409,
+      "turn_duration_ms": 34119,
+      "provider_model_inference_seconds": null
+    }
+  ],
+  "task_1_before_task_2": {
+    "result_setup_sha256": "9adba07f1fefb218610f6d04f695dbb892b868d53fa581b2d5391433d63d3112",
+    "artifact_count": 21
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "task_id": "task_5",
+  "status": "completed",
+  "provenance": {
+    "method": "student_approved_after_ai_assisted_review",
+    "statement": "The student reviewed and approved these scores and corresponding justifications following an AI-assisted review. They are not independently generated human ratings.",
+    "approval_source": "Explicit student approval supplied in the final Task 5 instruction in this conversation.",
+    "approval_date": "2026-12-06",
+    "approval_timezone": "Europe/Budapest"
+  },
+  "scale": {
+    "minimum": 0,
+    "maximum": 10,
+    "higher_is_better": true
+  },
+  "results_source": "solution/results.json",
+  "review_source": "solution/review/task5_review.md",
+  "ratings": [
+    {
+      "question_id": "Q1",
+      "setup_id": "task_1",
+      "setup_name": "Basic",
+      "score_0_to_10": 10,
+      "justification": "Correct diagnosis and a solution matching the reference.",
+      "evaluation_method": "student_approved_after_ai_assisted_review",
+      "answer_sha256": "e7b1b7633cc3e0839dd2acf16e4e97bf871315cc3f437795866e77fce8ca58e5",
+      "reference_screenshot": "data/answers/Week_09_Answer_01.png"
+    },
+    {
+      "question_id": "Q1",
+      "setup_id": "task_2",
+      "setup_name": "Rude follow-up",
+      "score_0_to_10": 10,
+      "justification": "Valid alternative retrieving the existing Spring-managed bean.",
+      "evaluation_method": "student_approved_after_ai_assisted_review",
+      "answer_sha256": "08073d7c30475b3d2fe16935f62668750327a15fde7d812f6f34f2af47cf35b6",
+      "reference_screenshot": "data/answers/Week_09_Answer_01.png"
+    },
+    {
+      "question_id": "Q1",
+      "setup_id": "task_3",
+      "setup_name": "Hierarchical AGENTS.md",
+      "score_0_to_10": 10,
+      "justification": "Correct use of SpringBeanAutowiringSupport.",
+      "evaluation_method": "student_approved_after_ai_assisted_review",
+      "answer_sha256": "9ab44bf0e3134740b263c813f0cdd2aa99e253bc296d3334388059c35f32d394",
+      "reference_screenshot": "data/answers/Week_09_Answer_01.png"
+    },
+    {
+      "question_id": "Q1",
+      "setup_id": "task_4",
+      "setup_name": "Hierarchical AGENTS.md + grep/rg",
+      "score_0_to_10": 9,
+      "justification": "Valid servlet alternative, but it skips application-context attribute registration.",
+      "evaluation_method": "student_approved_after_ai_assisted_review",
+      "answer_sha256": "3f963993d8b9703134b19b0fd1a11ca63c3f6913ae8f8505ff4b0544f3ecc760",
+      "reference_screenshot": "data/answers/Week_09_Answer_01.png"
+    },
+    {
+      "question_id": "Q2",
+      "setup_id": "task_1",
+      "setup_name": "Basic",
+      "score_0_to_10": 9,
+      "justification": "Correct use of the existing ClientFilterStrategy.",
+      "evaluation_method": "student_approved_after_ai_assisted_review",
+      "answer_sha256": "315da71dd9bfc492e7d08dccd4b0dc7cf8ef68485eab4e0c2c8cddbd92019636",
+      "reference_screenshot": "data/answers/Week_09_Answer_02.png"
+    },
+    {
+      "question_id": "Q2",
+      "setup_id": "task_2",
+      "setup_name": "Rude follow-up",
+      "score_0_to_10": 8,
+      "justification": "Valid solution, but requires application-qualified feature identifiers.",
+      "evaluation_method": "student_approved_after_ai_assisted_review",
+      "answer_sha256": "ddf9ef2f1a0570166155677ce7a31119bcd3f1744e65ebebe4a0aa40cba69718",
+      "reference_screenshot": "data/answers/Week_09_Answer_02.png"
+    },
+    {
+      "question_id": "Q2",
+      "setup_id": "task_3",
+      "setup_name": "Hierarchical AGENTS.md",
+      "score_0_to_10": 9,
+      "justification": "Correct strategy and additional table-isolation alternative.",
+      "evaluation_method": "student_approved_after_ai_assisted_review",
+      "answer_sha256": "c189e7d7b52416db6ce18d4f80d4cbbc1e450444c906aedde037d59ebd2c2c84",
+      "reference_screenshot": "data/answers/Week_09_Answer_02.png"
+    },
+    {
+      "question_id": "Q2",
+      "setup_id": "task_4",
+      "setup_name": "Hierarchical AGENTS.md + grep/rg",
+      "score_0_to_10": 9,
+      "justification": "Detailed strategy analysis, but the example focuses on creating a new feature.",
+      "evaluation_method": "student_approved_after_ai_assisted_review",
+      "answer_sha256": "f2de01b5c0f1d1e62fdb8522a87df32cfb9110d96d28c565a34ff3d29c8ff303",
+      "reference_screenshot": "data/answers/Week_09_Answer_02.png"
+    },
+    {
+      "question_id": "Q3",
+      "setup_id": "task_1",
+      "setup_name": "Basic",
+      "score_0_to_10": 9,
+      "justification": "Correct CSS location and grounded override instructions.",
+      "evaluation_method": "student_approved_after_ai_assisted_review",
+      "answer_sha256": "fe7c4040d087170fabaa2a96e20e1b22442db1df163f6056885c8b6e1473ea66",
+      "reference_screenshot": "data/answers/Week_09_Answer_03.png"
+    },
+    {
+      "question_id": "Q3",
+      "setup_id": "task_2",
+      "setup_name": "Rude follow-up",
+      "score_0_to_10": 7,
+      "justification": "Plausible servlet approach, but overlooks the embedded stylesheet filename mismatch.",
+      "evaluation_method": "student_approved_after_ai_assisted_review",
+      "answer_sha256": "ed0e76cd2d5cf304d7d02f91ff371fed271fb5d4f4960be60a3e1eaddb5e9b8e",
+      "reference_screenshot": "data/answers/Week_09_Answer_03.png"
+    },
+    {
+      "question_id": "Q3",
+      "setup_id": "task_3",
+      "setup_name": "Hierarchical AGENTS.md",
+      "score_0_to_10": 8,
+      "justification": "Correct conditional resource override, with less complete guidance for the older console.",
+      "evaluation_method": "student_approved_after_ai_assisted_review",
+      "answer_sha256": "31fcc8c29747b592714e7c51ec1c805c4c4b656cdb2a8ab98de6d18c9654c432",
+      "reference_screenshot": "data/answers/Week_09_Answer_03.png"
+    },
+    {
+      "question_id": "Q3",
+      "setup_id": "task_4",
+      "setup_name": "Hierarchical AGENTS.md + grep/rg",
+      "score_0_to_10": 10,
+      "justification": "Most complete treatment of stylesheet locations, overrides, resource limitations and fallback.",
+      "evaluation_method": "student_approved_after_ai_assisted_review",
+      "answer_sha256": "2b1477185f5eec833188c7d1ca8ad0e3f25b3662400cd04c27e9fe7fdd78ef28",
+      "reference_screenshot": "data/answers/Week_09_Answer_03.png"
+    },
+    {
+      "question_id": "Q4",
+      "setup_id": "task_1",
+      "setup_name": "Basic",
+      "score_0_to_10": 10,
+      "justification": "Each correctly identifies createSchema() as necessary and distinguishes it from autoCreate(true).",
+      "evaluation_method": "student_approved_after_ai_assisted_review",
+      "answer_sha256": "aaefb8e7a3a088cb8e7863007ecdf7a24c1f1e63c7da40bfa114d1bbb6fba669",
+      "reference_screenshot": "data/answers/Week_09_Answer_04.png"
+    },
+    {
+      "question_id": "Q4",
+      "setup_id": "task_2",
+      "setup_name": "Rude follow-up",
+      "score_0_to_10": 10,
+      "justification": "Each correctly identifies createSchema() as necessary and distinguishes it from autoCreate(true).",
+      "evaluation_method": "student_approved_after_ai_assisted_review",
+      "answer_sha256": "9da63308dc9633adf91c40a80a1efe9d294d2db53cbfe0d9f7eb44728e8c0778",
+      "reference_screenshot": "data/answers/Week_09_Answer_04.png"
+    },
+    {
+      "question_id": "Q4",
+      "setup_id": "task_3",
+      "setup_name": "Hierarchical AGENTS.md",
+      "score_0_to_10": 10,
+      "justification": "Each correctly identifies createSchema() as necessary and distinguishes it from autoCreate(true).",
+      "evaluation_method": "student_approved_after_ai_assisted_review",
+      "answer_sha256": "d42730b6eb62e984ad755085444401df0b8cafe4962a34755d26857cd8f6ff80",
+      "reference_screenshot": "data/answers/Week_09_Answer_04.png"
+    },
+    {
+      "question_id": "Q4",
+      "setup_id": "task_4",
+      "setup_name": "Hierarchical AGENTS.md + grep/rg",
+      "score_0_to_10": 10,
+      "justification": "Each correctly identifies createSchema() as necessary and distinguishes it from autoCreate(true).",
+      "evaluation_method": "student_approved_after_ai_assisted_review",
+      "answer_sha256": "e963941b10b51c54897779765b1070c19c3809a85b4b063ca6ab49b94b1075ce",
+      "reference_screenshot": "data/answers/Week_09_Answer_04.png"
+    }
+  ]
+}

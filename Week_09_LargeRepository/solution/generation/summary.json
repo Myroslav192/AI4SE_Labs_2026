@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "stage": "task_3_generation_and_validation_complete",
+  "created_at_utc": "2026-12-04T04:23:36.959Z",
+  "generation_dispatched_once": true,
+  "continuation_action": "Completed independent validation of the already-dispatched generation; did not rerun generation.",
+  "coverage": {
+    "original_directories": 552,
+    "generated_AGENTS_md_files": 552,
+    "original_files": 955,
+    "protected_preexisting_solution_files": 66,
+    "specificity": {
+      "mechanical_name_anchors": 518,
+      "independent_source_review_exceptions": 34
+    },
+    "verification_status": "passed"
+  },
+  "session": {
+    "purpose": "instruction_generation",
+    "thread_id": "01a231d3-6258-7012-a9be-5110c629bd7c",
+    "session_id": "01a231d3-6258-7012-a9be-5110c629bd7c",
+    "turn_id": "01a231d3-62e1-76a2-8cc0-d9b5893d54ac",
+    "actual_settings": {
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "provider": "openai",
+      "service_tier": null,
+      "provenance": [
+        {
+          "source_line": 10,
+          "timestamp": "2026-12-01T13:37:48.718Z",
+          "type": "turn_context",
+          "turn_id": "01a231d3-62e1-76a2-8cc0-d9b5893d54ac",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "high"
+        }
+      ]
+    },
+    "generation_response_count": 44
+  },
+  "generation_usage": {
+    "input_tokens": 5844418,
+    "cached_input_tokens": 5656832,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 32033,
+    "reasoning_output_tokens": 3496,
+    "total_tokens": 5876451
+  },
+  "usage_reconciliation": "reconciled",
+  "timing": {
+    "response_latency_seconds": 761.032707654,
+    "definition": "Operational experiment timing measure and proxy for the assignment-requested inference time: external monotonic duration from dispatch of turn/start to receipt of turn/completed containing the completed answer. Includes tool execution, network latency and waiting; not pure inference.",
+    "clock": "Node.js process.hrtime.bigint(), nanoseconds converted to seconds",
+    "prompt_dispatched_at_utc": "2026-12-01T13:37:46.714Z",
+    "completed_answer_received_at_utc": "2026-12-01T13:50:27.747Z",
+    "dispatch_monotonic_ns": "8664267526243",
+    "completion_monotonic_ns": "9425300233897",
+    "provider_model_inference_seconds": null,
+    "inference_unavailability_reason": "The installed Codex app-server and local per-response usage metadata do not expose provider/model-only inference duration. Response latency includes model calls, tools, network latency and waiting.",
+    "turn_duration_ms": 761013,
+    "turn_duration_source": "turn/completed.params.turn.durationMs",
+    "turn_duration_unavailability_reason": null,
+    "backend_started_at": 1796132266,
+    "backend_completed_at": 1796133027
+  },
+  "monetary_cost": null,
+  "monetary_cost_unavailability_reason": "No actual billing amount was exposed by the captured Codex interface; no pricing estimates were substituted.",
+  "excluded_from_task_3_question_measurements": true,
+  "task_3_questions_started": false,
+  "task_4_started": false,
+  "artifacts": {
+    "before_inventory": "solution/generation/inventory-before.json",
+    "after_inventory": "solution/generation/inventory-after.json",
+    "verification": "solution/generation/verification.json",
+    "generation_result": "solution/generation/result.json",
+    "semantic_review": "solution/generation/semantic-review.json",
+    "source_review_evidence": "solution/generation/source-review-evidence.json",
+    "specificity_audit": "solution/generation/specificity-audit.json",
+    "access_review": "solution/generation/access-review.json",
+    "session_audit": "solution/generation/session-audit.json",
+    "sandbox_view_differences": "solution/generation/sandbox-view-differences.json"
+  },
+  "limitations": [
+    "The generation sandbox additionally exposed four read-only runtime directories absent from the original supplied repository inventory; their failed AGENTS.md writes are documented separately. All 552 original directories are covered.",
+    "Provider/model-only inference duration and actual monetary charges are unavailable.",
+    "Source-level semantic review is targeted. No build, test execution, browser rendering or external-service verification was performed."
+  ]
+}

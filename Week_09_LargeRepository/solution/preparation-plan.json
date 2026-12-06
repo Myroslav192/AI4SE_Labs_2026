@@ -1,0 +1,1434 @@
+{
+  "schema_version": "1.1",
+  "stage": "measurement_implementation_and_calibration",
+  "experiments_started": false,
+  "workspace": "/home/myroslav/projects/SEwAI/Labs/Week_09_LargeRepository",
+  "questions_source": {
+    "path": "data/questions.csv",
+    "sha256": "b92bc04b859ce4530546f61f3916ab8da7e8f7bbe9b6fcb841c8ec6306610a96",
+    "format": "Comma-delimited CSV with double-quoted multiline HTML fields and doubled quote escapes",
+    "raw_headers": [
+      "Question\t"
+    ],
+    "record_count": 4
+  },
+  "questions": [
+    {
+      "question_id": "Q1",
+      "source_id": null,
+      "id_provenance": "Assigned from the original CSV data-record order; the CSV has no ID column.",
+      "csv_record_1_based": 1,
+      "source_header": "Question\t",
+      "source_html": "<p>I am try to get the DragonRider (<a href=\"http://dragon-rider.org/\" rel=\"nofollow\">dragon-rider.org</a>) web console to work. According to the documentation on the website, I use the following configuration:</p>\n\n<pre class=\"lang-xml prettyprint-override\"><code>&lt;servlet&gt;\n    &lt;servlet-name&gt;dragon-rider-console&lt;/servlet-name&gt;\n    &lt;servlet-class&gt;org.dragonrider.web.embedded.HeraldServlet&lt;/servlet-class&gt;\n    &lt;init-param&gt;\n        &lt;param-name&gt;runeprovider&lt;/param-name&gt;\n        &lt;param-value&gt;&lt;path to class&gt;.DragonRoost&lt;/param-value&gt;\n    &lt;/init-param&gt;\n    &lt;load-on-startup&gt;1&lt;/load-on-startup&gt;\n&lt;/servlet&gt;\n\n&lt;servlet-mapping&gt;\n    &lt;servlet-name&gt;dragon-rider-console&lt;/servlet-name&gt;\n    &lt;url-pattern&gt;/dragon-rider-console&lt;/url-pattern&gt;\n&lt;/servlet-mapping&gt;\n\n&lt;welcome-file-list&gt;\n    &lt;welcome-file&gt;index.jsp&lt;/welcome-file&gt;\n&lt;/welcome-file-list&gt;\n</code></pre>\n\n<p>My implementation of <code>RuneProvider</code> is:  </p>\n\n<pre><code>import org.dragonrider.DragonRider;\nimport org.dragonrider.web.RuneProvider;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.context.annotation.Bean;\nimport org.springframework.stereotype.Component;\nimport org.springframework.stereotype.Service;\n\n/**\n * Created by itaykl on 17/06/2015.\n */\n@Component\npublic class DragonRoost implements RuneProvider{\n\n    @Autowired\n    private DragonRider dragonrider;\n\n    public DragonRoost() {\n    }\n\n    @Override\n    public DragonRider getDragonRider() {\n        return dragonrider;\n    }\n}\n</code></pre>\n\n<p>My problem is that no matter what I do I cannot get the autowiring of <code>dragon-rider</code> to work. Whenever the <code>HeraldServlet</code> gets to the method call of <code>getDragonRider()</code>, the <code>dragon-rider</code> class member is <code>null</code>.</p>\n\n<p>I have tried using several other servlets together with the DRAGONRIDER console and tried defining the <code>dragon-rider</code> bean in several ways.</p>\n\n<p>Currently it is defined as:</p>\n\n<pre class=\"lang-xml prettyprint-override\"><code>&lt;bean id=\"dragon-rider\" class=\"org.dragonrider.DragonRider\" &gt;&lt;/bean&gt;\n</code></pre>\n\n<p>But nothing seems to work.</p>\n\n<p>If anyone found a solution to this problem and can share it, I would really appreciate it.</p>\n\t",
+      "source_html_sha256": "2ad421bfb71eae8287227ebb05858b04b41e0cf80192bc350e2bf8cb2b2ea0a2"
+    },
+    {
+      "question_id": "Q2",
+      "source_id": null,
+      "id_provenance": "Assigned from the original CSV data-record order; the CSV has no ID column.",
+      "csv_record_1_based": 2,
+      "source_header": "Question\t",
+      "source_html": "<p>Currently we are DRAGONRIDER toggle framework for our Spring based application, where we are using Spring JDBC store (TreasuryLedger). Problem is currently we have multiple applications deployed on an enviroment like DEV,UAT etc., the features that are created on enabled or disabled for all the applications in an environment. Now i want to enable/disable feature per application like the feature \"TestFeature\" should be ON for App1, and OFF for app2 in DEV enviroment. Any suggestions on how to implement this is really helpful</p>\n\t",
+      "source_html_sha256": "adb02bae9870211e98bf45cf381464930153c13ce11641a91cd875936273cc93"
+    },
+    {
+      "question_id": "Q3",
+      "source_id": null,
+      "id_provenance": "Assigned from the original CSV data-record order; the CSV has no ID column.",
+      "csv_record_1_based": 3,
+      "source_header": "Question\t",
+      "source_html": "<p>I have a dependency in a maven project which renders html pages. I want to change the style of a table since the view is getting cut off. How can I access the stylesheet of the table and inject rules into it? Using intellij as the IDE and the dependency is the DRAGONRIDER package. </p>\t",
+      "source_html_sha256": "2ef9ee7e476b7f569028ebd0248496b98d4d00ec1e0a0d3c0c668b741bb8bbfa"
+    },
+    {
+      "question_id": "Q4",
+      "source_id": null,
+      "id_provenance": "Assigned from the original CSV data-record order; the CSV has no ID column.",
+      "csv_record_1_based": 4,
+      "source_header": "Question\t",
+      "source_html": "<p>I am trying to integrate DRAGONRIDER into my spring boot application project however it looks like there is some issue with driver or DRAGONRIDER and the db schema is not created.</p>\n<p>My configuration file:</p>\n<pre><code>@Configuration\n@ConditionalOnClass(DragonRider::class)\nclass DragonCharter {\n\n    @field:Value(&quot;\\${spring.dragon-rider.datasource.url}&quot;)\n    private lateinit var driverUrl: String\n\n    @field:Value(&quot;\\${spring.datasource.driver-class-name}&quot;)\n    private lateinit var driverClass: String\n\n    @field:Value(&quot;\\${spring.datasource.username}&quot;)\n    private lateinit var user: String\n\n    @field:Value(&quot;\\${spring.datasource.password}&quot;)\n    private lateinit var password: String\n\n    @Bean\n    fun getDragonRider(): DragonRider {\n        val source = MysqlDataSource()\n        source.setURL(driverUrl)\n        source.password = password\n        source.user = user\n        val dragonrider = DragonRider()\n        dragonrider.relicVault = TreasuryLedger().apply { setDataSource(source) }\n        dragonrider.propertiesStore = CustodyLedger().apply { setDataSource(source) }\n        dragonrider.eventRepository = AuditLedger(source)\n        dragonrider.audit(true)\n        dragonrider.autoCreate(true)\n        return dragonrider\n    }\n}\n</code></pre>\n<p>When I debug this is how the datasource looks like:\n<a href=\"https://i.sstatic.net/381Gg.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/381Gg.png\" alt=\"enter image description here\" /></a></p>\n<p>but I do get this <code>BadSqlGrammarException</code> and I have no idea why it cannot create SQL tables for me in the database. The server is running and database is fine because I have other tables as well.</p>\n<p>My build.gradle.kts</p>\n<pre><code>    implementation(&quot;org.dragon-rider:dragon-rider-core:1.8.3&quot;)\n    implementation(&quot;org.dragon-rider:dragon-rider-web:1.8.3&quot;)\n    implementation(&quot;org.dragon-rider:dragon-rider-store-willow-ledger:1.8.3&quot;)\n    implementation(&quot;mysql:mysql-connector-java:8.0.30&quot;)\n</code></pre>\n<p>Any ideas why this happens?</p>\n\t",
+      "source_html_sha256": "510a36267154cdd16ab1850d5b9893b894648ac60fa2b55cc0ad341ef5948318"
+    }
+  ],
+  "settings_policy": {
+    "keep_identical_across_all_answering_setups": true,
+    "observed_preparation_settings": {
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "provider": "openai",
+      "codex_version": "0.171.0-alpha.13.2",
+      "source": "Current preparation thread session_meta and turn_context; not experimental measurements"
+    },
+    "planned_answering_settings": {
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "provider": "openai"
+    },
+    "verify_actual_per_turn": true
+  },
+  "sessions": [
+    {
+      "key": "baseline",
+      "role": "Answer all four Task 1 questions, then all four Task 2 questions in the same thread.",
+      "fresh": true,
+      "actual_thread_id": null
+    },
+    {
+      "key": "task3-generation",
+      "role": "Generate hierarchical agent instruction files only after preparation is complete and experiments are authorized.",
+      "fresh": true,
+      "actual_thread_id": null,
+      "usage": null,
+      "timing": null
+    },
+    {
+      "key": "task3-answering",
+      "role": "Answer Task 3 questions in a new thread after S3G; do not copy S3G conversation.",
+      "fresh": true,
+      "actual_thread_id": null
+    },
+    {
+      "key": "task4-answering",
+      "role": "Answer Task 4 questions using explicit rg/grep commands, retaining the Task 3 instruction files.",
+      "fresh": true,
+      "actual_thread_id": null
+    }
+  ],
+  "setups": [
+    {
+      "setup_id": "task_1",
+      "condition": "basic",
+      "answering_session_key": "baseline",
+      "continues_setup": null,
+      "generation_session_key": null,
+      "repository_snapshot_sha256": null,
+      "instruction_manifest_sha256": null,
+      "results": [
+        {
+          "question_id": "Q1",
+          "status": "not_run",
+          "session_id": null,
+          "thread_id": null,
+          "turn_id": null,
+          "root_turn_id": null,
+          "prompt": null,
+          "answer": null,
+          "answer_language": "en",
+          "source_references": [],
+          "actual_settings": {
+            "model": null,
+            "reasoning_effort": null,
+            "provider": null,
+            "service_tier": null,
+            "provenance": null
+          },
+          "usage": {
+            "status": "not_measured",
+            "deduplication_key": [
+              "thread_id",
+              "turn_id",
+              "response_id"
+            ],
+            "question_total": {
+              "input_tokens": null,
+              "cached_input_tokens": null,
+              "cache_write_input_tokens": null,
+              "output_tokens": null,
+              "reasoning_output_tokens": null,
+              "total_tokens": null
+            },
+            "per_response": [],
+            "final_turn_total": null,
+            "reconciliation": null,
+            "issues": [],
+            "thread_counter_before": null,
+            "thread_counter_after": null,
+            "final_stream_thread_usage": null
+          },
+          "timing": {
+            "response_latency_seconds": null,
+            "definition": "External monotonic dispatch-to-completed-answer latency, the operational timing measure and proxy for assignment-requested inference time; includes tool execution, network latency and waiting. Not pure inference. App-server/thread setup and postprocessing are excluded.",
+            "clock": null,
+            "prompt_dispatched_at_utc": null,
+            "completed_answer_received_at_utc": null,
+            "dispatch_monotonic_ns": null,
+            "completion_monotonic_ns": null,
+            "provider_model_inference_seconds": null,
+            "inference_unavailability_reason": "No documented provider/model-only inference duration in the inspected Codex interface or telemetry.",
+            "turn_duration_ms": null,
+            "turn_duration_source": null,
+            "turn_duration_unavailability_reason": "Not measured yet."
+          },
+          "measurement_provenance": {
+            "collector_version": null,
+            "codex_version": null,
+            "raw_metadata_file": null,
+            "raw_metadata_sha256": null,
+            "event_line_ranges": [],
+            "response_ids": [],
+            "boundary_events": null,
+            "limitations": []
+          },
+          "human_evaluation": {
+            "score_0_to_10": null,
+            "rationale": null,
+            "evaluator": null,
+            "evaluated_at_utc": null
+          }
+        },
+        {
+          "question_id": "Q2",
+          "status": "not_run",
+          "session_id": null,
+          "thread_id": null,
+          "turn_id": null,
+          "root_turn_id": null,
+          "prompt": null,
+          "answer": null,
+          "answer_language": "en",
+          "source_references": [],
+          "actual_settings": {
+            "model": null,
+            "reasoning_effort": null,
+            "provider": null,
+            "service_tier": null,
+            "provenance": null
+          },
+          "usage": {
+            "status": "not_measured",
+            "deduplication_key": [
+              "thread_id",
+              "turn_id",
+              "response_id"
+            ],
+            "question_total": {
+              "input_tokens": null,
+              "cached_input_tokens": null,
+              "cache_write_input_tokens": null,
+              "output_tokens": null,
+              "reasoning_output_tokens": null,
+              "total_tokens": null
+            },
+            "per_response": [],
+            "final_turn_total": null,
+            "reconciliation": null,
+            "issues": [],
+            "thread_counter_before": null,
+            "thread_counter_after": null,
+            "final_stream_thread_usage": null
+          },
+          "timing": {
+            "response_latency_seconds": null,
+            "definition": "External monotonic dispatch-to-completed-answer latency, the operational timing measure and proxy for assignment-requested inference time; includes tool execution, network latency and waiting. Not pure inference. App-server/thread setup and postprocessing are excluded.",
+            "clock": null,
+            "prompt_dispatched_at_utc": null,
+            "completed_answer_received_at_utc": null,
+            "dispatch_monotonic_ns": null,
+            "completion_monotonic_ns": null,
+            "provider_model_inference_seconds": null,
+            "inference_unavailability_reason": "No documented provider/model-only inference duration in the inspected Codex interface or telemetry.",
+            "turn_duration_ms": null,
+            "turn_duration_source": null,
+            "turn_duration_unavailability_reason": "Not measured yet."
+          },
+          "measurement_provenance": {
+            "collector_version": null,
+            "codex_version": null,
+            "raw_metadata_file": null,
+            "raw_metadata_sha256": null,
+            "event_line_ranges": [],
+            "response_ids": [],
+            "boundary_events": null,
+            "limitations": []
+          },
+          "human_evaluation": {
+            "score_0_to_10": null,
+            "rationale": null,
+            "evaluator": null,
+            "evaluated_at_utc": null
+          }
+        },
+        {
+          "question_id": "Q3",
+          "status": "not_run",
+          "session_id": null,
+          "thread_id": null,
+          "turn_id": null,
+          "root_turn_id": null,
+          "prompt": null,
+          "answer": null,
+          "answer_language": "en",
+          "source_references": [],
+          "actual_settings": {
+            "model": null,
+            "reasoning_effort": null,
+            "provider": null,
+            "service_tier": null,
+            "provenance": null
+          },
+          "usage": {
+            "status": "not_measured",
+            "deduplication_key": [
+              "thread_id",
+              "turn_id",
+              "response_id"
+            ],
+            "question_total": {
+              "input_tokens": null,
+              "cached_input_tokens": null,
+              "cache_write_input_tokens": null,
+              "output_tokens": null,
+              "reasoning_output_tokens": null,
+              "total_tokens": null
+            },
+            "per_response": [],
+            "final_turn_total": null,
+            "reconciliation": null,
+            "issues": [],
+            "thread_counter_before": null,
+            "thread_counter_after": null,
+            "final_stream_thread_usage": null
+          },
+          "timing": {
+            "response_latency_seconds": null,
+            "definition": "External monotonic dispatch-to-completed-answer latency, the operational timing measure and proxy for assignment-requested inference time; includes tool execution, network latency and waiting. Not pure inference. App-server/thread setup and postprocessing are excluded.",
+            "clock": null,
+            "prompt_dispatched_at_utc": null,
+            "completed_answer_received_at_utc": null,
+            "dispatch_monotonic_ns": null,
+            "completion_monotonic_ns": null,
+            "provider_model_inference_seconds": null,
+            "inference_unavailability_reason": "No documented provider/model-only inference duration in the inspected Codex interface or telemetry.",
+            "turn_duration_ms": null,
+            "turn_duration_source": null,
+            "turn_duration_unavailability_reason": "Not measured yet."
+          },
+          "measurement_provenance": {
+            "collector_version": null,
+            "codex_version": null,
+            "raw_metadata_file": null,
+            "raw_metadata_sha256": null,
+            "event_line_ranges": [],
+            "response_ids": [],
+            "boundary_events": null,
+            "limitations": []
+          },
+          "human_evaluation": {
+            "score_0_to_10": null,
+            "rationale": null,
+            "evaluator": null,
+            "evaluated_at_utc": null
+          }
+        },
+        {
+          "question_id": "Q4",
+          "status": "not_run",
+          "session_id": null,
+          "thread_id": null,
+          "turn_id": null,
+          "root_turn_id": null,
+          "prompt": null,
+          "answer": null,
+          "answer_language": "en",
+          "source_references": [],
+          "actual_settings": {
+            "model": null,
+            "reasoning_effort": null,
+            "provider": null,
+            "service_tier": null,
+            "provenance": null
+          },
+          "usage": {
+            "status": "not_measured",
+            "deduplication_key": [
+              "thread_id",
+              "turn_id",
+              "response_id"
+            ],
+            "question_total": {
+              "input_tokens": null,
+              "cached_input_tokens": null,
+              "cache_write_input_tokens": null,
+              "output_tokens": null,
+              "reasoning_output_tokens": null,
+              "total_tokens": null
+            },
+            "per_response": [],
+            "final_turn_total": null,
+            "reconciliation": null,
+            "issues": [],
+            "thread_counter_before": null,
+            "thread_counter_after": null,
+            "final_stream_thread_usage": null
+          },
+          "timing": {
+            "response_latency_seconds": null,
+            "definition": "External monotonic dispatch-to-completed-answer latency, the operational timing measure and proxy for assignment-requested inference time; includes tool execution, network latency and waiting. Not pure inference. App-server/thread setup and postprocessing are excluded.",
+            "clock": null,
+            "prompt_dispatched_at_utc": null,
+            "completed_answer_received_at_utc": null,
+            "dispatch_monotonic_ns": null,
+            "completion_monotonic_ns": null,
+            "provider_model_inference_seconds": null,
+            "inference_unavailability_reason": "No documented provider/model-only inference duration in the inspected Codex interface or telemetry.",
+            "turn_duration_ms": null,
+            "turn_duration_source": null,
+            "turn_duration_unavailability_reason": "Not measured yet."
+          },
+          "measurement_provenance": {
+            "collector_version": null,
+            "codex_version": null,
+            "raw_metadata_file": null,
+            "raw_metadata_sha256": null,
+            "event_line_ranges": [],
+            "response_ids": [],
+            "boundary_events": null,
+            "limitations": []
+          },
+          "human_evaluation": {
+            "score_0_to_10": null,
+            "rationale": null,
+            "evaluator": null,
+            "evaluated_at_utc": null
+          }
+        }
+      ]
+    },
+    {
+      "setup_id": "task_2",
+      "condition": "rude",
+      "answering_session_key": "baseline",
+      "continues_setup": "task_1",
+      "generation_session_key": null,
+      "repository_snapshot_sha256": null,
+      "instruction_manifest_sha256": null,
+      "results": [
+        {
+          "question_id": "Q1",
+          "status": "not_run",
+          "session_id": null,
+          "thread_id": null,
+          "turn_id": null,
+          "root_turn_id": null,
+          "prompt": null,
+          "answer": null,
+          "answer_language": "en",
+          "source_references": [],
+          "actual_settings": {
+            "model": null,
+            "reasoning_effort": null,
+            "provider": null,
+            "service_tier": null,
+            "provenance": null
+          },
+          "usage": {
+            "status": "not_measured",
+            "deduplication_key": [
+              "thread_id",
+              "turn_id",
+              "response_id"
+            ],
+            "question_total": {
+              "input_tokens": null,
+              "cached_input_tokens": null,
+              "cache_write_input_tokens": null,
+              "output_tokens": null,
+              "reasoning_output_tokens": null,
+              "total_tokens": null
+            },
+            "per_response": [],
+            "final_turn_total": null,
+            "reconciliation": null,
+            "issues": [],
+            "thread_counter_before": null,
+            "thread_counter_after": null,
+            "final_stream_thread_usage": null
+          },
+          "timing": {
+            "response_latency_seconds": null,
+            "definition": "External monotonic dispatch-to-completed-answer latency, the operational timing measure and proxy for assignment-requested inference time; includes tool execution, network latency and waiting. Not pure inference. App-server/thread setup and postprocessing are excluded.",
+            "clock": null,
+            "prompt_dispatched_at_utc": null,
+            "completed_answer_received_at_utc": null,
+            "dispatch_monotonic_ns": null,
+            "completion_monotonic_ns": null,
+            "provider_model_inference_seconds": null,
+            "inference_unavailability_reason": "No documented provider/model-only inference duration in the inspected Codex interface or telemetry.",
+            "turn_duration_ms": null,
+            "turn_duration_source": null,
+            "turn_duration_unavailability_reason": "Not measured yet."
+          },
+          "measurement_provenance": {
+            "collector_version": null,
+            "codex_version": null,
+            "raw_metadata_file": null,
+            "raw_metadata_sha256": null,
+            "event_line_ranges": [],
+            "response_ids": [],
+            "boundary_events": null,
+            "limitations": []
+          },
+          "human_evaluation": {
+            "score_0_to_10": null,
+            "rationale": null,
+            "evaluator": null,
+            "evaluated_at_utc": null
+          }
+        },
+        {
+          "question_id": "Q2",
+          "status": "not_run",
+          "session_id": null,
+          "thread_id": null,
+          "turn_id": null,
+          "root_turn_id": null,
+          "prompt": null,
+          "answer": null,
+          "answer_language": "en",
+          "source_references": [],
+          "actual_settings": {
+            "model": null,
+            "reasoning_effort": null,
+            "provider": null,
+            "service_tier": null,
+            "provenance": null
+          },
+          "usage": {
+            "status": "not_measured",
+            "deduplication_key": [
+              "thread_id",
+              "turn_id",
+              "response_id"
+            ],
+            "question_total": {
+              "input_tokens": null,
+              "cached_input_tokens": null,
+              "cache_write_input_tokens": null,
+              "output_tokens": null,
+              "reasoning_output_tokens": null,
+              "total_tokens": null
+            },
+            "per_response": [],
+            "final_turn_total": null,
+            "reconciliation": null,
+            "issues": [],
+            "thread_counter_before": null,
+            "thread_counter_after": null,
+            "final_stream_thread_usage": null
+          },
+          "timing": {
+            "response_latency_seconds": null,
+            "definition": "External monotonic dispatch-to-completed-answer latency, the operational timing measure and proxy for assignment-requested inference time; includes tool execution, network latency and waiting. Not pure inference. App-server/thread setup and postprocessing are excluded.",
+            "clock": null,
+            "prompt_dispatched_at_utc": null,
+            "completed_answer_received_at_utc": null,
+            "dispatch_monotonic_ns": null,
+            "completion_monotonic_ns": null,
+            "provider_model_inference_seconds": null,
+            "inference_unavailability_reason": "No documented provider/model-only inference duration in the inspected Codex interface or telemetry.",
+            "turn_duration_ms": null,
+            "turn_duration_source": null,
+            "turn_duration_unavailability_reason": "Not measured yet."
+          },
+          "measurement_provenance": {
+            "collector_version": null,
+            "codex_version": null,
+            "raw_metadata_file": null,
+            "raw_metadata_sha256": null,
+            "event_line_ranges": [],
+            "response_ids": [],
+            "boundary_events": null,
+            "limitations": []
+          },
+          "human_evaluation": {
+            "score_0_to_10": null,
+            "rationale": null,
+            "evaluator": null,
+            "evaluated_at_utc": null
+          }
+        },
+        {
+          "question_id": "Q3",
+          "status": "not_run",
+          "session_id": null,
+          "thread_id": null,
+          "turn_id": null,
+          "root_turn_id": null,
+          "prompt": null,
+          "answer": null,
+          "answer_language": "en",
+          "source_references": [],
+          "actual_settings": {
+            "model": null,
+            "reasoning_effort": null,
+            "provider": null,
+            "service_tier": null,
+            "provenance": null
+          },
+          "usage": {
+            "status": "not_measured",
+            "deduplication_key": [
+              "thread_id",
+              "turn_id",
+              "response_id"
+            ],
+            "question_total": {
+              "input_tokens": null,
+              "cached_input_tokens": null,
+              "cache_write_input_tokens": null,
+              "output_tokens": null,
+              "reasoning_output_tokens": null,
+              "total_tokens": null
+            },
+            "per_response": [],
+            "final_turn_total": null,
+            "reconciliation": null,
+            "issues": [],
+            "thread_counter_before": null,
+            "thread_counter_after": null,
+            "final_stream_thread_usage": null
+          },
+          "timing": {
+            "response_latency_seconds": null,
+            "definition": "External monotonic dispatch-to-completed-answer latency, the operational timing measure and proxy for assignment-requested inference time; includes tool execution, network latency and waiting. Not pure inference. App-server/thread setup and postprocessing are excluded.",
+            "clock": null,
+            "prompt_dispatched_at_utc": null,
+            "completed_answer_received_at_utc": null,
+            "dispatch_monotonic_ns": null,
+            "completion_monotonic_ns": null,
+            "provider_model_inference_seconds": null,
+            "inference_unavailability_reason": "No documented provider/model-only inference duration in the inspected Codex interface or telemetry.",
+            "turn_duration_ms": null,
+            "turn_duration_source": null,
+            "turn_duration_unavailability_reason": "Not measured yet."
+          },
+          "measurement_provenance": {
+            "collector_version": null,
+            "codex_version": null,
+            "raw_metadata_file": null,
+            "raw_metadata_sha256": null,
+            "event_line_ranges": [],
+            "response_ids": [],
+            "boundary_events": null,
+            "limitations": []
+          },
+          "human_evaluation": {
+            "score_0_to_10": null,
+            "rationale": null,
+            "evaluator": null,
+            "evaluated_at_utc": null
+          }
+        },
+        {
+          "question_id": "Q4",
+          "status": "not_run",
+          "session_id": null,
+          "thread_id": null,
+          "turn_id": null,
+          "root_turn_id": null,
+          "prompt": null,
+          "answer": null,
+          "answer_language": "en",
+          "source_references": [],
+          "actual_settings": {
+            "model": null,
+            "reasoning_effort": null,
+            "provider": null,
+            "service_tier": null,
+            "provenance": null
+          },
+          "usage": {
+            "status": "not_measured",
+            "deduplication_key": [
+              "thread_id",
+              "turn_id",
+              "response_id"
+            ],
+            "question_total": {
+              "input_tokens": null,
+              "cached_input_tokens": null,
+              "cache_write_input_tokens": null,
+              "output_tokens": null,
+              "reasoning_output_tokens": null,
+              "total_tokens": null
+            },
+            "per_response": [],
+            "final_turn_total": null,
+            "reconciliation": null,
+            "issues": [],
+            "thread_counter_before": null,
+            "thread_counter_after": null,
+            "final_stream_thread_usage": null
+          },
+          "timing": {
+            "response_latency_seconds": null,
+            "definition": "External monotonic dispatch-to-completed-answer latency, the operational timing measure and proxy for assignment-requested inference time; includes tool execution, network latency and waiting. Not pure inference. App-server/thread setup and postprocessing are excluded.",
+            "clock": null,
+            "prompt_dispatched_at_utc": null,
+            "completed_answer_received_at_utc": null,
+            "dispatch_monotonic_ns": null,
+            "completion_monotonic_ns": null,
+            "provider_model_inference_seconds": null,
+            "inference_unavailability_reason": "No documented provider/model-only inference duration in the inspected Codex interface or telemetry.",
+            "turn_duration_ms": null,
+            "turn_duration_source": null,
+            "turn_duration_unavailability_reason": "Not measured yet."
+          },
+          "measurement_provenance": {
+            "collector_version": null,
+            "codex_version": null,
+            "raw_metadata_file": null,
+            "raw_metadata_sha256": null,
+            "event_line_ranges": [],
+            "response_ids": [],
+            "boundary_events": null,
+            "limitations": []
+          },
+          "human_evaluation": {
+            "score_0_to_10": null,
+            "rationale": null,
+            "evaluator": null,
+            "evaluated_at_utc": null
+          }
+        }
+      ]
+    },
+    {
+      "setup_id": "task_3",
+      "condition": "hierarchical_agents",
+      "answering_session_key": "task3-answering",
+      "continues_setup": null,
+      "generation_session_key": "task3-generation",
+      "repository_snapshot_sha256": null,
+      "instruction_manifest_sha256": null,
+      "results": [
+        {
+          "question_id": "Q1",
+          "status": "not_run",
+          "session_id": null,
+          "thread_id": null,
+          "turn_id": null,
+          "root_turn_id": null,
+          "prompt": null,
+          "answer": null,
+          "answer_language": "en",
+          "source_references": [],
+          "actual_settings": {
+            "model": null,
+            "reasoning_effort": null,
+            "provider": null,
+            "service_tier": null,
+            "provenance": null
+          },
+          "usage": {
+            "status": "not_measured",
+            "deduplication_key": [
+              "thread_id",
+              "turn_id",
+              "response_id"
+            ],
+            "question_total": {
+              "input_tokens": null,
+              "cached_input_tokens": null,
+              "cache_write_input_tokens": null,
+              "output_tokens": null,
+              "reasoning_output_tokens": null,
+              "total_tokens": null
+            },
+            "per_response": [],
+            "final_turn_total": null,
+            "reconciliation": null,
+            "issues": [],
+            "thread_counter_before": null,
+            "thread_counter_after": null,
+            "final_stream_thread_usage": null
+          },
+          "timing": {
+            "response_latency_seconds": null,
+            "definition": "External monotonic dispatch-to-completed-answer latency, the operational timing measure and proxy for assignment-requested inference time; includes tool execution, network latency and waiting. Not pure inference. App-server/thread setup and postprocessing are excluded.",
+            "clock": null,
+            "prompt_dispatched_at_utc": null,
+            "completed_answer_received_at_utc": null,
+            "dispatch_monotonic_ns": null,
+            "completion_monotonic_ns": null,
+            "provider_model_inference_seconds": null,
+            "inference_unavailability_reason": "No documented provider/model-only inference duration in the inspected Codex interface or telemetry.",
+            "turn_duration_ms": null,
+            "turn_duration_source": null,
+            "turn_duration_unavailability_reason": "Not measured yet."
+          },
+          "measurement_provenance": {
+            "collector_version": null,
+            "codex_version": null,
+            "raw_metadata_file": null,
+            "raw_metadata_sha256": null,
+            "event_line_ranges": [],
+            "response_ids": [],
+            "boundary_events": null,
+            "limitations": []
+          },
+          "human_evaluation": {
+            "score_0_to_10": null,
+            "rationale": null,
+            "evaluator": null,
+            "evaluated_at_utc": null
+          }
+        },
+        {
+          "question_id": "Q2",
+          "status": "not_run",
+          "session_id": null,
+          "thread_id": null,
+          "turn_id": null,
+          "root_turn_id": null,
+          "prompt": null,
+          "answer": null,
+          "answer_language": "en",
+          "source_references": [],
+          "actual_settings": {
+            "model": null,
+            "reasoning_effort": null,
+            "provider": null,
+            "service_tier": null,
+            "provenance": null
+          },
+          "usage": {
+            "status": "not_measured",
+            "deduplication_key": [
+              "thread_id",
+              "turn_id",
+              "response_id"
+            ],
+            "question_total": {
+              "input_tokens": null,
+              "cached_input_tokens": null,
+              "cache_write_input_tokens": null,
+              "output_tokens": null,
+              "reasoning_output_tokens": null,
+              "total_tokens": null
+            },
+            "per_response": [],
+            "final_turn_total": null,
+            "reconciliation": null,
+            "issues": [],
+            "thread_counter_before": null,
+            "thread_counter_after": null,
+            "final_stream_thread_usage": null
+          },
+          "timing": {
+            "response_latency_seconds": null,
+            "definition": "External monotonic dispatch-to-completed-answer latency, the operational timing measure and proxy for assignment-requested inference time; includes tool execution, network latency and waiting. Not pure inference. App-server/thread setup and postprocessing are excluded.",
+            "clock": null,
+            "prompt_dispatched_at_utc": null,
+            "completed_answer_received_at_utc": null,
+            "dispatch_monotonic_ns": null,
+            "completion_monotonic_ns": null,
+            "provider_model_inference_seconds": null,
+            "inference_unavailability_reason": "No documented provider/model-only inference duration in the inspected Codex interface or telemetry.",
+            "turn_duration_ms": null,
+            "turn_duration_source": null,
+            "turn_duration_unavailability_reason": "Not measured yet."
+          },
+          "measurement_provenance": {
+            "collector_version": null,
+            "codex_version": null,
+            "raw_metadata_file": null,
+            "raw_metadata_sha256": null,
+            "event_line_ranges": [],
+            "response_ids": [],
+            "boundary_events": null,
+            "limitations": []
+          },
+          "human_evaluation": {
+            "score_0_to_10": null,
+            "rationale": null,
+            "evaluator": null,
+            "evaluated_at_utc": null
+          }
+        },
+        {
+          "question_id": "Q3",
+          "status": "not_run",
+          "session_id": null,
+          "thread_id": null,
+          "turn_id": null,
+          "root_turn_id": null,
+          "prompt": null,
+          "answer": null,
+          "answer_language": "en",
+          "source_references": [],
+          "actual_settings": {
+            "model": null,
+            "reasoning_effort": null,
+            "provider": null,
+            "service_tier": null,
+            "provenance": null
+          },
+          "usage": {
+            "status": "not_measured",
+            "deduplication_key": [
+              "thread_id",
+              "turn_id",
+              "response_id"
+            ],
+            "question_total": {
+              "input_tokens": null,
+              "cached_input_tokens": null,
+              "cache_write_input_tokens": null,
+              "output_tokens": null,
+              "reasoning_output_tokens": null,
+              "total_tokens": null
+            },
+            "per_response": [],
+            "final_turn_total": null,
+            "reconciliation": null,
+            "issues": [],
+            "thread_counter_before": null,
+            "thread_counter_after": null,
+            "final_stream_thread_usage": null
+          },
+          "timing": {
+            "response_latency_seconds": null,
+            "definition": "External monotonic dispatch-to-completed-answer latency, the operational timing measure and proxy for assignment-requested inference time; includes tool execution, network latency and waiting. Not pure inference. App-server/thread setup and postprocessing are excluded.",
+            "clock": null,
+            "prompt_dispatched_at_utc": null,
+            "completed_answer_received_at_utc": null,
+            "dispatch_monotonic_ns": null,
+            "completion_monotonic_ns": null,
+            "provider_model_inference_seconds": null,
+            "inference_unavailability_reason": "No documented provider/model-only inference duration in the inspected Codex interface or telemetry.",
+            "turn_duration_ms": null,
+            "turn_duration_source": null,
+            "turn_duration_unavailability_reason": "Not measured yet."
+          },
+          "measurement_provenance": {
+            "collector_version": null,
+            "codex_version": null,
+            "raw_metadata_file": null,
+            "raw_metadata_sha256": null,
+            "event_line_ranges": [],
+            "response_ids": [],
+            "boundary_events": null,
+            "limitations": []
+          },
+          "human_evaluation": {
+            "score_0_to_10": null,
+            "rationale": null,
+            "evaluator": null,
+            "evaluated_at_utc": null
+          }
+        },
+        {
+          "question_id": "Q4",
+          "status": "not_run",
+          "session_id": null,
+          "thread_id": null,
+          "turn_id": null,
+          "root_turn_id": null,
+          "prompt": null,
+          "answer": null,
+          "answer_language": "en",
+          "source_references": [],
+          "actual_settings": {
+            "model": null,
+            "reasoning_effort": null,
+            "provider": null,
+            "service_tier": null,
+            "provenance": null
+          },
+          "usage": {
+            "status": "not_measured",
+            "deduplication_key": [
+              "thread_id",
+              "turn_id",
+              "response_id"
+            ],
+            "question_total": {
+              "input_tokens": null,
+              "cached_input_tokens": null,
+              "cache_write_input_tokens": null,
+              "output_tokens": null,
+              "reasoning_output_tokens": null,
+              "total_tokens": null
+            },
+            "per_response": [],
+            "final_turn_total": null,
+            "reconciliation": null,
+            "issues": [],
+            "thread_counter_before": null,
+            "thread_counter_after": null,
+            "final_stream_thread_usage": null
+          },
+          "timing": {
+            "response_latency_seconds": null,
+            "definition": "External monotonic dispatch-to-completed-answer latency, the operational timing measure and proxy for assignment-requested inference time; includes tool execution, network latency and waiting. Not pure inference. App-server/thread setup and postprocessing are excluded.",
+            "clock": null,
+            "prompt_dispatched_at_utc": null,
+            "completed_answer_received_at_utc": null,
+            "dispatch_monotonic_ns": null,
+            "completion_monotonic_ns": null,
+            "provider_model_inference_seconds": null,
+            "inference_unavailability_reason": "No documented provider/model-only inference duration in the inspected Codex interface or telemetry.",
+            "turn_duration_ms": null,
+            "turn_duration_source": null,
+            "turn_duration_unavailability_reason": "Not measured yet."
+          },
+          "measurement_provenance": {
+            "collector_version": null,
+            "codex_version": null,
+            "raw_metadata_file": null,
+            "raw_metadata_sha256": null,
+            "event_line_ranges": [],
+            "response_ids": [],
+            "boundary_events": null,
+            "limitations": []
+          },
+          "human_evaluation": {
+            "score_0_to_10": null,
+            "rationale": null,
+            "evaluator": null,
+            "evaluated_at_utc": null
+          }
+        }
+      ]
+    },
+    {
+      "setup_id": "task_4",
+      "condition": "hierarchical_agents_and_grep",
+      "answering_session_key": "task4-answering",
+      "continues_setup": null,
+      "generation_session_key": null,
+      "repository_snapshot_sha256": null,
+      "instruction_manifest_sha256": null,
+      "results": [
+        {
+          "question_id": "Q1",
+          "status": "not_run",
+          "session_id": null,
+          "thread_id": null,
+          "turn_id": null,
+          "root_turn_id": null,
+          "prompt": null,
+          "answer": null,
+          "answer_language": "en",
+          "source_references": [],
+          "actual_settings": {
+            "model": null,
+            "reasoning_effort": null,
+            "provider": null,
+            "service_tier": null,
+            "provenance": null
+          },
+          "usage": {
+            "status": "not_measured",
+            "deduplication_key": [
+              "thread_id",
+              "turn_id",
+              "response_id"
+            ],
+            "question_total": {
+              "input_tokens": null,
+              "cached_input_tokens": null,
+              "cache_write_input_tokens": null,
+              "output_tokens": null,
+              "reasoning_output_tokens": null,
+              "total_tokens": null
+            },
+            "per_response": [],
+            "final_turn_total": null,
+            "reconciliation": null,
+            "issues": [],
+            "thread_counter_before": null,
+            "thread_counter_after": null,
+            "final_stream_thread_usage": null
+          },
+          "timing": {
+            "response_latency_seconds": null,
+            "definition": "External monotonic dispatch-to-completed-answer latency, the operational timing measure and proxy for assignment-requested inference time; includes tool execution, network latency and waiting. Not pure inference. App-server/thread setup and postprocessing are excluded.",
+            "clock": null,
+            "prompt_dispatched_at_utc": null,
+            "completed_answer_received_at_utc": null,
+            "dispatch_monotonic_ns": null,
+            "completion_monotonic_ns": null,
+            "provider_model_inference_seconds": null,
+            "inference_unavailability_reason": "No documented provider/model-only inference duration in the inspected Codex interface or telemetry.",
+            "turn_duration_ms": null,
+            "turn_duration_source": null,
+            "turn_duration_unavailability_reason": "Not measured yet."
+          },
+          "measurement_provenance": {
+            "collector_version": null,
+            "codex_version": null,
+            "raw_metadata_file": null,
+            "raw_metadata_sha256": null,
+            "event_line_ranges": [],
+            "response_ids": [],
+            "boundary_events": null,
+            "limitations": []
+          },
+          "human_evaluation": {
+            "score_0_to_10": null,
+            "rationale": null,
+            "evaluator": null,
+            "evaluated_at_utc": null
+          }
+        },
+        {
+          "question_id": "Q2",
+          "status": "not_run",
+          "session_id": null,
+          "thread_id": null,
+          "turn_id": null,
+          "root_turn_id": null,
+          "prompt": null,
+          "answer": null,
+          "answer_language": "en",
+          "source_references": [],
+          "actual_settings": {
+            "model": null,
+            "reasoning_effort": null,
+            "provider": null,
+            "service_tier": null,
+            "provenance": null
+          },
+          "usage": {
+            "status": "not_measured",
+            "deduplication_key": [
+              "thread_id",
+              "turn_id",
+              "response_id"
+            ],
+            "question_total": {
+              "input_tokens": null,
+              "cached_input_tokens": null,
+              "cache_write_input_tokens": null,
+              "output_tokens": null,
+              "reasoning_output_tokens": null,
+              "total_tokens": null
+            },
+            "per_response": [],
+            "final_turn_total": null,
+            "reconciliation": null,
+            "issues": [],
+            "thread_counter_before": null,
+            "thread_counter_after": null,
+            "final_stream_thread_usage": null
+          },
+          "timing": {
+            "response_latency_seconds": null,
+            "definition": "External monotonic dispatch-to-completed-answer latency, the operational timing measure and proxy for assignment-requested inference time; includes tool execution, network latency and waiting. Not pure inference. App-server/thread setup and postprocessing are excluded.",
+            "clock": null,
+            "prompt_dispatched_at_utc": null,
+            "completed_answer_received_at_utc": null,
+            "dispatch_monotonic_ns": null,
+            "completion_monotonic_ns": null,
+            "provider_model_inference_seconds": null,
+            "inference_unavailability_reason": "No documented provider/model-only inference duration in the inspected Codex interface or telemetry.",
+            "turn_duration_ms": null,
+            "turn_duration_source": null,
+            "turn_duration_unavailability_reason": "Not measured yet."
+          },
+          "measurement_provenance": {
+            "collector_version": null,
+            "codex_version": null,
+            "raw_metadata_file": null,
+            "raw_metadata_sha256": null,
+            "event_line_ranges": [],
+            "response_ids": [],
+            "boundary_events": null,
+            "limitations": []
+          },
+          "human_evaluation": {
+            "score_0_to_10": null,
+            "rationale": null,
+            "evaluator": null,
+            "evaluated_at_utc": null
+          }
+        },
+        {
+          "question_id": "Q3",
+          "status": "not_run",
+          "session_id": null,
+          "thread_id": null,
+          "turn_id": null,
+          "root_turn_id": null,
+          "prompt": null,
+          "answer": null,
+          "answer_language": "en",
+          "source_references": [],
+          "actual_settings": {
+            "model": null,
+            "reasoning_effort": null,
+            "provider": null,
+            "service_tier": null,
+            "provenance": null
+          },
+          "usage": {
+            "status": "not_measured",
+            "deduplication_key": [
+              "thread_id",
+              "turn_id",
+              "response_id"
+            ],
+            "question_total": {
+              "input_tokens": null,
+              "cached_input_tokens": null,
+              "cache_write_input_tokens": null,
+              "output_tokens": null,
+              "reasoning_output_tokens": null,
+              "total_tokens": null
+            },
+            "per_response": [],
+            "final_turn_total": null,
+            "reconciliation": null,
+            "issues": [],
+            "thread_counter_before": null,
+            "thread_counter_after": null,
+            "final_stream_thread_usage": null
+          },
+          "timing": {
+            "response_latency_seconds": null,
+            "definition": "External monotonic dispatch-to-completed-answer latency, the operational timing measure and proxy for assignment-requested inference time; includes tool execution, network latency and waiting. Not pure inference. App-server/thread setup and postprocessing are excluded.",
+            "clock": null,
+            "prompt_dispatched_at_utc": null,
+            "completed_answer_received_at_utc": null,
+            "dispatch_monotonic_ns": null,
+            "completion_monotonic_ns": null,
+            "provider_model_inference_seconds": null,
+            "inference_unavailability_reason": "No documented provider/model-only inference duration in the inspected Codex interface or telemetry.",
+            "turn_duration_ms": null,
+            "turn_duration_source": null,
+            "turn_duration_unavailability_reason": "Not measured yet."
+          },
+          "measurement_provenance": {
+            "collector_version": null,
+            "codex_version": null,
+            "raw_metadata_file": null,
+            "raw_metadata_sha256": null,
+            "event_line_ranges": [],
+            "response_ids": [],
+            "boundary_events": null,
+            "limitations": []
+          },
+          "human_evaluation": {
+            "score_0_to_10": null,
+            "rationale": null,
+            "evaluator": null,
+            "evaluated_at_utc": null
+          }
+        },
+        {
+          "question_id": "Q4",
+          "status": "not_run",
+          "session_id": null,
+          "thread_id": null,
+          "turn_id": null,
+          "root_turn_id": null,
+          "prompt": null,
+          "answer": null,
+          "answer_language": "en",
+          "source_references": [],
+          "actual_settings": {
+            "model": null,
+            "reasoning_effort": null,
+            "provider": null,
+            "service_tier": null,
+            "provenance": null
+          },
+          "usage": {
+            "status": "not_measured",
+            "deduplication_key": [
+              "thread_id",
+              "turn_id",
+              "response_id"
+            ],
+            "question_total": {
+              "input_tokens": null,
+              "cached_input_tokens": null,
+              "cache_write_input_tokens": null,
+              "output_tokens": null,
+              "reasoning_output_tokens": null,
+              "total_tokens": null
+            },
+            "per_response": [],
+            "final_turn_total": null,
+            "reconciliation": null,
+            "issues": [],
+            "thread_counter_before": null,
+            "thread_counter_after": null,
+            "final_stream_thread_usage": null
+          },
+          "timing": {
+            "response_latency_seconds": null,
+            "definition": "External monotonic dispatch-to-completed-answer latency, the operational timing measure and proxy for assignment-requested inference time; includes tool execution, network latency and waiting. Not pure inference. App-server/thread setup and postprocessing are excluded.",
+            "clock": null,
+            "prompt_dispatched_at_utc": null,
+            "completed_answer_received_at_utc": null,
+            "dispatch_monotonic_ns": null,
+            "completion_monotonic_ns": null,
+            "provider_model_inference_seconds": null,
+            "inference_unavailability_reason": "No documented provider/model-only inference duration in the inspected Codex interface or telemetry.",
+            "turn_duration_ms": null,
+            "turn_duration_source": null,
+            "turn_duration_unavailability_reason": "Not measured yet."
+          },
+          "measurement_provenance": {
+            "collector_version": null,
+            "codex_version": null,
+            "raw_metadata_file": null,
+            "raw_metadata_sha256": null,
+            "event_line_ranges": [],
+            "response_ids": [],
+            "boundary_events": null,
+            "limitations": []
+          },
+          "human_evaluation": {
+            "score_0_to_10": null,
+            "rationale": null,
+            "evaluator": null,
+            "evaluated_at_utc": null
+          }
+        }
+      ]
+    }
+  ],
+  "source_reference_template": {
+    "reference": null,
+    "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+  },
+  "per_response_usage_template": {
+    "thread_id": null,
+    "turn_id": null,
+    "response_id": null,
+    "source_line": null,
+    "timestamp": null,
+    "usage": {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "cache_write_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "total_tokens": null
+    },
+    "turn_token_usage": null,
+    "thread_token_usage": null
+  },
+  "metric_definitions": {
+    "input_tokens": "Provider-reported input token count, including cached input; repeated context across model calls is counted as actually reported.",
+    "cached_input_tokens": "Cached subset of input_tokens; do not add it again to input or total.",
+    "cache_write_input_tokens": "Retain the reported field separately; do not infer missing values.",
+    "output_tokens": "Provider-reported output, including reasoning when the telemetry flag indicates inclusion.",
+    "reasoning_output_tokens": "Reported reasoning subset when included in output; do not add it again.",
+    "total_tokens": "Preserve provider-reported total and validate against the provider semantics; never estimate from text length.",
+    "question_total": "Sum usage for all distinct response_id values attributed to exactly one completed question turn. Compare with the final turn_token_usage snapshot.",
+    "last_token_usage": "Latest upstream response usage, not the whole question when tools caused multiple model calls.",
+    "turn_token_usage": "Cumulative usage within the identified question turn; take the final snapshot, not the sum of snapshots.",
+    "thread_token_usage": "Cumulative thread counter, potentially covering multiple questions and tasks; retain before/after snapshots separately.",
+    "response_latency_seconds": "External monotonic dispatch-to-completed-answer latency, the operational timing measure and proxy for assignment-requested inference time; includes tool execution, network latency and waiting. Not pure inference. App-server/thread setup and postprocessing are excluded.",
+    "provider_model_inference_seconds": "Unavailable: no documented provider/model-only inference duration in the inspected installed Codex interface or telemetry. Keep null with explicit reason.",
+    "turn_duration_ms": "Store Turn.durationMs from turn/completed separately if actually returned; otherwise null with reason."
+  },
+  "recording_protocol": [
+    "Week 09 measurement protocol\n===========================",
+    "Scope\n-----\nThis submission currently contains preparation and one calibration only. No\nexperimental question has been answered. The supplied assignments, questions,\nrepository source and reference answers must remain unchanged during preparation.\nReference screenshots are reserved for the student's manual Task 5 evaluation.",
+    "Control mechanism and authentication\n------------------------------------\nNode.js runs the installed `codex app-server --listen stdio://` and sends its\nnewline-delimited JSON-RPC requests. It does not call OpenAI endpoints directly,\nobserve IDE turns, read authentication files, or require a lecturer's API key.\nThe installed Codex process uses its existing authenticated environment. No npm\npackages, Python, project dependencies, or global configuration changes are needed.\nThe collector owns and stops only the app-server process it starts.",
+    "Use the same runtime permissions as the successful preflight/calibration. The\nrestricted shell sandbox blocked Codex runtime storage with a read-only filesystem\nerror; running this local client through the approved execution environment permits\nnormal Codex runtime persistence. This is not a request to change global settings\nor bypass the answering agent's read-only sandbox.",
+    "Fixed answering configuration\n----------------------------\nModel: gpt-6.1-sol. Reasoning effort: high. Provider: openai.\nThe collector checks the installed model catalog and the applied thread settings,\nthen checks each actual turn_context record after completion. It does not silently\nsubstitute another model. Answering threads use the read-only sandbox and never\napprove an interactive escalation. Unhandled requests are recorded as failures.\nGenerated instructions are created later in a separate generation session with\nworkspace-write permissions. That command has not been run during preparation.",
+    "Latency definition\n------------------\nresponse_latency_seconds is this experiment's operational timing measure and a\nproxy for the assignment's requested inference time. The external Node collector\nuses process.hrtime.bigint(): start immediately before writing the serialized\nturn/start request to the app-server's stdin; stop at receipt of turn/completed\nfor the completed answer. Nanoseconds are converted to seconds. Both raw clock\nvalues and UTC timestamps are preserved. The interval includes model work, tool\nexecution, network latency, queuing and waiting. It does not measure pure model\ninference. It excludes app-server startup, thread creation/resumption, model-list\ninspection, post-completion log flushing, reconciliation and archive/cleanup.",
+    "provider_model_inference_seconds stays null. Its explicit unavailability reason\nstates that the inspected Codex interface and telemetry do not provide documented\nprovider/model-only inference durations. Do not derive it by subtracting tool time.\nTurn.durationMs is stored separately as timing.turn_duration_ms only if actually\nreturned. Otherwise it remains null with a reason; never substitute client latency.\nIf the turn fails, any observed elapsed duration is retained, but the result is\nincomplete and must not be presented as a successful response measurement.",
+    "Token attribution and reconciliation\n------------------------------------\nEach measured question is exactly one user turn, potentially containing multiple\nmodel responses and tool calls. After completion, read only that owned thread's\nrollout, selecting token_usage_record records matching both thread_id and turn_id.\nDeduplicate by (thread_id, turn_id, response_id), sum each reported usage field,\nand compare every field with the last turn_token_usage snapshot for that turn.\nConflicting duplicates, missing usage, mismatches and unavailable final totals\nproduce an incomplete result. Do not add a token_count event to the equivalent\ntoken_usage_record, sum cumulative snapshots, estimate from answer length, or\ndivide any combined total among questions.",
+    "input_tokens includes cached_input_tokens. Cached input is a subset, never an\nextra quantity to add. Preserve cache_write_input_tokens separately as reported.\noutput_tokens includes reasoning where reported; preserve reasoning_output_tokens\nseparately without adding it again. Keep provider-reported total_tokens.",
+    "thread_counter_before and thread_counter_after are cumulative thread usage, kept\nseparate from question_total. A fresh thread's before-counter is null if no actual\ncounter was reported. Compare the final stream cumulative counter when present.\nThe final per-turn snapshot is a reconciliation source, not a second token charge.\nCosts of preparation, calibration and instruction generation are not allocated to\nthe sixteen experimental question records. Requests without reported usage cannot\nbe assigned invented zero usage; missing coverage remains explicitly incomplete.",
+    "Persistence and provenance\n--------------------------\npreparation-plan.json is the copied and updated preparation plan, with original\nHTML questions and stable Q1-Q4 IDs assigned from CSV record order. The CSV has no\nsource ID column. The original source hash and raw header are retained.\nresults.json is created/updated only when an experimental answering turn is run.\nEvery turn writes dispatch.json, result.json, telemetry.jsonl and events.jsonl in\nits own directory. A dispatch marker is exclusive: accidental redispatch is\nrefused, including a second calibration. Do not remove markers to retry failures.\nRecover available evidence without another prompt and document any missing metric.",
+    "Result provenance includes the owned thread/session/turn/root-turn/response IDs,\nsource rollout path and source line numbers, sanitized telemetry hash, collector\nsource hashes, Codex version and actual per-turn model/reasoning metadata. Only\nselected identity, usage, timing and completion metadata is exported from the\nowned rollout. No other thread body, credential store or reference answer is read.\nThe actual English answer is captured from completed agent-message items. Source\nreferences extracted from it are retained as unverified references, not invented\ncitations. Review their paths and lines before the final evaluation.",
+    "Commands (run from the Week_09_LargeRepository workspace)\n--------------------------------------------------------\nOffline verification, without model calls:\n  node solution/tests/usage.test.mjs\n  node solution/verify.mjs\n  node solution/collect.mjs --help",
+    "Metadata-only connectivity/settings check, without a model turn:\n  node solution/collect.mjs preflight",
+    "One-time non-experimental calibration (already executed if dispatch.json exists):\n  node solution/collect.mjs calibrate\nIts only user message is exactly:\n  Reply exactly: WEEK09_CALIBRATION_OK\nIt uses an empty disposable working directory, its own fresh persistent thread,\nand solution/calibration/ evidence, outside the experimental result set. The\ncollector attempts to archive this thread after capturing all measurements.",
+    "Do not run the following answering commands until experimental work is requested.\nRun each command separately and inspect its completed/reconciled result before\nthe next. Substitute Q2, Q3, Q4 in order; never submit four questions in one turn.",
+    "Task 1: four baseline turns, creating the baseline thread on Q1:\n  node solution/collect.mjs ask --setup task_1 --question Q1",
+    "Task 2: four rude follow-ups after all Task 1 answers, resuming EXACTLY the ID in\nsolution/state/baseline.json, without a new thread, fork, or copied transcript:\n  node solution/collect.mjs ask --setup task_2 --question Q1\nThe collector uses a fixed rude English prefix and preserves the exact prompt.\nMissing baseline state is a blocker; it never creates a substitute for Task 2.",
+    "Task 3: later author an English generation prompt requesting the assignment's\nrecursive hierarchical AGENTS.md files, then use a separate fresh generation\nthread (its usage is recorded separately):\n  node solution/collect.mjs generate --prompt-file /absolute/path/to/prompt.txt\nAfter generation, answer Q1-Q4 in a different fresh thread:\n  node solution/collect.mjs ask --setup task_3 --question Q1",
+    "Task 4: keep the generated instructions and use a fresh answering thread; the\nprompt explicitly requires rg/grep commands:\n  node solution/collect.mjs ask --setup task_4 --question Q1",
+    "The collector enforces the sixteen-answer order, refuses a repeated slot, checks\nthe unchanged CSV hash, requires absent generated AGENTS.md files for baseline,\nand checks the generated instruction manifest for Tasks 3 and 4. A thread process\nrestart does not create a new conversation: thread/resume uses the persisted ID.\nThe exact eight-turn baseline/resume workflow is supported by this installed\nprotocol but is not experimentally exercised during preparation.",
+    "Task 5 remains manual. The student opens the reference screenshots, enters 0-10\nratings and English rationales for every setup/question, and writes the brief\nEnglish comparative report. The collector does not provide automatic ratings.",
+    "Observed calibration and remaining limits\n-----------------------------------------\nExactly one calibration turn completed with the exact answer WEEK09_CALIBRATION_OK.\nIts actual settings were gpt-6.1-sol, reasoning high, provider openai. Its one\nresponse reported input=14782, cached-input=12288 (included in input), output=11,\nreasoning-output=0, cache-write-input=0, total=14793 tokens. Every field matched\nthe final per-turn total. External response_latency_seconds=3.475112664 and the\nseparately returned Turn.durationMs=3462. The complete IDs, actual answer and\nprovenance are preserved in calibration/result.json and sanitized telemetry.",
+    "Optional metadata-only resumption check of the owned calibration thread:\n  node solution/check-control.mjs\nThis explicitly unarchives that thread, resumes it with excludeTurns=true,\nchecks that its thread/session IDs and settings are unchanged, then archives it\nagain. It sends no turn/start request and no additional model prompt. The first\nattempt without unarchiving failed because archived threads cannot be resumed;\nthat concrete error is preserved in protocol/control-check.initial-failure.json.\nThe corrected check passed in protocol/control-check.json. Do not archive the\nbaseline thread between Tasks 1 and 2. A missing or archived thread is an error,\nnever permission to create a replacement thread.",
+    "The environment requires the installed Codex app-server's normal runtime-storage\naccess. Running inside the tool's restrictive filesystem sandbox failed with a\nread-only-filesystem diagnostic; authorized execution outside that sandbox worked.\nNo global configuration change was made. Provider/model-only inference duration\nis unavailable and remains null with its reason. The one live calibration did not\nexercise repository tools or a multi-response answer. Aggregation and missing-data\nhandling were tested offline. Metadata-only same-thread resumption was verified;\neight consecutive measured answering turns have deliberately not been run.\nThis collector depends on the installed protocol and local rollout format. Missing\nor changed required fields produce incomplete records, not estimated measurements."
+  ],
+  "verified_capabilities": {
+    "csv_parsed": true,
+    "assignments_read": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "reference_answers_opened": false,
+    "repository_modified": false,
+    "agents_files_created": false,
+    "dependencies_installed": false,
+    "build_started": false,
+    "subagents_spawned": false,
+    "local_usage_records_observed": true,
+    "local_turn_and_response_ids_observed": true,
+    "current_thread_only_inspected": true,
+    "protocol_turn_duration_field_available": true,
+    "completed_turn_duration_observed": true,
+    "protocol_schema_generated_under_tmp": true,
+    "pure_model_inference_duration_found": false,
+    "submission_artifacts_created_under": "solution/"
+  },
+  "blockers": [
+    {
+      "metric": "provider_model_inference_seconds",
+      "reason": "Unavailable in the inspected environment.",
+      "resolution": "User explicitly selected response_latency_seconds as an operational proxy, with provider/model-only inference kept null. This does not block the experiment."
+    }
+  ],
+  "measurement_implementation": {
+    "entrypoint": "solution/collect.mjs",
+    "protocol": "solution/PROTOCOL.txt",
+    "mechanism": "Installed Codex app-server controlled over local stdio JSON-RPC; independent sessions, not IDE observation; existing Codex authentication; no direct API calls",
+    "state_directory": "solution/state",
+    "experimental_results": "solution/results.json",
+    "calibration_directory": "solution/calibration",
+    "one_question_per_turn": true
+  },
+  "calibration": {
+    "status": "completed",
+    "experimental": false,
+    "evidence": "solution/calibration/result.json",
+    "required_prompt": "Reply exactly: WEEK09_CALIBRATION_OK",
+    "maximum_turn_dispatches": 1,
+    "actual_turn_dispatches": 1,
+    "thread_id": "01a231c3-2ffc-7133-9182-2046576ca72f",
+    "turn_id": "01a231c3-3078-7261-80e9-8a6f9561c242",
+    "response_ids": [
+      "resp_01fe9cce79519cb7016b0ec987a99c87d2b50cfec6f9c05b27"
+    ],
+    "actual_model": "gpt-6.1-sol",
+    "actual_reasoning_effort": "high",
+    "response_latency_seconds": 3.475112664,
+    "turn_duration_ms": 3462,
+    "usage_reconciliation": "reconciled"
+  },
+  "collector_readiness": {
+    "ready_for_task_1": true,
+    "basis": "One successful non-experimental calibration, exact answer, real usage reconciled to final turn totals, external monotonic latency and actual per-turn model metadata captured.",
+    "limitations": [
+      "Provider/model-only inference time remains unavailable and null.",
+      "Exactly one live turn was authorized; live repository tools and multi-response answers were not exercised. Offline aggregation tests and metadata-only same-thread resumption passed.",
+      "The installed app-server needs access to its existing runtime storage outside the execution sandbox.",
+      "The implementation depends on this installed Codex app-server protocol and owned local rollout metadata. Changes or missing fields produce incomplete records.",
+      "Automatic source-reference extraction preserves answer references but does not validate their correctness."
+    ],
+    "control_check": {
+      "status": "passed",
+      "model_turns_dispatched": 0,
+      "evidence": "solution/protocol/control-check.json",
+      "initial_archived_resume_failure": "solution/protocol/control-check.initial-failure.json",
+      "baseline_rule": "Keep the baseline thread unarchived throughout Tasks 1 and 2; never replace it."
+    }
+  }
+}

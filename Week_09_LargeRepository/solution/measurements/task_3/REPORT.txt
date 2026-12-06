@@ -1,0 +1,36 @@
+Task 3 answering-phase measurement report
+
+Completed four sequential questions in one fresh experimental Codex thread, separate from Tasks 1/2 and instruction generation. Exactly one measured turn was dispatched per question; no retries, extra model turns, reference screenshot inspection or answer-quality evaluation occurred. Task 4 remains unstarted.
+
+Experimental thread: 01a23f50-b03e-7fd1-99c9-c6fb54f556fd
+Baseline Tasks 1/2 thread: 01a231c8-726d-7f61-9c5c-3ad4732d8d48
+Generation thread: 01a231d3-6258-7012-a9be-5110c629bd7c
+Model: gpt-6.1-sol; reasoning effort: high; provider: openai
+Working directory: /home/myroslav/projects/SEwAI/Labs/Week_09_LargeRepository/data/dragon-rider
+Agent sandbox: read-only
+Measurement method: existing solution/collect.mjs, owned Codex app-server over stdio JSON-RPC, monotonic dispatch-to-completion latency, and attributed per-response token usage reconciled against per-turn totals. Original questions and the unchanged polite prompt template were used. No grep-only search strategy was imposed.
+
+Question | Input tokens | Cached input (subset) | Output tokens | Total tokens | Response latency (s) | Turn duration (ms)
+Q1 | 189859 | 145920 | 1723 | 191582 | 45.847393091 | 45826
+Q2 | 328353 | 308608 | 2310 | 330663 | 57.678842876 | 57628
+Q3 | 341013 | 317056 | 2192 | 343205 | 55.019464124 | 54992
+Q4 | 354321 | 342016 | 1406 | 355727 | 38.996493459 | 38971
+
+Aggregate answering usage: input=1213546, cached-input=1113600, output=7631, reasoning-output=1379, cache-write-input=0, total=1221177.
+Sum of per-question response latencies: 197.54219354999998 seconds. This is not the wall-clock span of the whole experiment; idle gaps and collector startup are excluded. Sum of available backend turn durations: 197417 ms. Cached input is included in input; reasoning output is included in output. The four usage totals exactly equal the final cumulative usage of the fresh thread. Generation costs are excluded entirely.
+
+Instruction access: the owned rollout directly contains the root AGENTS.md as a runtime-supplied instruction context before Q1's prompt. This is observed automatic loading. Later questions retain an observation of that earlier context in the same thread; the audit does not claim another automatic loading event when none was observed. Explicit guide-read commands are recorded separately. Exact complete guide content was observed in tool outputs for 35 unique guides across the four turns. Per-question audits include source line numbers, command inputs, output digests and generated-guide hashes. Merely discovering filenames or excluding AGENTS.md in a search is not treated as reading guide content. These observations do not prove the model's internal reliance on a guide or that every descendant guide auto-loaded.
+
+All 13 final verification checks passed. All 1507 repository files, including 955 original files and all 552 generated AGENTS.md files, retain their pre-answer SHA-256 hashes. The 552-directory tree is unchanged. All 99 protected preexisting solution files are unchanged, including generation evidence and Tasks 1/2 per-turn records. Tasks 1/2 setup subtrees in results.json are unchanged; only the authorized Task 3 records were added and enriched with instruction-access observations.
+
+Collector source comparison found one preexisting historical difference between the Task 1 collector snapshot and the current collector: the Task 2-only rude prompt branch. The current collector matches the Task 2 collector hash. All other collector lines, the polite branch, measurement timestamps, dispatch and reconciliation are identical; client.mjs and usage.mjs hashes match across answering setups. This Task 3 phase did not change collector code. collector-source-comparison.json records the exact distinction; verification.initial.json retains the initial overly strict whole-file comparison finding.
+
+All four complete English answers, exact prompts, source references, usage, latency, available turn duration and measurement provenance are in solution/results.json under setup_id=task_3. Original per-turn collector records remain intact under solution/measurements/task_3/Q1 through Q4. Instruction-access observations were added offline after all measured turns, without altering prompt text, answer text, token usage or timing. Source references are preserved from the answers without grading citation correctness.
+
+Limitations: dispatch-to-completion latency includes model work, tools, network and waiting; provider/model-only inference duration is unavailable. Actual billing amounts were not exposed and are not estimated. Automatic instruction loading is reported only where the rollout provides evidence. Answer quality was not evaluated and reference screenshots were not opened.
+
+Artifacts: solution/results.json; solution/measurements/task_3/verification.json; solution/measurements/task_3/summary.json; solution/measurements/task_3/instruction-access-summary.json; per-question instruction-access.json, checkpoint.json, result.json, dispatch.json, events.jsonl, telemetry.jsonl and instruction-manifest.json; before.json; collector-source-comparison.json; collector-source-manifest.json and collector-source/ snapshots.
+
+Offline verification and audit regeneration (no model calls):
+  node solution/measurements/task_3/finish.mjs
+Do not repeat collector ask commands for these completed slots.

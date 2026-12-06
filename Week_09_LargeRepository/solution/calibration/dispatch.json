@@ -1,0 +1,10 @@
+{
+  "prompt": "Reply exactly: WEEK09_CALIBRATION_OK",
+  "prompt_sha256": "376af6a7bd639d5ffaf14e9aac6c3ddbad931637fba882ebc296b802957dcd6e",
+  "thread_id": "01a231c3-2ffc-7133-9182-2046576ca72f",
+  "session_id": "01a231c3-2ffc-7133-9182-2046576ca72f",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "purpose": "non_experimental_calibration",
+  "dispatch_attempt": 1
+}

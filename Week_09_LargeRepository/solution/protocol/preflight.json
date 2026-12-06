@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "mechanism": "Owned local Codex app-server over stdio JSON-RPC",
+  "turns_dispatched": 0,
+  "codex_version": "codex-cli 0.171.0-alpha.13.2",
+  "supported_reasoning_efforts": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max",
+    "ultra"
+  ]
+}

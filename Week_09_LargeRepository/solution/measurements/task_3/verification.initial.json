@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "verified_at_utc": "2026-12-04T04:35:39.862Z",
+  "status": "failed",
+  "scope": "Task 3 measurement integrity and preservation only. No reference screenshot inspection or answer-quality evaluation.",
+  "thread_id": "01a23f50-b03e-7fd1-99c9-c6fb54f556fd",
+  "baseline_thread_id": "01a231c8-726d-7f61-9c5c-3ad4732d8d48",
+  "generation_thread_id": "01a231d3-6258-7012-a9be-5110c629bd7c",
+  "question_count": 4,
+  "instruction_count": 552,
+  "checks": [
+    {
+      "name": "Exactly four sequential single-question turns in one new experimental thread",
+      "status": "passed"
+    },
+    {
+      "name": "Q1: original polite prompt, settings, complete captured answer and reconciled metrics",
+      "status": "passed"
+    },
+    {
+      "name": "Q2: original polite prompt, settings, complete captured answer and reconciled metrics",
+      "status": "passed"
+    },
+    {
+      "name": "Q3: original polite prompt, settings, complete captured answer and reconciled metrics",
+      "status": "passed"
+    },
+    {
+      "name": "Q4: original polite prompt, settings, complete captured answer and reconciled metrics",
+      "status": "passed"
+    },
+    {
+      "name": "Sum of four question usage totals matches final cumulative usage without generation costs",
+      "status": "passed"
+    },
+    {
+      "name": "Model, effort, collector source and measurement mechanism match Tasks 1/2",
+      "status": "failed",
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    {\n      path: 'solution/collect.mjs',\n+     sha256: '101fe1d4160ecd390a6a7cc34a9239459b7793464cdc0d3f2d63e17d4ba054ce'\n-     sha256: '0331f2da5d79b1cf8756b85fa4beb96a4d5c0aae1e6e38a736411490b304ef09'\n    },\n    {\n      path: 'solution/lib/client.mjs',\n      sha256: '945dff28e75d97271387a1b3062219a82dbac46e5e6da1e45dc67a79cc969843'\n    },\n"
+    },
+    {
+      "name": "All source, configuration, tests and 552 generated guides remain byte-for-byte unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "Tasks 1/2 setup results and all preexisting evidence, including generation records, are unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "Original question bytes remain unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "Task 4 remains unstarted and unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "Runtime automatic loading is distinguished from explicit guide reads",
+      "status": "passed"
+    }
+  ],
+  "question_measurements": [
+    {
+      "question_id": "Q1",
+      "turn_id": "01a23f50-b09a-7a90-96bb-968ebc27ea50",
+      "usage": {
+        "input_tokens": 189859,
+        "cached_input_tokens": 145920,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1723,
+        "reasoning_output_tokens": 298,
+        "total_tokens": 191582
+      },
+      "response_latency_seconds": 45.847393091,
+      "turn_duration_ms": 45826,
+      "source_reference_count": 3,
+      "answer_sha256": "9ab44bf0e3134740b263c813f0cdd2aa99e253bc296d3334388059c35f32d394",
+      "instruction_access": {
+        "automatic_contexts_this_turn": 1,
+        "previous_automatic_contexts": 0,
+        "explicit_read_operations": 3,
+        "complete_guides_observed_in_tool_outputs": [
+          "data/dragon-rider/dragon-rider-web/AGENTS.md",
+          "data/dragon-rider/dragon-rider-web/src/AGENTS.md",
+          "data/dragon-rider/dragon-rider-web/src/main/AGENTS.md",
+          "data/dragon-rider/dragon-rider-web/src/main/java/AGENTS.md",
+          "data/dragon-rider/dragon-rider-web/src/main/java/org/AGENTS.md",
+          "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/AGENTS.md",
+          "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/AGENTS.md",
+          "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/AGENTS.md",
+          "data/dragon-rider/dragon-rider-core/AGENTS.md",
+          "data/dragon-rider/dragon-rider-core/src/AGENTS.md",
+          "data/dragon-rider/dragon-rider-core/src/main/AGENTS.md",
+          "data/dragon-rider/dragon-rider-core/src/main/java/AGENTS.md",
+          "data/dragon-rider/dragon-rider-core/src/main/java/org/AGENTS.md",
+          "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/AGENTS.md",
+          "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/AGENTS.md"
+        ]
+      }
+    },
+    {
+      "question_id": "Q2",
+      "turn_id": "01a23f52-16ed-7ee2-a100-b6669d4ff8ad",
+      "usage": {
+        "input_tokens": 328353,
+        "cached_input_tokens": 308608,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2310,
+        "reasoning_output_tokens": 302,
+        "total_tokens": 330663
+      },
+      "response_latency_seconds": 57.678842876,
+      "turn_duration_ms": 57628,
+      "source_reference_count": 13,
+      "answer_sha256": "c189e7d7b52416db6ce18d4f80d4cbbc1e450444c906aedde037d59ebd2c2c84",
+      "instruction_access": {
+        "automatic_contexts_this_turn": 0,
+        "previous_automatic_contexts": 1,
+        "explicit_read_operations": 1,
+        "complete_guides_observed_in_tool_outputs": [
+          "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/AGENTS.md",
+          "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/AGENTS.md",
+          "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/strategy/AGENTS.md",
+          "data/dragon-rider/dragon-rider-store-willow-ledger/AGENTS.md",
+          "data/dragon-rider/dragon-rider-store-willow-ledger/src/AGENTS.md",
+          "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/AGENTS.md",
+          "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/AGENTS.md",
+          "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/AGENTS.md",
+          "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/AGENTS.md",
+          "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/AGENTS.md",
+          "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AGENTS.md"
+        ]
+      }
+    },
+    {
+      "question_id": "Q3",
+      "turn_id": "01a23f53-73a9-7562-8577-2848f1335a42",
+      "usage": {
+        "input_tokens": 341013,
+        "cached_input_tokens": 317056,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2192,
+        "reasoning_output_tokens": 601,
+        "total_tokens": 343205
+      },
+      "response_latency_seconds": 55.019464124,
+      "turn_duration_ms": 54992,
+      "source_reference_count": 11,
+      "answer_sha256": "31fcc8c29747b592714e7c51ec1c805c4c4b656cdb2a8ab98de6d18c9654c432",
+      "instruction_access": {
+        "automatic_contexts_this_turn": 0,
+        "previous_automatic_contexts": 1,
+        "explicit_read_operations": 3,
+        "complete_guides_observed_in_tool_outputs": [
+          "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/bean/AGENTS.md",
+          "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/controller/AGENTS.md",
+          "data/dragon-rider/dragon-rider-web/src/main/resources/AGENTS.md",
+          "data/dragon-rider/dragon-rider-web/src/main/resources/static/AGENTS.md",
+          "data/dragon-rider/dragon-rider-web/src/main/resources/static/css/AGENTS.md",
+          "data/dragon-rider/dragon-rider-web/src/main/resources/views/AGENTS.md",
+          "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/utils/AGENTS.md"
+        ]
+      }
+    },
+    {
+      "question_id": "Q4",
+      "turn_id": "01a23f55-588a-7bf3-be88-47b22dd7c125",
+      "usage": {
+        "input_tokens": 354321,
+        "cached_input_tokens": 342016,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1406,
+        "reasoning_output_tokens": 178,
+        "total_tokens": 355727
+      },
+      "response_latency_seconds": 38.996493459,
+      "turn_duration_ms": 38971,
+      "source_reference_count": 7,
+      "answer_sha256": "d42730b6eb62e984ad755085444401df0b8cafe4962a34755d26857cd8f6ff80",
+      "instruction_access": {
+        "automatic_contexts_this_turn": 0,
+        "previous_automatic_contexts": 1,
+        "explicit_read_operations": 1,
+        "complete_guides_observed_in_tool_outputs": []
+      }
+    }
+  ],
+  "aggregate_question_usage": {
+    "input_tokens": 1213546,
+    "cached_input_tokens": 1113600,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 7631,
+    "reasoning_output_tokens": 1379,
+    "total_tokens": 1221177
+  },
+  "generation_costs_included": false,
+  "limitations": [
+    "Response latency includes model work, tools, network and waiting; provider-only inference duration is unavailable.",
+    "Source references are preserved from the measured answers and are not independently graded or assessed.",
+    "Automatic-loading observations cover actual runtime contexts; explicit tool reads are separately recorded, without assuming all descendant guides auto-loaded."
+  ]
+}

@@ -1,0 +1,31 @@
+Task 3: generation and validation report
+
+Status: completed. A separate fresh Codex thread generated 552 English AGENTS.md files, one in the root and every one of the 552 original repository directories. The original 955 files retain exactly their pre-generation SHA-256 hashes. Only the expected documentation files were added, and the original directory tree is unchanged. All 66 preexisting solution files, including Tasks 1 and 2 evidence and results.json, are byte-for-byte unchanged. No global Codex configuration change was made.
+
+The generation used bounded module/subtree batches. All 261 directories with original direct files have individually authored semantic notes; 291 structural directories have short guidance naming their actual child packages or source sets. Specificity validation covers all 552 guides: 518 have observed direct-file/type/child anchors, and all 34 exact-name heuristic exceptions were independently reviewed against original source or resource inventories. The initial heuristic findings are retained in verification.initial.json; the final verification is passed. No identical guide bodies or identical substantial parent/child bullets were found. Semantic source review is targeted rather than a proof of every sentence.
+
+Fresh generation thread: 01a231d3-6258-7012-a9be-5110c629bd7c
+Generation turn: 01a231d3-62e1-76a2-8cc0-d9b5893d54ac
+Actual model/reasoning: gpt-6.1-sol / high
+Generation interval (UTC): 2026-12-01T13:37:46.714Z to 2026-12-01T13:50:27.747Z
+Measured dispatch-to-completion latency: 761.032707654 seconds
+Backend reported turn duration: 761013 ms
+Reported input tokens: 5844418
+Cached input tokens: 5656832 (included in input)
+Reported output tokens: 32033
+Reasoning output tokens: 3496 (included in output)
+Reported total tokens: 5876451
+Response count: 44
+Per-response usage independently reconciles against final per-turn totals. These are aggregate generation metrics, including repeated context across model responses. The collector retains its shared schema field name usage.question_total for the generation turn; purpose=instruction_generation and null question/setup IDs distinguish it from question measurements. No generation usage is allocated to Task 3 Q1-Q4. results.json remains unchanged. Pure provider inference time and actual monetary charges are unavailable, not estimated.
+
+Command/access review of the separate generation session found repository and owned /tmp inspection/rendering only; no questions.csv, reference screenshots, previous answers, subagent use, network access, package installation or global configuration writes. The read restriction was prompt-enforced and command-audited, rather than an extra operating-system read denylist. The retained session contains its environment context and standalone documentation prompt, without prior experimental conversation.
+
+The generation sandbox exposed four extra read-only runtime directories (.agents, .aws, .codex, .git) absent from both the original external repository inventory and the current external repository view. AGENTS.md writes there returned EROFS. sandbox-view-differences.json preserves this distinction; no original supplied directory is excluded from coverage.
+
+Generation completed on December 1, 2026. Independent validation was finalized on December 4, 2026 after continuation; generation was not dispatched again. The original inventory, dispatch, prompt, session identifiers, usage and timing evidence are preserved separately under solution/generation/. Generated documentation remains in data/dragon-rider/**/AGENTS.md. No repository builds or tests were executed for these documentation additions. Task 3 question answering and Task 4 remain unstarted.
+
+Key artifacts: inventory-before.json; inventory-after.json; verification.json; summary.json; result.json; telemetry.jsonl; events.jsonl; specificity-audit.json; semantic-review.json; source-review-evidence.json; session-audit.json; access-review.json; generator-source-manifest.json; sandbox-view-differences.json.
+
+Repeat the offline validation from the lab workspace with:
+  node solution/generation/validate.mjs
+Do not rerun the capture or generation commands; their original snapshots and dispatch must remain preserved.

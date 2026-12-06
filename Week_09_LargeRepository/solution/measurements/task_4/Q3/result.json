@@ -1,0 +1,465 @@
+{
+  "schema_version": "1.1",
+  "purpose": "experimental_answer",
+  "status": "completed",
+  "failures": [],
+  "setup_id": "task_4",
+  "question_id": "Q3",
+  "session_key": "task4-answering",
+  "session_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+  "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+  "turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa",
+  "root_turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa",
+  "prompt": "Please answer this repository question accurately, with source references.\n\nExplicitly formulate and execute targeted grep or ripgrep (rg) commands to locate information relevant to this question. Use the hierarchical AGENTS.md documentation to choose focused symbols, filename filters, and module or file scopes. Avoid broad repository browsing and recursive inventories. After these searches, you may read relevant source excerpts and the applicable AGENTS.md files.\n\nQuestion ID: Q3\n<p>I have a dependency in a maven project which renders html pages. I want to change the style of a table since the view is getting cut off. How can I access the stylesheet of the table and inject rules into it? Using intellij as the IDE and the dependency is the DRAGONRIDER package. </p>\t",
+  "answer": "The console’s CSS is packaged in the **`dragon-rider-web` JAR**. In IntelliJ, you can inspect it under External Libraries → the dependency → `static/css`.\n\nFor the dispatcher/Thymeleaf console:\n\n- [`views/view-header.html:21`](dragon-rider-web/src/main/resources/views/view-header.html#L21) loads Bootstrap, `style.css`, and `dashboard.css`.\n- [`static/css/style.css:63`](dragon-rider-web/src/main/resources/static/css/style.css#L63) defines `.table` with `display:block`, `overflow-x:auto`, and `overflow-y:hidden`.\n- [`views/view-features.html:38`](dragon-rider-web/src/main/resources/views/view-features.html#L38) identifies the features table as `#featureTable`; its column widths are specified inline.\n\nTo customize it, copy the dependency’s **complete** `static/css/style.css` into your application at:\n\n```text\nsrc/main/resources/static/css/style.css\n```\n\nAppend your overrides there—for example, to allow long cell values to wrap:\n\n```css\n#featureTable td {\n    white-space: normal;\n    overflow-wrap: anywhere;\n}\n```\n\nThis replacement works **if your deployment’s classloader resolves your application resource before the dependency’s copy**. The console loads CSS from the classpath through [`StaticResourceController.serveCss():109`](dragon-rider-web/src/main/java/org/dragonrider/web/controller/StaticResourceController.java#L109) and [`FileUtils.getResourceAsStream():91`](dragon-rider-web/src/main/java/org/dragonrider/web/utils/FileUtils.java#L91). If resource precedence is unsuitable, maintain a patched dependency containing the stylesheet change. Restart after replacing it: `serveCss()` caches loaded CSS.\n\nDo not rely solely on the `customCSS` servlet parameter in this checkout. [`DragonRiderServlet.initializeDRAGONRIDER():166`](dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java#L166) stores its value as a servlet-context attribute, but the supplied header template never renders a corresponding stylesheet link.\n\nIf you use the older **`HeraldServlet` embedded console**, it follows a different path: [`ConsoleRenderer.getCSS():586`](dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleRenderer.java#L586) loads and caches one embedded stylesheet. Check the exact filename in your dependency: this checkout’s [`ConsoleConstants.RESOURCE_CSS_FILE:54`](dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleConstants.java#L54) requests `dragonrider-embedded.css`, while the checked-in asset is [`dragon-rider-embedded.css`](dragon-rider-web/src/main/resources/dragon-rider-embedded.css#L1).",
+  "answer_language": "en",
+  "agent_messages": [
+    {
+      "id": "msg_09530a1c1b24ba90016b1247fbc86887d298a0d6b9d920790e",
+      "text": "I’ll check how the console loads its stylesheets and whether it provides a way to add custom CSS.",
+      "phase": "commentary",
+      "turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa"
+    },
+    {
+      "id": "msg_09530a1c1b24ba90016b124824ef5487d2babde81889975b1b",
+      "text": "The dispatcher console loads `static/css/style.css`, which sets table overflow rules. I also found a `customCSS` parameter, but the supplied templates never use it, so setting it alone won’t add a stylesheet. The older `HeraldServlet` console uses a separate embedded CSS file.",
+      "phase": "commentary",
+      "turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa"
+    },
+    {
+      "id": "msg_09530a1c1b24ba90016b12482e316c87d28b7162dfb5056eb1",
+      "text": "The console’s CSS is packaged in the **`dragon-rider-web` JAR**. In IntelliJ, you can inspect it under External Libraries → the dependency → `static/css`.\n\nFor the dispatcher/Thymeleaf console:\n\n- [`views/view-header.html:21`](dragon-rider-web/src/main/resources/views/view-header.html#L21) loads Bootstrap, `style.css`, and `dashboard.css`.\n- [`static/css/style.css:63`](dragon-rider-web/src/main/resources/static/css/style.css#L63) defines `.table` with `display:block`, `overflow-x:auto`, and `overflow-y:hidden`.\n- [`views/view-features.html:38`](dragon-rider-web/src/main/resources/views/view-features.html#L38) identifies the features table as `#featureTable`; its column widths are specified inline.\n\nTo customize it, copy the dependency’s **complete** `static/css/style.css` into your application at:\n\n```text\nsrc/main/resources/static/css/style.css\n```\n\nAppend your overrides there—for example, to allow long cell values to wrap:\n\n```css\n#featureTable td {\n    white-space: normal;\n    overflow-wrap: anywhere;\n}\n```\n\nThis replacement works **if your deployment’s classloader resolves your application resource before the dependency’s copy**. The console loads CSS from the classpath through [`StaticResourceController.serveCss():109`](dragon-rider-web/src/main/java/org/dragonrider/web/controller/StaticResourceController.java#L109) and [`FileUtils.getResourceAsStream():91`](dragon-rider-web/src/main/java/org/dragonrider/web/utils/FileUtils.java#L91). If resource precedence is unsuitable, maintain a patched dependency containing the stylesheet change. Restart after replacing it: `serveCss()` caches loaded CSS.\n\nDo not rely solely on the `customCSS` servlet parameter in this checkout. [`DragonRiderServlet.initializeDRAGONRIDER():166`](dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java#L166) stores its value as a servlet-context attribute, but the supplied header template never renders a corresponding stylesheet link.\n\nIf you use the older **`HeraldServlet` embedded console**, it follows a different path: [`ConsoleRenderer.getCSS():586`](dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleRenderer.java#L586) loads and caches one embedded stylesheet. Check the exact filename in your dependency: this checkout’s [`ConsoleConstants.RESOURCE_CSS_FILE:54`](dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleConstants.java#L54) requests `dragonrider-embedded.css`, while the checked-in asset is [`dragon-rider-embedded.css`](dragon-rider-web/src/main/resources/dragon-rider-embedded.css#L1).",
+      "phase": "final_answer",
+      "turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa"
+    }
+  ],
+  "source_references": [
+    {
+      "reference": "static/css",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "dispatcher/Thymeleaf",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "views/view-header.html:21",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "dragon-rider-web/src/main/resources/views/view-header.html",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "static/css/style.css:63",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "dragon-rider-web/src/main/resources/static/css/style.css",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "views/view-features.html:38",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "dragon-rider-web/src/main/resources/views/view-features.html",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "static/css/style.css",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "src/main/resources/static/css/style.css",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "dragon-rider-web/src/main/java/org/dragonrider/web/controller/StaticResourceController.java",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "dragon-rider-web/src/main/java/org/dragonrider/web/utils/FileUtils.java",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleRenderer.java",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleConstants.java",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    },
+    {
+      "reference": "dragon-rider-web/src/main/resources/dragon-rider-embedded.css",
+      "provenance": "Extracted from the answer; verify paths/lines manually before evaluation."
+    }
+  ],
+  "expected_answer": null,
+  "calibration_answer_matches": null,
+  "requested_settings": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "provider": "openai"
+  },
+  "actual_settings": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "provider": "openai",
+    "service_tier": null,
+    "provenance": [
+      {
+        "source_line": 135,
+        "timestamp": "2026-12-04T04:56:26.075Z",
+        "type": "turn_context",
+        "turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "high"
+      }
+    ]
+  },
+  "usage": {
+    "status": "reconciled",
+    "deduplication_key": [
+      "thread_id",
+      "turn_id",
+      "response_id"
+    ],
+    "question_total": {
+      "input_tokens": 389637,
+      "cached_input_tokens": 368384,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2629,
+      "reasoning_output_tokens": 518,
+      "total_tokens": 392266
+    },
+    "per_response": [
+      {
+        "source_line": 141,
+        "timestamp": "2026-12-04T04:56:35.110Z",
+        "type": "token_usage_record",
+        "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa",
+        "root_turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa",
+        "session_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "response_id": "resp_09530a1c1b24ba90016b1247fa4fb487d29ae22162a484afa5",
+        "usage": {
+          "input_tokens": 52049,
+          "cached_input_tokens": 51712,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 368,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 52417
+        },
+        "turn_token_usage": {
+          "input_tokens": 52049,
+          "cached_input_tokens": 51712,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 368,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 52417
+        },
+        "thread_token_usage": {
+          "input_tokens": 505115,
+          "cached_input_tokens": 462592,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5272,
+          "reasoning_output_tokens": 777,
+          "total_tokens": 510387
+        }
+      },
+      {
+        "source_line": 150,
+        "timestamp": "2026-12-04T04:56:43.117Z",
+        "type": "token_usage_record",
+        "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa",
+        "root_turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa",
+        "session_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "response_id": "resp_09530a1c1b24ba90016b124803661887d2ba84357013aa2e31",
+        "usage": {
+          "input_tokens": 61351,
+          "cached_input_tokens": 52224,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 330,
+          "reasoning_output_tokens": 10,
+          "total_tokens": 61681
+        },
+        "turn_token_usage": {
+          "input_tokens": 113400,
+          "cached_input_tokens": 103936,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 698,
+          "reasoning_output_tokens": 10,
+          "total_tokens": 114098
+        },
+        "thread_token_usage": {
+          "input_tokens": 566466,
+          "cached_input_tokens": 514816,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5602,
+          "reasoning_output_tokens": 787,
+          "total_tokens": 572068
+        }
+      },
+      {
+        "source_line": 161,
+        "timestamp": "2026-12-04T04:56:51.807Z",
+        "type": "token_usage_record",
+        "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa",
+        "root_turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa",
+        "session_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "response_id": "resp_09530a1c1b24ba90016b12480b6ebc87d2995ab8420281d149",
+        "usage": {
+          "input_tokens": 64214,
+          "cached_input_tokens": 61440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 337,
+          "reasoning_output_tokens": 22,
+          "total_tokens": 64551
+        },
+        "turn_token_usage": {
+          "input_tokens": 177614,
+          "cached_input_tokens": 165376,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1035,
+          "reasoning_output_tokens": 32,
+          "total_tokens": 178649
+        },
+        "thread_token_usage": {
+          "input_tokens": 630680,
+          "cached_input_tokens": 576256,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5939,
+          "reasoning_output_tokens": 809,
+          "total_tokens": 636619
+        }
+      },
+      {
+        "source_line": 171,
+        "timestamp": "2026-12-04T04:56:59.863Z",
+        "type": "token_usage_record",
+        "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa",
+        "root_turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa",
+        "session_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "response_id": "resp_09530a1c1b24ba90016b1248145b1c87d2a2cea7c20d82ee1b",
+        "usage": {
+          "input_tokens": 67534,
+          "cached_input_tokens": 64384,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 322,
+          "reasoning_output_tokens": 49,
+          "total_tokens": 67856
+        },
+        "turn_token_usage": {
+          "input_tokens": 245148,
+          "cached_input_tokens": 229760,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1357,
+          "reasoning_output_tokens": 81,
+          "total_tokens": 246505
+        },
+        "thread_token_usage": {
+          "input_tokens": 698214,
+          "cached_input_tokens": 640640,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6261,
+          "reasoning_output_tokens": 858,
+          "total_tokens": 704475
+        }
+      },
+      {
+        "source_line": 184,
+        "timestamp": "2026-12-04T04:57:11.472Z",
+        "type": "token_usage_record",
+        "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa",
+        "root_turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa",
+        "session_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "response_id": "resp_09530a1c1b24ba90016b12481c2a9c87d2b9fa1f39c7cb60be",
+        "usage": {
+          "input_tokens": 70541,
+          "cached_input_tokens": 67712,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 487,
+          "reasoning_output_tokens": 241,
+          "total_tokens": 71028
+        },
+        "turn_token_usage": {
+          "input_tokens": 315689,
+          "cached_input_tokens": 297472,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1844,
+          "reasoning_output_tokens": 322,
+          "total_tokens": 317533
+        },
+        "thread_token_usage": {
+          "input_tokens": 768755,
+          "cached_input_tokens": 708352,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6748,
+          "reasoning_output_tokens": 1099,
+          "total_tokens": 775503
+        }
+      },
+      {
+        "source_line": 194,
+        "timestamp": "2026-12-04T04:57:28.844Z",
+        "type": "token_usage_record",
+        "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa",
+        "root_turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa",
+        "session_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+        "response_id": "resp_09530a1c1b24ba90016b124827ce5c87d28dde89fd9585d003",
+        "usage": {
+          "input_tokens": 73948,
+          "cached_input_tokens": 70912,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 785,
+          "reasoning_output_tokens": 196,
+          "total_tokens": 74733
+        },
+        "turn_token_usage": {
+          "input_tokens": 389637,
+          "cached_input_tokens": 368384,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2629,
+          "reasoning_output_tokens": 518,
+          "total_tokens": 392266
+        },
+        "thread_token_usage": {
+          "input_tokens": 842703,
+          "cached_input_tokens": 779264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 7533,
+          "reasoning_output_tokens": 1295,
+          "total_tokens": 850236
+        }
+      }
+    ],
+    "final_turn_total": {
+      "input_tokens": 389637,
+      "cached_input_tokens": 368384,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2629,
+      "reasoning_output_tokens": 518,
+      "total_tokens": 392266
+    },
+    "reconciliation": {
+      "input_tokens": "match",
+      "cached_input_tokens": "match",
+      "cache_write_input_tokens": "match",
+      "output_tokens": "match",
+      "reasoning_output_tokens": "match",
+      "total_tokens": "match"
+    },
+    "issues": [],
+    "semantics": {
+      "cached_input_is_subset_of_input": true,
+      "reasoning_output_is_not_added_again": true,
+      "cumulative_thread_usage_is_not_a_question_total": true
+    },
+    "thread_counter_before": {
+      "input_tokens": 453066,
+      "cached_input_tokens": 410880,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4904,
+      "reasoning_output_tokens": 777,
+      "total_tokens": 457970
+    },
+    "thread_counter_after": {
+      "input_tokens": 842703,
+      "cached_input_tokens": 779264,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 7533,
+      "reasoning_output_tokens": 1295,
+      "total_tokens": 850236
+    },
+    "final_stream_thread_usage": {
+      "total": {
+        "totalTokens": 850236,
+        "inputTokens": 842703,
+        "cachedInputTokens": 779264,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 7533,
+        "reasoningOutputTokens": 1295
+      },
+      "last": {
+        "totalTokens": 74733,
+        "inputTokens": 73948,
+        "cachedInputTokens": 70912,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 785,
+        "reasoningOutputTokens": 196
+      },
+      "modelContextWindow": 475000
+    }
+  },
+  "timing": {
+    "response_latency_seconds": 64.232140831,
+    "definition": "Operational experiment timing measure and proxy for the assignment-requested inference time: external monotonic duration from dispatch of turn/start to receipt of turn/completed containing the completed answer. Includes tool execution, network latency and waiting; not pure inference.",
+    "clock": "Node.js process.hrtime.bigint(), nanoseconds converted to seconds",
+    "prompt_dispatched_at_utc": "2026-12-04T04:56:24.625Z",
+    "completed_answer_received_at_utc": "2026-12-04T04:57:28.858Z",
+    "dispatch_monotonic_ns": "2548014354660",
+    "completion_monotonic_ns": "2612246495491",
+    "provider_model_inference_seconds": null,
+    "inference_unavailability_reason": "The installed Codex app-server and local per-response usage metadata do not expose provider/model-only inference duration. Response latency includes model calls, tools, network latency and waiting.",
+    "turn_duration_ms": 64209,
+    "turn_duration_source": "turn/completed.params.turn.durationMs",
+    "turn_duration_unavailability_reason": null,
+    "backend_started_at": 1796360184,
+    "backend_completed_at": 1796360248
+  },
+  "measurement_provenance": {
+    "collector_version": "1.0.0",
+    "mechanism": "Owned local Codex app-server, stdio JSON-RPC; not IDE observation or direct OpenAI API",
+    "scripts": [
+      {
+        "path": "solution/collect.mjs",
+        "sha256": "9a1a5189563ecc1faa6ba30df8439b13236d741d544749adae73ae4019a453d0"
+      },
+      {
+        "path": "solution/lib/client.mjs",
+        "sha256": "945dff28e75d97271387a1b3062219a82dbac46e5e6da1e45dc67a79cc969843"
+      },
+      {
+        "path": "solution/lib/usage.mjs",
+        "sha256": "3ae21c3f1096a17a553f5695da621d584a92094a62b70f3e163fa3b30e4c2a7d"
+      }
+    ],
+    "codex_version": "0.173.0-alpha.4.1",
+    "dispatch_attempts": 1,
+    "local_rollout_path_at_capture": "/home/myroslav/.codex/sessions/2026/12/04/rollout-2026-12-04T05-53-12-01a23f66-32d8-72b2-8d2b-a8bd55d1674c.jsonl",
+    "telemetry_file": "solution/measurements/task_4/Q3/telemetry.jsonl",
+    "telemetry_sha256": "4b167648da8d9134ee39af0f6b20b8f7f4a6cafa98a8cf254054eba126e46add",
+    "source_line_numbers_preserved": true,
+    "stream_events_file": "solution/measurements/task_4/Q3/events.jsonl",
+    "observed_notification_methods": [
+      "account/rateLimits/updated",
+      "account/updated",
+      "configWarning",
+      "item/agentMessage/delta",
+      "item/completed",
+      "item/started",
+      "mcpServer/startupStatus/updated",
+      "remoteControl/status/changed",
+      "thread/goal/cleared",
+      "thread/readState/changed",
+      "thread/status/changed",
+      "thread/tokenUsage/updated",
+      "turn/completed",
+      "turn/moderationMetadata",
+      "turn/started"
+    ],
+    "unhandled_server_requests": [],
+    "diagnostics": [],
+    "metadata_scope": "Only this owned thread and selected turn; no credentials or unrelated conversation bodies are copied."
+  }
+}

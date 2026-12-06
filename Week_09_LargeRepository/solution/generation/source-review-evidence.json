@@ -1,0 +1,2746 @@
+{
+  "scope": "Targeted independent source/fixture evidence for all 34 guides without exact direct-file/type-name anchors. Filename-only evidence is appropriate for binary assets; this is static inspection, not test execution.",
+  "reviews": [
+    {
+      "directory": "dragon-rider-citadel-watch/src/test/java/org/dragonrider/citadelwatch/client",
+      "reviewed_claim": "Constructor-only tests of empty client shells",
+      "evidence": [
+        {
+          "path": "dragon-rider-citadel-watch/src/test/java/org/dragonrider/citadelwatch/client/EventRepositoryCitadelWatchClientTest.java",
+          "sha256": "086aabdd1fb6b017f129d2fb9c1acf794916a0bc87d49e8b9967eaa655989c1a",
+          "matches": [
+            {
+              "line": 31,
+              "text": "Assert.assertNotNull(new EventRepositoryCitadelWatchClient());"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-citadel-watch/src/test/java/org/dragonrider/citadelwatch/client/PropertyStoreCitadelWatchClientTest.java",
+          "sha256": "1c0209813f1f0506e4ca64212771efde1f3f6c46b095df7ab207058ef98b39df",
+          "matches": [
+            {
+              "line": 31,
+              "text": "Assert.assertNotNull(new PropertyStoreCitadelWatchClient());"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-citadel-watch/src/test/java/org/dragonrider/citadelwatch/client/RelicVaultCitadelWatchClientTest.java",
+          "sha256": "7a91cc640fd8a1f44cd706d348b169f114163243822bca6cf9e9a93eb3cfa629",
+          "matches": [
+            {
+              "line": 32,
+              "text": "Assert.assertNotNull(new RelicVaultCitadelWatchClient());"
+            },
+            {
+              "line": 33,
+              "text": "Assert.assertNotNull(new RelicVaultMBeanSpring());"
+            }
+          ]
+        }
+      ],
+      "guide": "# client\n\n- Each client test asserts that its corresponding empty client class can be constructed; these are not remote-store behavior tests.\n"
+    },
+    {
+      "directory": "dragon-rider-core/src/main/java/org/dragonrider/exception",
+      "reviewed_claim": "Runtime exception hierarchy and contextual messages",
+      "evidence": [
+        {
+          "path": "dragon-rider-core/src/main/java/org/dragonrider/exception/AuditAccessException.java",
+          "sha256": "8c56ac7eb734853531bd7a294fb1790596f9df4fa15e38493710637ad2fa9f36",
+          "matches": [
+            {
+              "line": 28,
+              "text": "public class AuditAccessException extends RuntimeException {"
+            },
+            {
+              "line": 39,
+              "text": "public AuditAccessException(String msg) {"
+            },
+            {
+              "line": 40,
+              "text": "super(msg);"
+            },
+            {
+              "line": 52,
+              "text": "public AuditAccessException(String msg, Throwable parent) {"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-core/src/main/java/org/dragonrider/exception/FeatureAccessException.java",
+          "sha256": "fbb6634f79db60a4c5f0634dc5e8a5abb65a6a53f8a6e054bd99e085b74796ca",
+          "matches": [
+            {
+              "line": 28,
+              "text": "public class FeatureAccessException extends RuntimeException {"
+            },
+            {
+              "line": 39,
+              "text": "public FeatureAccessException(String msg) {"
+            },
+            {
+              "line": 40,
+              "text": "super(msg);"
+            },
+            {
+              "line": 52,
+              "text": "public FeatureAccessException(String msg, Throwable parent) {"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-core/src/main/java/org/dragonrider/exception/FeatureAlreadyExistException.java",
+          "sha256": "51975fd96ea9a078d53006fa29a9aebbf87ca1d1b0001eaae87d5519d16ee92a",
+          "matches": [
+            {
+              "line": 19,
+              "text": "public class FeatureAlreadyExistException extends RuntimeException {"
+            },
+            {
+              "line": 30,
+              "text": "public FeatureAlreadyExistException(String featureName) {"
+            },
+            {
+              "line": 31,
+              "text": "super(featureName + \" already exist in store, duplicate uid\");"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-core/src/main/java/org/dragonrider/exception/FeatureNotFoundException.java",
+          "sha256": "5bd2aa929abde6702149dc4fa9d74cd051178f23a5513e6ea4c80ae3fe6eeb93",
+          "matches": [
+            {
+              "line": 19,
+              "text": "public class FeatureNotFoundException extends RuntimeException {"
+            },
+            {
+              "line": 30,
+              "text": "public FeatureNotFoundException(String featureName) {"
+            },
+            {
+              "line": 31,
+              "text": "super(featureName + \" does not exist in store\");"
+            },
+            {
+              "line": 40,
+              "text": "public FeatureNotFoundException(String featureName, Throwable parentException) {"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-core/src/main/java/org/dragonrider/exception/GroupNotFoundException.java",
+          "sha256": "7cf12578d4e12b2bff60fd6a3450ead70db13b732d9f276fc4452d483119a77d",
+          "matches": [
+            {
+              "line": 28,
+              "text": "public class GroupNotFoundException extends RuntimeException {"
+            },
+            {
+              "line": 39,
+              "text": "public GroupNotFoundException(String groupName) {"
+            },
+            {
+              "line": 40,
+              "text": "super(groupName + \" group does not exist in store\");"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-core/src/main/java/org/dragonrider/exception/InvalidPropertyTypeException.java",
+          "sha256": "11aeb754270ddae16b40af551bdbd891219d03b97193e20c485a2c6a83b51a51",
+          "matches": [
+            {
+              "line": 23,
+              "text": "public class InvalidPropertyTypeException extends RuntimeException {"
+            },
+            {
+              "line": 34,
+              "text": "public InvalidPropertyTypeException(String msg) {"
+            },
+            {
+              "line": 35,
+              "text": "super(msg);"
+            },
+            {
+              "line": 47,
+              "text": "public InvalidPropertyTypeException(String msg, Throwable parent) {"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-core/src/main/java/org/dragonrider/exception/PropertyAccessException.java",
+          "sha256": "bf55ba8d5864ad023dda4a4b8d3bc08b693591488ac8aa59c3f2fd2510be8b3b",
+          "matches": [
+            {
+              "line": 28,
+              "text": "public class PropertyAccessException extends RuntimeException {"
+            },
+            {
+              "line": 39,
+              "text": "public PropertyAccessException(String msg) {"
+            },
+            {
+              "line": 40,
+              "text": "super(msg);"
+            },
+            {
+              "line": 52,
+              "text": "public PropertyAccessException(String msg, Throwable parent) {"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-core/src/main/java/org/dragonrider/exception/PropertyAlreadyExistException.java",
+          "sha256": "d6901224a0372b7b05f99d897e3ccbc3d0f45423da0c57cebc6f22dedee8988d",
+          "matches": [
+            {
+              "line": 19,
+              "text": "public class PropertyAlreadyExistException extends RuntimeException {"
+            },
+            {
+              "line": 30,
+              "text": "public PropertyAlreadyExistException(String propertyName) {"
+            },
+            {
+              "line": 31,
+              "text": "super(propertyName + \" already exist in store, duplicate 'name'\");"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-core/src/main/java/org/dragonrider/exception/PropertyNotFoundException.java",
+          "sha256": "c705e2b55634f2a11beec6a831101e9e8e3d0a03ecb094da751de1cb2ed2137d",
+          "matches": [
+            {
+              "line": 19,
+              "text": "public class PropertyNotFoundException extends RuntimeException {"
+            },
+            {
+              "line": 30,
+              "text": "public PropertyNotFoundException(String propertyName) {"
+            },
+            {
+              "line": 31,
+              "text": "super(propertyName + \" does not exist\");"
+            }
+          ]
+        }
+      ],
+      "guide": "# exception\n\n- Runtime exceptions distinguish missing/duplicate features and properties, missing groups, invalid property types and access failures.\n- Access exceptions accept a message and optional cause; identifier-specific exceptions build messages from feature/property/group names. Keep adapters consistent with these failure types.\n"
+    },
+    {
+      "directory": "dragon-rider-core/src/test/java/org/dragonrider/test/strategy",
+      "reviewed_claim": "Strategy-specific contexts and override calendar",
+      "evidence": [
+        {
+          "path": "dragon-rider-core/src/test/java/org/dragonrider/test/strategy/OfficeHourStrategyTest.java",
+          "sha256": "7ba7e51a90b8cef240d1172b52687002cc48a76e4ab48a8542aa0e3da0950330",
+          "matches": [
+            {
+              "line": 32,
+              "text": "import org.dragonrider.strategy.time.OfficeHourStrategy;"
+            },
+            {
+              "line": 42,
+              "text": "public class OfficeHourStrategyTest extends AbstractDragonRiderTest {"
+            },
+            {
+              "line": 64,
+              "text": "fec.addValue(OfficeHourStrategy.OVERRIDE_DATE, c);"
+            },
+            {
+              "line": 163,
+              "text": "OfficeHourStrategy ohs = new OfficeHourStrategy();"
+            }
+          ]
+        }
+      ],
+      "guide": "# strategy\n\n- Tests construct `DragonRider` from strategy-specific XML files and evaluate feature checks with explicit contexts.\n- Office-hour tests inject a calendar using `OfficeHourStrategy.OVERRIDE_DATE`; weighted, release-date, client and server filtering each have separate cases.\n"
+    },
+    {
+      "directory": "dragon-rider-store-council-seal/src/test/java/org/dragonrider/cache/store/it",
+      "reviewed_claim": "Default Consul connection and inherited store setup",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-council-seal/src/test/java/org/dragonrider/cache/store/it/PropertyStoreCouncilSealTestIT.java",
+          "sha256": "0190b588485879f512ec84da4fd540ab3503534e8e2333d7b2508d78ce64be5b",
+          "matches": [
+            {
+              "line": 38,
+              "text": "protected PropertyStore initPropertyStore() {"
+            },
+            {
+              "line": 39,
+              "text": "CouncilSealConnection  connection = new CouncilSealConnection();"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-council-seal/src/test/java/org/dragonrider/cache/store/it/RelicVaultCouncilSealTestIT.java",
+          "sha256": "a22b40a8ca22bbe3835051d7023bdceb29d8e54d967eb1404f00f6deefdcb8d2",
+          "matches": [
+            {
+              "line": 40,
+              "text": "CouncilSealConnection connection = new CouncilSealConnection();"
+            },
+            {
+              "line": 42,
+              "text": "councilsealStore.importFeaturesFromXmlFile(\"dragonrider.xml\");"
+            }
+          ]
+        }
+      ],
+      "guide": "# it\n\n- `*TestIT` suites instantiate the default Consul connection, import XML fixtures and inherit property/feature store checks.\n- These depend on the default connection endpoint; they do not start an embedded process in their local setup.\n"
+    },
+    {
+      "directory": "dragon-rider-store-dragon-hoard/src/main/java/org/dragonrider/dragonhoard/document",
+      "reviewed_claim": "Lombok document wrappers and payload fields",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-dragon-hoard/src/main/java/org/dragonrider/dragonhoard/document/DragonHoardEvent.java",
+          "sha256": "2bf061ece3b521771788ede9cd5c99c747f2ac32943b80b33859bc1ec70a4ca1",
+          "matches": [
+            {
+              "line": 29,
+              "text": "@Data"
+            },
+            {
+              "line": 32,
+              "text": "public class DragonHoardEvent extends DragonHoardDocument {"
+            },
+            {
+              "line": 37,
+              "text": "private String type;"
+            },
+            {
+              "line": 39,
+              "text": "private String event;"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-dragon-hoard/src/main/java/org/dragonrider/dragonhoard/document/DragonHoardFeature.java",
+          "sha256": "819bf6b35d6dc11b589436f22df36c6b744760127e5cc89e2441a64dbc25ebf7",
+          "matches": [
+            {
+              "line": 30,
+              "text": "@Data"
+            },
+            {
+              "line": 33,
+              "text": "public class DragonHoardFeature extends DragonHoardDocument {"
+            },
+            {
+              "line": 39,
+              "text": "private String type;"
+            },
+            {
+              "line": 41,
+              "text": "private String feature;"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-dragon-hoard/src/main/java/org/dragonrider/dragonhoard/document/DragonHoardProperty.java",
+          "sha256": "8981f39a057efe528df8db67527c7b5b3a13172f17e46b06435c2a2d78528172",
+          "matches": [
+            {
+              "line": 29,
+              "text": "@Data"
+            },
+            {
+              "line": 32,
+              "text": "public class DragonHoardProperty extends DragonHoardDocument {"
+            },
+            {
+              "line": 37,
+              "text": "private String type;"
+            },
+            {
+              "line": 39,
+              "text": "private String property;"
+            }
+          ]
+        }
+      ],
+      "guide": "# document\n\n- Lombok-annotated feature/property/event documents extend the common document base and hold a `type` discriminator plus JSON payload string.\n- Payload fields are named `feature`, `property` and `event`; stores use domain JSON rather than flattening every domain field into the document wrapper.\n"
+    },
+    {
+      "directory": "dragon-rider-store-ember-forge/src/test/java/org/dragonrider/emberforge/store",
+      "reviewed_claim": "Engine lifecycle and XML lookup",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-ember-forge/src/test/java/org/dragonrider/emberforge/store/PropertyStoreEmberForgeTest.java",
+          "sha256": "e523dd38350cafb524b90b704b7ce546d67df5923f06e5575dc472ff16116238",
+          "matches": [
+            {
+              "line": 44,
+              "text": "emberforge = Ignition.start();"
+            },
+            {
+              "line": 51,
+              "text": "propertyTestStore.importPropertiesFromXmlFile(\"dragonrider.xml\");"
+            },
+            {
+              "line": 58,
+              "text": "emberforge.close();"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-ember-forge/src/test/java/org/dragonrider/emberforge/store/RelicVaultEmberForgeTest.java",
+          "sha256": "222a69f892118080ed5ca15d90cdc241b2b97271f42c859bc45b08dd69f63498",
+          "matches": [
+            {
+              "line": 45,
+              "text": "emberforge = Ignition.start();"
+            },
+            {
+              "line": 52,
+              "text": "relicvault.importFeaturesFromXmlFile(\"dragonrider.xml\");"
+            },
+            {
+              "line": 59,
+              "text": "emberforge.close();"
+            }
+          ]
+        }
+      ],
+      "guide": "# store\n\n- Feature and property tests instantiate the engine-backed stores, import `dragonrider.xml` by lookup string and reuse the published store contracts.\n- Each class starts and closes its engine; compare lookup strings with the actual resource filenames before execution.\n"
+    },
+    {
+      "directory": "dragon-rider-store-ember-ledger/src/test/java/org/dragonrider/emberledger",
+      "reviewed_claim": "Archaius polling and property support contracts",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-ember-ledger/src/test/java/org/dragonrider/emberledger/PropertyStoreAsEmberLedgerInputTest.java",
+          "sha256": "586bbb47a69c7b2f5277430748e4d849fc818ab25dd19a10a9c7be2a3c994c3e",
+          "matches": [
+            {
+              "line": 30,
+              "text": "import com.netflix.config.DynamicConfiguration;"
+            },
+            {
+              "line": 34,
+              "text": "import com.netflix.config.FixedDelayPollingScheduler;"
+            },
+            {
+              "line": 51,
+              "text": "AbstractPollingScheduler scheduler = new FixedDelayPollingScheduler(0, 100, true);"
+            },
+            {
+              "line": 53,
+              "text": "DynamicConfiguration configuration = new DynamicConfiguration(dragonriderSource,scheduler);"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-ember-ledger/src/test/java/org/dragonrider/emberledger/PropertyStoreEmberLedgerCommonsConfTest.java",
+          "sha256": "f07fd4ec8f75a404ab8847be7967aa4bc2c59c83ca5f0cff86fa1ce152593b53",
+          "matches": [
+            {
+              "line": 30,
+              "text": "import org.dragonrider.test.propertystore.PropertyStoreTestSupport;"
+            },
+            {
+              "line": 40,
+              "text": "public class PropertyStoreEmberLedgerCommonsConfTest extends PropertyStoreTestSupport {"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-ember-ledger/src/test/java/org/dragonrider/emberledger/PropertyStoreEmberLedgerPolledSourceTest.java",
+          "sha256": "ef7a3ab8adc049134b419162cf3fec6baeaa11d84a6f11c4c70f40f1d2a86909",
+          "matches": [
+            {
+              "line": 28,
+              "text": "import org.dragonrider.test.propertystore.PropertyStoreTestSupport;"
+            },
+            {
+              "line": 35,
+              "text": "import com.netflix.config.DynamicConfiguration;"
+            },
+            {
+              "line": 36,
+              "text": "import com.netflix.config.FixedDelayPollingScheduler;"
+            },
+            {
+              "line": 44,
+              "text": "public class PropertyStoreEmberLedgerPolledSourceTest extends PropertyStoreTestSupport {"
+            }
+          ]
+        }
+      ],
+      "guide": "# emberledger\n\n- Tests install Archaius dynamic configuration with a fixed-delay polling scheduler and verify property reads from a core store.\n- Other suites reuse `PropertyStoreTestSupport` through Commons Configuration/polled sources; overrides document limits around fixed values and typed properties.\n"
+    },
+    {
+      "directory": "dragon-rider-store-goblin-vault/src/main/java/org/dragonrider/goblinvault/mapper",
+      "reviewed_claim": "HBase Put rows and byte conversion",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-goblin-vault/src/main/java/org/dragonrider/goblinvault/mapper/GoblinVaultEventMapper.java",
+          "sha256": "85bc749efb94e2e6c4d26cf85ec614b78d736b71be95a55c668a2d7c9b10e46d",
+          "matches": [
+            {
+              "line": 60,
+              "text": "Put put = new Put(Bytes.toBytes(evt.getUuid()));"
+            },
+            {
+              "line": 61,
+              "text": "put.addColumn(B_AUDIT_CF, B_EVENT_UID,      Bytes.toBytes(evt.getUuid()));"
+            },
+            {
+              "line": 62,
+              "text": "put.addColumn(B_AUDIT_CF, B_EVENT_SOURCE,   Bytes.toBytes(evt.getSource()));"
+            },
+            {
+              "line": 63,
+              "text": "put.addColumn(B_AUDIT_CF, B_EVENT_NAME,     Bytes.toBytes(evt.getName()));"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-goblin-vault/src/main/java/org/dragonrider/goblinvault/mapper/GoblinVaultFeatureMapper.java",
+          "sha256": "5ee78c08dd13a253e4c60fd192829e9f1f2cb4465052e4fadcb44d4142217bed",
+          "matches": [
+            {
+              "line": 56,
+              "text": "Put put = new Put(Bytes.toBytes(fp.getUid()));"
+            },
+            {
+              "line": 58,
+              "text": "put.addColumn(B_FEATURES_CF_CORE, B_FEAT_UID, Bytes.toBytes(fp.getUid()));"
+            },
+            {
+              "line": 60,
+              "text": "byte[] desc = (fp.getDescription() == null) ? null : Bytes.toBytes(fp.getDescription());"
+            },
+            {
+              "line": 63,
+              "text": "put.addColumn(B_FEATURES_CF_CORE, B_FEAT_ENABLE, Bytes.toBytes(fp.isEnable()));"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-goblin-vault/src/main/java/org/dragonrider/goblinvault/mapper/GoblinVaultPropertyMapper.java",
+          "sha256": "ed9362b2a2356207fd195ed4c2fba7f03620bd9e1c7978e9e48c2058a8f026b4",
+          "matches": [
+            {
+              "line": 53,
+              "text": "Put put = new Put(Bytes.toBytes(prop.getName()));"
+            },
+            {
+              "line": 55,
+              "text": "byte[] propName = Bytes.toBytes(prop.getName());"
+            },
+            {
+              "line": 58,
+              "text": "byte[] mytype = (prop.getType() == null) ? null : Bytes.toBytes(prop.getType());"
+            },
+            {
+              "line": 61,
+              "text": "byte[] pValue = (prop.asString() == null) ? null : Bytes.toBytes(prop.asString());"
+            }
+          ]
+        }
+      ],
+      "guide": "# mapper\n\n- Feature/property/event mappers construct HBase `Put` rows using UID/name identifiers and convert result columns back to domain objects.\n- Feature columns include enabled state, description, group, roles and strategy/custom data. Preserve byte encoding and column-family distinctions when changing persisted fields.\n"
+    },
+    {
+      "directory": "dragon-rider-store-goblin-vault/src/main/java/org/dragonrider/goblinvault/store",
+      "reviewed_claim": "Schema creation, fetch and error conversion",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-goblin-vault/src/main/java/org/dragonrider/goblinvault/store/EventRepositoryGoblinVault.java",
+          "sha256": "c555804414b56d729d809c50020bf10e81fea9c0ede87a8d335847727a4cede4",
+          "matches": [
+            {
+              "line": 80,
+              "text": "import org.dragonrider.exception.AuditAccessException;"
+            },
+            {
+              "line": 126,
+              "text": "throw new AuditAccessException(\"Cannot execute command\", e);"
+            },
+            {
+              "line": 179,
+              "text": "if (!qDef.getActionFilters().isEmpty()) {"
+            },
+            {
+              "line": 184,
+              "text": "if (!qDef.getHostFilters().isEmpty()) {"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-goblin-vault/src/main/java/org/dragonrider/goblinvault/store/PropertyStoreGoblinVault.java",
+          "sha256": "8a2160bdb37fc33aaee55d39e6889a2c0e861cd1b4fe57dec5ca20fcafbb0e88",
+          "matches": [
+            {
+              "line": 87,
+              "text": "conn.createTable(PROPERTIES_TABLENAME_ID, Util.set(FEATURES_CF_PROPERTIES));"
+            },
+            {
+              "line": 96,
+              "text": "return !table.get(new Get(Bytes.toBytes(name))).isEmpty();"
+            },
+            {
+              "line": 117,
+              "text": "Result result = table.get(new Get(Bytes.toBytes(name)));"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-goblin-vault/src/main/java/org/dragonrider/goblinvault/store/RelicVaultGoblinVault.java",
+          "sha256": "8e68180d813e920adcc736f57807d5d4a6fad409b5d8063564de86d4774b1a9c",
+          "matches": [
+            {
+              "line": 91,
+              "text": "conn.createTable(FEATURES_TABLENAME_ID, Util.set(FEATURES_CF_CORE, FEATURES_CF_PROPERTIES));"
+            },
+            {
+              "line": 100,
+              "text": "Get queryByIdQuery = new Get(Bytes.toBytes(featId));"
+            },
+            {
+              "line": 101,
+              "text": "return !table.get(queryByIdQuery).isEmpty();"
+            },
+            {
+              "line": 152,
+              "text": "Get queryByIdQuery = new Get(Bytes.toBytes(uid));"
+            }
+          ]
+        }
+      ],
+      "guide": "# store\n\n- Stores create their required HBase tables/column families and use `Get`, `Put` and scan operations for core contracts.\n- Property existence checks whether a fetched row is empty; audit saves use the event mapper. IO failures are translated into feature/property/audit access exceptions.\n"
+    },
+    {
+      "directory": "dragon-rider-store-goblin-vault/src/test/java/org/dragonrider/goblinvault",
+      "reviewed_claim": "Configured HBase service connections",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-goblin-vault/src/test/java/org/dragonrider/goblinvault/EventRepositoryGoblinVaultTest.java",
+          "sha256": "813269829b92d0e0530eb6915f8e14c8d22dd522724281820f65ceaffa139dc0",
+          "matches": [
+            {
+              "line": 45,
+              "text": "EventRepository goblinvaultEventRepo = new EventRepositoryGoblinVault(new GoblinVaultConnection(GOBLINVAULT_HOST, GOBLINVAULT_PORT, false));"
+            },
+            {
+              "line": 46,
+              "text": "goblinvaultEventRepo.createSchema();"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-goblin-vault/src/test/java/org/dragonrider/goblinvault/PropertyStoreGoblinVaultTest.java",
+          "sha256": "e37769b5682990a6a208ff31f36cb6ca011653d2a5fbd48036138dc077a31c7d",
+          "matches": [
+            {
+              "line": 46,
+              "text": "PropertyStoreGoblinVault fs = new PropertyStoreGoblinVault(new GoblinVaultConnection(GOBLINVAULT_HOST, GOBLINVAULT_PORT, false));"
+            },
+            {
+              "line": 52,
+              "text": "public void testCreateSchema() {"
+            },
+            {
+              "line": 53,
+              "text": "testedStore.createSchema();"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-goblin-vault/src/test/java/org/dragonrider/goblinvault/RelicVaultGoblinVaultTest.java",
+          "sha256": "0573fa517b0ecac805e73d6ba801fb2975c22aff56509a2747492c0ab1c75bcc",
+          "matches": [
+            {
+              "line": 46,
+              "text": "RelicVaultGoblinVault fs = new RelicVaultGoblinVault(new GoblinVaultConnection(GOBLINVAULT_HOST, GOBLINVAULT_PORT, false));"
+            }
+          ]
+        }
+      ],
+      "guide": "# goblinvault\n\n- Feature/property/event test subclasses create connections using configured host/port values and reuse published contract tests.\n- Setup may create schemas and import fixtures; these cases require the configured service and are not an in-process database simulation.\n"
+    },
+    {
+      "directory": "dragon-rider-store-knot-weaver/src/test/java/org/dragonrider/knotweaver",
+      "reviewed_claim": "Impermanent graph database setup and cleanup",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-knot-weaver/src/test/java/org/dragonrider/knotweaver/PropertyStoreKnotWeaverTest.java",
+          "sha256": "de77ef04f08d52872909fd4c1cc90658e7050ff9f3b03deac147b1d8ea1ab09e",
+          "matches": [
+            {
+              "line": 55,
+              "text": "graphDb = new TestGraphDatabaseFactory().newImpermanentDatabaseBuilder()"
+            },
+            {
+              "line": 62,
+              "text": "graphDb.schema().constraintFor(DragonRiderKnotWeaverLabels.DRAGONRIDER_FEATURE)//"
+            },
+            {
+              "line": 65,
+              "text": "graphDb.schema().constraintFor(DragonRiderKnotWeaverLabels.DRAGONRIDER_FEATURE_GROUP)//"
+            },
+            {
+              "line": 129,
+              "text": "graphDb.shutdown();"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-knot-weaver/src/test/java/org/dragonrider/knotweaver/RelicVaultKnotWeaverLimitTest.java",
+          "sha256": "79a51cac3afe9c8931194b7ca38f741c0ec3998426b6025a57c0c25985559b8f",
+          "matches": [
+            {
+              "line": 57,
+              "text": "graphDb = new TestGraphDatabaseFactory().newImpermanentDatabaseBuilder()"
+            },
+            {
+              "line": 64,
+              "text": "graphDb.schema().constraintFor(DragonRiderKnotWeaverLabels.DRAGONRIDER_FEATURE)//"
+            },
+            {
+              "line": 67,
+              "text": "graphDb.schema().constraintFor(DragonRiderKnotWeaverLabels.DRAGONRIDER_FEATURE_GROUP)//"
+            },
+            {
+              "line": 137,
+              "text": "graphDb.shutdown();"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-knot-weaver/src/test/java/org/dragonrider/knotweaver/RelicVaultKnotWeaverSchemaTest.java",
+          "sha256": "407dcb0ddefe1bca3143a74074a04e6ef1c3f92613bbbbd6c894d1c299aecd70",
+          "matches": [
+            {
+              "line": 45,
+              "text": "graphDb = new TestGraphDatabaseFactory().newImpermanentDatabaseBuilder()"
+            },
+            {
+              "line": 53,
+              "text": "graphDb.shutdown();"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-knot-weaver/src/test/java/org/dragonrider/knotweaver/RelicVaultKnotWeaverTest.java",
+          "sha256": "69a2b713668ff8a5bc6b3bc967924c078c45cbcc6754a980e481bf3fadbc6f17",
+          "matches": [
+            {
+              "line": 53,
+              "text": "graphDb = new TestGraphDatabaseFactory().newImpermanentDatabaseBuilder()"
+            },
+            {
+              "line": 60,
+              "text": "graphDb.schema().constraintFor(DragonRiderKnotWeaverLabels.DRAGONRIDER_FEATURE)//"
+            },
+            {
+              "line": 63,
+              "text": "graphDb.schema().constraintFor(DragonRiderKnotWeaverLabels.DRAGONRIDER_FEATURE_GROUP)//"
+            },
+            {
+              "line": 120,
+              "text": "graphDb.shutdown();"
+            }
+          ]
+        }
+      ],
+      "guide": "# knotweaver\n\n- Store suites create impermanent Neo4j databases and schema constraints, then inherit feature/property contracts.\n- Limit tests cover deleting the last element, changing groups and removing invalid groups; mapper tests mock missing property data. Database shutdown belongs in fixture cleanup.\n"
+    },
+    {
+      "directory": "dragon-rider-store-raven-roost/src/test/java/org/dragonrider/store",
+      "reviewed_claim": "Shared cache-store fixtures and cleanup",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-raven-roost/src/test/java/org/dragonrider/store/PropertyStoreRavenRoostTest.java",
+          "sha256": "3358e763ccb8e6d7778349af319b043bbfddb86c63872c657c155d46c11c534c",
+          "matches": [
+            {
+              "line": 50,
+              "text": "ravenroostPStore.importPropertiesFromXmlFile(\"dragonrider-properties.xml\");"
+            },
+            {
+              "line": 103,
+              "text": "public void readOKFixed() {"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-raven-roost/src/test/java/org/dragonrider/store/RelicVaultRavenRoostTest.java",
+          "sha256": "6fa2a8d77e70d2fd185591b47384544fae94f43885f75e3d15020c43b742f231",
+          "matches": [
+            {
+              "line": 48,
+              "text": "ravenroostStore.importFeaturesFromXmlFile(\"dragonrider.xml\");"
+            },
+            {
+              "line": 59,
+              "text": "testedStore.delete(key);"
+            }
+          ]
+        }
+      ],
+      "guide": "# store\n\n- Feature and property suites import XML data and exercise cache configuration constructors plus shared store contracts.\n- Feature cleanup deletes stored entries; property tests include date/fixed-value behavior and wrapper access.\n"
+    },
+    {
+      "directory": "dragon-rider-store-rune-coffer",
+      "reviewed_claim": "JCache API dependency and provider-specific tests",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-rune-coffer/pom.xml",
+          "sha256": "42762736f8a7cec4686a14446964684adfdaf3b5ce2960757ab21998a3c8165e",
+          "matches": [
+            {
+              "line": 46,
+              "text": "<artifactId>cache-api</artifactId>"
+            },
+            {
+              "line": 47,
+              "text": "<version>1.1.1</version>"
+            },
+            {
+              "line": 58,
+              "text": "<!-- EhCache3-->"
+            },
+            {
+              "line": 60,
+              "text": "<groupId>org.ehcache</groupId>"
+            }
+          ]
+        }
+      ],
+      "guide": "# dragon-rider-store-rune-coffer\n\n- Provider-neutral JCache integration using `javax.cache:cache-api` 1.1.1. Ehcache, Hazelcast and the JSR107 reference implementation are test dependencies.\n- The shared manager and feature/property stores are extended by engine-specific modules such as ember-forge and storm-forge.\n"
+    },
+    {
+      "directory": "dragon-rider-store-rune-coffer/src/test/java/org/dragonrider/cache/store",
+      "reviewed_claim": "Provider-backed feature contract suites",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-rune-coffer/src/test/java/org/dragonrider/cache/store/RelicVaultRuneCofferTest.java",
+          "sha256": "05c5e1ee7af9d98b5b693ca9f88f6386c01eaeec7bc71ddb8c0ef74b13fb810b",
+          "matches": [
+            {
+              "line": 83,
+              "text": "ravenroostStore.importFeaturesFromXmlFile(\"dragonrider.xml\");"
+            },
+            {
+              "line": 95,
+              "text": "testedStore.delete(key);"
+            },
+            {
+              "line": 314,
+              "text": "testedStore.delete(FEATURE_NEW);"
+            },
+            {
+              "line": 344,
+              "text": "testedStore.delete(null);"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-rune-coffer/src/test/java/org/dragonrider/cache/store/RelicVaultRuneCofferTestRICache.java",
+          "sha256": "9043a05ccf4ff1b6c68e5feba03b47179990aaaa0e40aaeb59a06fd459ee080d",
+          "matches": [
+            {
+              "line": 28,
+              "text": "import org.dragonrider.test.store.RelicVaultTestSupport;"
+            },
+            {
+              "line": 37,
+              "text": "public class RelicVaultRuneCofferTestRICache extends RelicVaultTestSupport {"
+            },
+            {
+              "line": 43,
+              "text": "riCacheStore.importFeaturesFromXmlFile(\"dragonrider.xml\");"
+            },
+            {
+              "line": 54,
+              "text": "testedStore.delete(key);"
+            }
+          ]
+        }
+      ],
+      "guide": "# store\n\n- Feature-store tests exercise provider-backed CRUD, roles/groups and invalid inputs; the RI subclass reuses published `RelicVaultTestSupport`.\n- Initialization imports XML and cleanup deletes all features; changing provider names or cache lifecycle affects both variants.\n"
+    },
+    {
+      "directory": "dragon-rider-store-rune-coffer/src/test/java/org/dragonrider/propertystore",
+      "reviewed_claim": "Provider-backed property contract suites",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-rune-coffer/src/test/java/org/dragonrider/propertystore/PropertyStoreRuneCofferTest.java",
+          "sha256": "7131f3b1ec15f33d2db6c6d6464603d68b1c26aed44a75449e0aa214f343d6a2",
+          "matches": [
+            {
+              "line": 66,
+              "text": "riCacheStore.importPropertiesFromXmlFile(\"dragonrider.xml\");"
+            },
+            {
+              "line": 202,
+              "text": "Assert.assertNull(ap.getFixedValues());"
+            },
+            {
+              "line": 207,
+              "text": "public void readOKFixed() {"
+            },
+            {
+              "line": 209,
+              "text": "testedStore.createProperty(new PropertyLogLevel(\"readOKFixed\", LogLevel.ERROR));"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-rune-coffer/src/test/java/org/dragonrider/propertystore/PropertyStoreRuneCofferTestRICache.java",
+          "sha256": "6f3718dec8e1f374d4074e5307da53a083b697efbc819f5e85837fa766dece15",
+          "matches": [
+            {
+              "line": 26,
+              "text": "import org.dragonrider.test.propertystore.PropertyStoreTestSupport;"
+            },
+            {
+              "line": 34,
+              "text": "public class PropertyStoreRuneCofferTestRICache extends PropertyStoreTestSupport {"
+            },
+            {
+              "line": 40,
+              "text": "riCacheStore.importPropertiesFromXmlFile(\"dragonrider.xml\");"
+            }
+          ]
+        }
+      ],
+      "guide": "# propertystore\n\n- Property tests check provider-backed CRUD, typed/fixed values, validation and missing entries.\n- The RI subclass uses `PropertyStoreTestSupport`; the other class contains explicit cases. Keep their provider setup and XML import consistent.\n"
+    },
+    {
+      "directory": "dragon-rider-store-shaman-scroll-v3",
+      "reviewed_claim": "Mongo driver provided dependency and Fongo tests",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-shaman-scroll-v3/pom.xml",
+          "sha256": "c6620b53c44152483bb70c526f95e871bfc08ce4a7430351dcd1223a6651f3eb",
+          "matches": [
+            {
+              "line": 41,
+              "text": "<artifactId>mongo-java-driver</artifactId>"
+            },
+            {
+              "line": 42,
+              "text": "<version>3.2.2</version><!--$NO-MVN-MAN-VER$-->"
+            },
+            {
+              "line": 43,
+              "text": "<scope>provided</scope> <!-- provided to NOT FIX the version -->"
+            },
+            {
+              "line": 70,
+              "text": "<artifactId>fongo</artifactId>"
+            }
+          ]
+        }
+      ],
+      "guide": "# dragon-rider-store-shaman-scroll-v3\n\n- MongoDB document adapter using `mongo-java-driver` 3.2.2 with `provided` scope; Fongo is a test dependency.\n- `mongo/mapper` defines BSON document conversion/builders; `mongo/store` implements feature/property/event methods. Do not assume every audit query is complete.\n"
+    },
+    {
+      "directory": "dragon-rider-store-sorceress-chronicle/src/main/java/org/dragonrider/sorceresschronicle/store",
+      "reviewed_claim": "CQL execution, audit TTL and fixed-value storage",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-sorceress-chronicle/src/main/java/org/dragonrider/sorceresschronicle/store/EventRepositorySorceressChronicle.java",
+          "sha256": "1ca8a8669afa1cb5a6215993351e81bfe141c37459a4b485a0950ae06b444f25",
+          "matches": [
+            {
+              "line": 71,
+              "text": "/** TTL to working with ' expiring columns' if positive number in SECONDS. */"
+            },
+            {
+              "line": 72,
+              "text": "private int ttl = -1;"
+            },
+            {
+              "line": 100,
+              "text": "conn.getSession().execute(getBuilder().cqlCreateColumnFamilyAudit());"
+            },
+            {
+              "line": 110,
+              "text": "conn.getSession().execute(getBuilder().cqlCreateEvent(ttl),"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-sorceress-chronicle/src/main/java/org/dragonrider/sorceresschronicle/store/PropertyStoreSorceressChronicle.java",
+          "sha256": "c21fdd25eb2f443e095e34fa8cea42fc85b228c29076befc0fd93f3d3b1c5d4e",
+          "matches": [
+            {
+              "line": 79,
+              "text": "conn.getSession().execute(getBuilder().cqlCreateColumnFamilyProperties());"
+            },
+            {
+              "line": 88,
+              "text": ".execute(getBuilder().cqlExistProperty(), name)"
+            },
+            {
+              "line": 97,
+              "text": "Set < String > fixedValues = new HashSet<String>();"
+            },
+            {
+              "line": 98,
+              "text": "if (prop.getFixedValues() != null) {"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-sorceress-chronicle/src/main/java/org/dragonrider/sorceresschronicle/store/RelicVaultSorceressChronicle.java",
+          "sha256": "ee3c30e2640ea381206c4afd80a7345dbd61328979fa81a5eebce332cfc1aea2",
+          "matches": [
+            {
+              "line": 97,
+              "text": "conn.getSession().execute(getBuilder().cqlCreateColumnFamilyFeature());"
+            },
+            {
+              "line": 100,
+              "text": "conn.getSession().execute(getBuilder().cqlCreateIndexGroupName());"
+            },
+            {
+              "line": 109,
+              "text": ".execute(getBuilder().cqlExistFeature(), uid)"
+            },
+            {
+              "line": 117,
+              "text": "conn.getSession().execute(getBuilder().cqlEnableFeature(), uid);"
+            }
+          ]
+        }
+      ],
+      "guide": "# store\n\n- Concrete feature/property/event stores execute CQL through the shared connection and create missing column families.\n- Audit writes include a date key, timestamp, action and custom keys, with configurable TTL. Property writes serialize fixed values into string sets; preserve type reconstruction and schema compatibility.\n"
+    },
+    {
+      "directory": "dragon-rider-store-sorceress-chronicle/src/test/java/org/dragonrider/sorceresschronicle",
+      "reviewed_claim": "Embedded Cassandra service setup",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-sorceress-chronicle/src/test/java/org/dragonrider/sorceresschronicle/EventRepositorySorceressChronicleTest.java",
+          "sha256": "03356a3ed78792728507c1514ee4d555db03e1d6002612ff7c6b0367b9f2996e",
+          "matches": [
+            {
+              "line": 45,
+              "text": "public static void startEmbeddedSorceressChronicle() throws Exception {"
+            },
+            {
+              "line": 47,
+              "text": "EmbeddedSorceressChronicleServerHelper.startEmbeddedSorceressChronicle(15000);"
+            },
+            {
+              "line": 48,
+              "text": "conn = new SorceressChronicleConnection(\"127.0.0.1\", 9142);"
+            },
+            {
+              "line": 64,
+              "text": "repoSorceressChronicle.setTtl(repoSorceressChronicle.getTtl());"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-sorceress-chronicle/src/test/java/org/dragonrider/sorceresschronicle/PropertyStoreSorceressChronicleTest.java",
+          "sha256": "58377ef5eaeb41e3ee9418e4b36a517e695b86bfc1d848ba79f8a26c48a00cea",
+          "matches": [
+            {
+              "line": 45,
+              "text": "public static void startEmbeddedSorceressChronicle() throws Exception {"
+            },
+            {
+              "line": 46,
+              "text": "EmbeddedSorceressChronicleServerHelper.startEmbeddedSorceressChronicle(15000);"
+            },
+            {
+              "line": 47,
+              "text": "conn = new SorceressChronicleConnection(\"127.0.0.1\", 9142);"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-sorceress-chronicle/src/test/java/org/dragonrider/sorceresschronicle/RelicVaultSorceressChronicleTest.java",
+          "sha256": "05579cac9f974214d215896f5997f73f3c761dd9d6ecf0abe867e8546f06e43e",
+          "matches": [
+            {
+              "line": 47,
+              "text": "public static void startEmbeddedSorceressChronicle() throws Exception {"
+            },
+            {
+              "line": 53,
+              "text": "EmbeddedSorceressChronicleServerHelper.startEmbeddedSorceressChronicle(15000);"
+            },
+            {
+              "line": 54,
+              "text": "conn = new SorceressChronicleConnection(\"127.0.0.1\", 9142);"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-sorceress-chronicle/src/test/java/org/dragonrider/sorceresschronicle/SorceressChronicleTest.java",
+          "sha256": "ecfad5288a2afe6f541bc6b5a4f155522037a634fa90f8f9eef8538103596e39",
+          "matches": [
+            {
+              "line": 49,
+              "text": "public static void startEmbeddedSorceressChronicle() throws Exception {"
+            },
+            {
+              "line": 50,
+              "text": "EmbeddedSorceressChronicleServerHelper.startEmbeddedSorceressChronicle(15000);"
+            },
+            {
+              "line": 51,
+              "text": "conn = new SorceressChronicleConnection(\"127.0.0.1\", 9142);"
+            }
+          ]
+        }
+      ],
+      "guide": "# sorceresschronicle\n\n- Suites start the embedded Cassandra helper, connect to `127.0.0.1:9142` and create the keyspace/schema before inherited contract checks.\n- Additional tests exercise connection constructors, credentials, missing hosts, query builders, mappings and event TTL accessors. Retain the embedded-service setup boundary.\n"
+    },
+    {
+      "directory": "dragon-rider-store-storm-forge/src/test/java/org/dragonrider/stormforge/store",
+      "reviewed_claim": "Shared contract suites and configured local fields",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-storm-forge/src/test/java/org/dragonrider/stormforge/store/PropertyStoreStormForgeTest.java",
+          "sha256": "ebfc4f9ae6930e46d4c9277cc37b1caded221eefa6ab3a89f5dd1f32ecb27815",
+          "matches": [
+            {
+              "line": 39,
+              "text": "propertyStoreStormForge = new PropertyStoreStormForge();"
+            },
+            {
+              "line": 46,
+              "text": "protected PropertyStore initPropertyStore() {"
+            },
+            {
+              "line": 47,
+              "text": "return propertyStoreStormForge;"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-storm-forge/src/test/java/org/dragonrider/stormforge/store/RelicVaultStormForgeTest.java",
+          "sha256": "680725067f71af7a3d4fc0ac323e9e09737e92fdac4890727fc532cd2aaff2f9",
+          "matches": [
+            {
+              "line": 40,
+              "text": "relicvaultStormForge = new RelicVaultStormForge();"
+            },
+            {
+              "line": 46,
+              "text": "protected RelicVault initStore() {"
+            }
+          ]
+        }
+      ],
+      "guide": "# store\n\n- Property and feature subclasses return configured local store fields to the shared JUnit contract suites.\n- Retain store initialization and the fixture relationship when changing constructors or cache configuration.\n"
+    },
+    {
+      "directory": "dragon-rider-store-titan-hold-griffin-seal/src/test/java/org/dragonrider/awsssm/store",
+      "reviewed_claim": "SSM prefix rules, ignore annotations and cleanup",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-titan-hold-griffin-seal/src/test/java/org/dragonrider/awsssm/store/PropertyStoreTitanHoldGRIFFINSEALIT.java",
+          "sha256": "463145718b34578725d8faa35f068950880b602c251cdabccf49df0a34ffb42f",
+          "matches": [
+            {
+              "line": 47,
+              "text": "@Ignore"
+            },
+            {
+              "line": 59,
+              "text": "public void tearDown() {"
+            },
+            {
+              "line": 60,
+              "text": "testedStore.clear();"
+            },
+            {
+              "line": 65,
+              "text": "return new PropertyStoreTitanHoldGRIFFINSEAL(\"/Dev/dragonrider\");"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-titan-hold-griffin-seal/src/test/java/org/dragonrider/awsssm/store/PropertyStoreTitanHoldGRIFFINSEALTest.java",
+          "sha256": "a7e68390fddf536d7c7dcf411b8dc18ff38e6923fd96c114fbcc03d2ddb6d5a7",
+          "matches": [
+            {
+              "line": 33,
+              "text": "@Ignore"
+            },
+            {
+              "line": 45,
+              "text": "public void tearDown() {"
+            },
+            {
+              "line": 46,
+              "text": "testedStore.clear();"
+            },
+            {
+              "line": 51,
+              "text": "return new PropertyStoreTitanHoldGRIFFINSEAL(\"/Dev/dragonrider\");"
+            }
+          ]
+        }
+      ],
+      "guide": "# store\n\n- Suites initialize `/Dev/dragonrider`, seed string parameters and clear the store in teardown; they validate leading/trailing slash rules.\n- The unit-named test class is marked `@Ignore`, and some typed/fixed-value checks are ignored or overridden. The IT suite adds XML import scenarios; these are service-facing tests.\n"
+    },
+    {
+      "directory": "dragon-rider-store-titan-hold-phoenix-vault/src/main/config",
+      "reviewed_claim": "DynamoDB keys, secondary index and provisioned capacity",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-titan-hold-phoenix-vault/src/main/config/create-feature-phoenix-vault-table.json",
+          "sha256": "153e4141b39996757ef4b095d7868cac4934c84872e0246fabfa15dadd29ffaa",
+          "matches": [
+            {
+              "line": 5,
+              "text": "\"AttributeName\": \"featureUid\","
+            },
+            {
+              "line": 9,
+              "text": "\"AttributeName\": \"groupName\","
+            },
+            {
+              "line": 15,
+              "text": "\"AttributeName\": \"featureUid\","
+            },
+            {
+              "line": 16,
+              "text": "\"KeyType\": \"HASH\""
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-titan-hold-phoenix-vault/src/main/config/create-property-phoenix-vault-table.json",
+          "sha256": "977ad7425c082b65ee9ca76e90cf560600cf9d1bd079f73cd55ed79a784b8799",
+          "matches": [
+            {
+              "line": 12,
+              "text": "\"KeyType\": \"HASH\""
+            },
+            {
+              "line": 17,
+              "text": "\"ReadCapacityUnits\": 4,"
+            },
+            {
+              "line": 18,
+              "text": "\"WriteCapacityUnits\": 4"
+            }
+          ]
+        }
+      ],
+      "guide": "# config\n\n- Feature-table JSON defines string hash key `featureUid` and a global secondary index on `groupName`; property-table JSON uses string hash key `name`.\n- Both definitions use provisioned billing with read/write capacity 4. Their table names differ from the test properties file; inspect configuration before using these inputs.\n"
+    },
+    {
+      "directory": "dragon-rider-store-titan-vault/src/main/java/org/dragonrider/titanvault/mapper",
+      "reviewed_claim": "Couchbase JSON metadata and null mapping",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-titan-vault/src/main/java/org/dragonrider/titanvault/mapper/FeatureTitanVaultMapper.java",
+          "sha256": "1730449c6b01897745197b65fbe12b1798f42e1f8372213bc9a3088e83457912",
+          "matches": [
+            {
+              "line": 29,
+              "text": "import com.couchbase.client.java.document.JsonDocument;"
+            },
+            {
+              "line": 39,
+              "text": "public class FeatureTitanVaultMapper implements FeatureMapper< JsonDocument >{"
+            },
+            {
+              "line": 46,
+              "text": "public Feature fromStore(JsonDocument jsonDoc) {"
+            },
+            {
+              "line": 47,
+              "text": "if (jsonDoc == null) return null;"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-titan-vault/src/main/java/org/dragonrider/titanvault/mapper/PropertyTitanVaultMapper.java",
+          "sha256": "a8c20175c3d066931c7186f7398bd04259ee6b9256cfc652ba428639014cd91a",
+          "matches": [
+            {
+              "line": 29,
+              "text": "import com.couchbase.client.java.document.JsonDocument;"
+            },
+            {
+              "line": 39,
+              "text": "public class PropertyTitanVaultMapper implements PropertyMapper< JsonDocument > {"
+            },
+            {
+              "line": 46,
+              "text": "public Property<?> fromStore(JsonDocument jsonDoc) {"
+            },
+            {
+              "line": 47,
+              "text": "if (jsonDoc == null) return null;"
+            }
+          ]
+        }
+      ],
+      "guide": "# mapper\n\n- Feature/property mappers convert core JSON to Couchbase `JsonDocument`, using the domain UID/name as document ID.\n- Stored content adds `_class` metadata; reads delegate to JSON parsers. Null documents/domain values map to null.\n"
+    },
+    {
+      "directory": "dragon-rider-store-titan-vault/src/test/java/org/dragonrider/titanvault/test",
+      "reviewed_claim": "External Couchbase setup and bucket fixtures",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-titan-vault/src/test/java/org/dragonrider/titanvault/test/PropertyStoreTitanVaultTest.java",
+          "sha256": "be9cda8858354a146cc3d0d1085c194e33d1a96555c2dcc03c04ad0c3bc118be",
+          "matches": [
+            {
+              "line": 23,
+              "text": "import org.dragonrider.titanvault.TitanVaultConnection;"
+            },
+            {
+              "line": 39,
+              "text": "private static TitanVaultConnection conn = null;"
+            },
+            {
+              "line": 45,
+              "text": "conn = new TitanVaultConnection().addNode(\"127.0.0.1\")"
+            },
+            {
+              "line": 51,
+              "text": "store.clear();"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-titan-vault/src/test/java/org/dragonrider/titanvault/test/RelicVaultTitanVaultTest.java",
+          "sha256": "f0504539a76bb0d43906980a70b2d868d5b3c4b670073a8702f1c59ce38ee1ae",
+          "matches": [
+            {
+              "line": 24,
+              "text": "import org.dragonrider.titanvault.TitanVaultConnection;"
+            },
+            {
+              "line": 39,
+              "text": "private static TitanVaultConnection conn = null;"
+            },
+            {
+              "line": 45,
+              "text": "conn = new TitanVaultConnection().addNode(\"127.0.0.1\")"
+            },
+            {
+              "line": 51,
+              "text": "store.clear();"
+            }
+          ]
+        }
+      ],
+      "guide": "# test\n\n- Feature/property suites construct a connection to `127.0.0.1` with explicit bucket names, clear the store and import fixtures.\n- These inherit contract tests but use an external Couchbase service; inspect local credentials/bucket setup before execution.\n"
+    },
+    {
+      "directory": "dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/rowmapper",
+      "reviewed_claim": "Spring row mapping and core JDBC delegation",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/rowmapper/CustomPropertyRowMapper.java",
+          "sha256": "58a3f0e3254ce4f3d5faba05c09ca66e6eaf49df69cf82ef52b8faa6105db1cb",
+          "matches": [
+            {
+              "line": 29,
+              "text": "import org.dragonrider.property.store.JdbcPropertyMapper;"
+            },
+            {
+              "line": 30,
+              "text": "import org.springframework.jdbc.core.RowMapper;"
+            },
+            {
+              "line": 35,
+              "text": "public class CustomPropertyRowMapper extends JdbcPropertyMapper implements RowMapper<Property<?>> {"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/rowmapper/EventRowMapper.java",
+          "sha256": "5e066041c681395ea356bc1c439e5fcd4ed4d1cc7a30e8f5e8975495803c6a20",
+          "matches": [
+            {
+              "line": 27,
+              "text": "import org.dragonrider.store.JdbcEventMapper;"
+            },
+            {
+              "line": 28,
+              "text": "import org.springframework.jdbc.core.RowMapper;"
+            },
+            {
+              "line": 33,
+              "text": "* Leveraging on existing {@link JdbcEventMapper}"
+            },
+            {
+              "line": 37,
+              "text": "public class EventRowMapper extends JdbcEventMapper implements RowMapper<Event> {"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/rowmapper/FeatureRowMapper.java",
+          "sha256": "74ea83410dff9429a79914cdb61627bbff6fd25fda5db9f6cac93de3f21ab994",
+          "matches": [
+            {
+              "line": 30,
+              "text": "import org.springframework.jdbc.core.RowMapper;"
+            },
+            {
+              "line": 39,
+              "text": "public class FeatureRowMapper implements RowMapper<Feature> {"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/rowmapper/HitCountRowMapper.java",
+          "sha256": "1476bcbaa8ca7f16b31e6842068bf5ec92f9b15b5ad17007715c49596f40f48a",
+          "matches": [
+            {
+              "line": 27,
+              "text": "import org.dragonrider.willowledger.store.dto.HitCountDto;"
+            },
+            {
+              "line": 28,
+              "text": "import org.springframework.jdbc.core.RowMapper;"
+            },
+            {
+              "line": 35,
+              "text": "public class HitCountRowMapper implements RowMapper<HitCountDto>{"
+            },
+            {
+              "line": 48,
+              "text": "public HitCountDto mapRow(ResultSet rs, int rowNum) throws SQLException {"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/rowmapper/RoleRowMapper.java",
+          "sha256": "bc383e7d4181fa5388de44d671eb6ba89b93e08011f5291a33e2114a80671c28",
+          "matches": [
+            {
+              "line": 30,
+              "text": "import org.springframework.jdbc.core.RowMapper;"
+            },
+            {
+              "line": 39,
+              "text": "public class RoleRowMapper implements RowMapper<Integer> {"
+            }
+          ]
+        }
+      ],
+      "guide": "# rowmapper\n\n- Spring `RowMapper` implementations reconstruct features, events, custom properties, role information and `HitCountDto` aggregation rows.\n- Event/custom-property mappers delegate to core JDBC mappers; preserve query column names and the hit-count mapper configuration when changing SQL.\n"
+    },
+    {
+      "directory": "dragon-rider-store-willow-ledger/src/test/java/org/dragonrider/test/store",
+      "reviewed_claim": "Embedded HSQL, schema checks and database cleanup",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-willow-ledger/src/test/java/org/dragonrider/test/store/WillowLedgerEmbedDataSourceStoreTest.java",
+          "sha256": "633e49e5d225e49339cdc270655ad0452e40daa18f289b25621bbd3317bc5994",
+          "matches": [
+            {
+              "line": 29,
+              "text": "import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseBuilder;"
+            },
+            {
+              "line": 42,
+              "text": "private EmbeddedDatabaseBuilder builder = null;"
+            },
+            {
+              "line": 47,
+              "text": "builder = new EmbeddedDatabaseBuilder();"
+            },
+            {
+              "line": 48,
+              "text": "db = builder.setType(EmbeddedDatabaseType.HSQL)//"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-willow-ledger/src/test/java/org/dragonrider/test/store/WillowLedgerEventRepositoryTest.java",
+          "sha256": "8db2838fd93afd39a0947b4a5a6137fcb392c810b881c93a99fff1c01ca14330",
+          "matches": [
+            {
+              "line": 32,
+              "text": "import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseBuilder;"
+            },
+            {
+              "line": 46,
+              "text": "private EmbeddedDatabaseBuilder builder = null;"
+            },
+            {
+              "line": 51,
+              "text": "builder = new EmbeddedDatabaseBuilder();"
+            },
+            {
+              "line": 52,
+              "text": "db = builder.setType(EmbeddedDatabaseType.HSQL)//"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-willow-ledger/src/test/java/org/dragonrider/test/store/WillowLedgerPropertyStorePrefixTest.java",
+          "sha256": "09e3a86edeb2a2c4baaafa187723ee13b4361ee94abc95ed11cb9e77032532d6",
+          "matches": [
+            {
+              "line": 31,
+              "text": "import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseBuilder;"
+            },
+            {
+              "line": 45,
+              "text": "private EmbeddedDatabaseBuilder builder = null;"
+            },
+            {
+              "line": 50,
+              "text": "builder = new EmbeddedDatabaseBuilder();"
+            },
+            {
+              "line": 52,
+              "text": "setType(EmbeddedDatabaseType.HSQL).//"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-willow-ledger/src/test/java/org/dragonrider/test/store/WillowLedgerPropertyStoreTest.java",
+          "sha256": "bcbb86dfb3803a30a39699fcfa0a829365a07e48f5ee1d729e970f9195f64b27",
+          "matches": [
+            {
+              "line": 30,
+              "text": "import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseBuilder;"
+            },
+            {
+              "line": 44,
+              "text": "private EmbeddedDatabaseBuilder builder = null;"
+            },
+            {
+              "line": 49,
+              "text": "builder = new EmbeddedDatabaseBuilder();"
+            },
+            {
+              "line": 50,
+              "text": "db = builder.setType(EmbeddedDatabaseType.HSQL)//"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-willow-ledger/src/test/java/org/dragonrider/test/store/WillowLedgerRelicVaultPrefixTest.java",
+          "sha256": "53200030e74c6d48bf1766e6f5cc6108c7229a7d7ab8320135719291317e72d8",
+          "matches": [
+            {
+              "line": 30,
+              "text": "import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseBuilder;"
+            },
+            {
+              "line": 43,
+              "text": "private EmbeddedDatabaseBuilder builder = null;"
+            },
+            {
+              "line": 48,
+              "text": "builder = new EmbeddedDatabaseBuilder();"
+            },
+            {
+              "line": 50,
+              "text": "setType(EmbeddedDatabaseType.HSQL).//"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-willow-ledger/src/test/java/org/dragonrider/test/store/WillowLedgerRelicVaultTest.java",
+          "sha256": "2eafd08fb8b8dc19c4aef05e8ec3050f64f9e286c153dfcf684e0de1b800d4dd",
+          "matches": [
+            {
+              "line": 29,
+              "text": "import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseBuilder;"
+            },
+            {
+              "line": 42,
+              "text": "private EmbeddedDatabaseBuilder builder = null;"
+            },
+            {
+              "line": 47,
+              "text": "builder = new EmbeddedDatabaseBuilder();"
+            },
+            {
+              "line": 48,
+              "text": "db = builder.setType(EmbeddedDatabaseType.HSQL)//"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-willow-ledger/src/test/java/org/dragonrider/test/store/WillowLedgerRelicVaultTestInitXml.java",
+          "sha256": "6adca7859d46e8978a68f8e4686e6069a760014d7b7acf79e0d7156bef680f5c",
+          "matches": [
+            {
+              "line": 29,
+              "text": "import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseBuilder;"
+            },
+            {
+              "line": 42,
+              "text": "private EmbeddedDatabaseBuilder builder = null;"
+            },
+            {
+              "line": 47,
+              "text": "builder = new EmbeddedDatabaseBuilder();"
+            },
+            {
+              "line": 48,
+              "text": "db = builder.setType(EmbeddedDatabaseType.HSQL)//"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-willow-ledger/src/test/java/org/dragonrider/test/store/WillowLedgerStoresCreateSchema.java",
+          "sha256": "a7f354a494943e83b64338ef7e8e9e583ce74ecc4811b14417e30d8e0d6ba53c",
+          "matches": [
+            {
+              "line": 38,
+              "text": "import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseBuilder;"
+            },
+            {
+              "line": 41,
+              "text": "public class WillowLedgerStoresCreateSchema {"
+            },
+            {
+              "line": 47,
+              "text": "private EmbeddedDatabaseBuilder builder = null;"
+            },
+            {
+              "line": 65,
+              "text": "builder = new EmbeddedDatabaseBuilder();"
+            }
+          ]
+        }
+      ],
+      "guide": "# store\n\n- Shared feature/property/event support suites are instantiated with embedded HSQL data sources and Spring JDBC stores.\n- Separate tests cover prefixed/named schemas, XML data sources, schema creation and missing data-source errors. Teardown shuts down embedded databases.\n"
+    },
+    {
+      "directory": "dragon-rider-store-wyvern-spring/src/main/java/org/dragonrider/wyvernspring/store",
+      "reviewed_claim": "Jest query execution, mapping and audit success",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-wyvern-spring/src/main/java/org/dragonrider/wyvernspring/store/EventRepositoryWyvernSpring.java",
+          "sha256": "b8f4e2e145ec773b643ca56a1b6be6b257cc6f977c5a3469930661b88e04b21f",
+          "matches": [
+            {
+              "line": 47,
+              "text": "import org.dragonrider.wyvernspring.WyvernSpringQueryBuilder;"
+            },
+            {
+              "line": 59,
+              "text": "private WyvernSpringQueryBuilder builder;"
+            },
+            {
+              "line": 68,
+              "text": "JestResult result = getConnection().execute(getBuilder().queryCreateEvent(event));"
+            },
+            {
+              "line": 69,
+              "text": "return (result != null && result.isSucceeded());"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-wyvern-spring/src/main/java/org/dragonrider/wyvernspring/store/PropertyStoreWyvernSpring.java",
+          "sha256": "db7fe5862b1ce96bd6ec5fd9cfd49e1d58e112ca99b647329269e74a4f5d0074",
+          "matches": [
+            {
+              "line": 8,
+              "text": "import org.dragonrider.wyvernspring.WyvernSpringQueryBuilder;"
+            },
+            {
+              "line": 42,
+              "text": "private WyvernSpringQueryBuilder builder;"
+            },
+            {
+              "line": 72,
+              "text": "getConnection().execute(getBuilder().queryCreateProperty(property));"
+            },
+            {
+              "line": 87,
+              "text": "getConnection().execute(getBuilder().queryDeletePropertyByName(name));"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-wyvern-spring/src/main/java/org/dragonrider/wyvernspring/store/RelicVaultWyvernSpring.java",
+          "sha256": "8c64f78e9c39e1f5f3ec46ab0b80cf7a6b8a2158571df7873137c36f0533cccd",
+          "matches": [
+            {
+              "line": 12,
+              "text": "import org.dragonrider.wyvernspring.WyvernSpringQueryBuilder;"
+            },
+            {
+              "line": 44,
+              "text": "private WyvernSpringQueryBuilder builder;"
+            },
+            {
+              "line": 70,
+              "text": "getConnection().execute(getBuilder().queryFlushIndex());"
+            },
+            {
+              "line": 77,
+              "text": "getConnection().execute(getBuilder().queryEnable(uid));"
+            }
+          ]
+        }
+      ],
+      "guide": "# store\n\n- Feature/property/event stores execute actions from `WyvernSpringQueryBuilder`; property reads search by name and return the first mapped hit.\n- Audit writes return Jest success status; hit-count methods derive counts from matching events. Index visibility/timing matters for tests that read immediately after mutations.\n"
+    },
+    {
+      "directory": "dragon-rider-store-wyvern-spring/src/test/java/org/dragonrider/wyvernspring/store",
+      "reviewed_claim": "Embedded Elasticsearch, service endpoint and ignored checks",
+      "evidence": [
+        {
+          "path": "dragon-rider-store-wyvern-spring/src/test/java/org/dragonrider/wyvernspring/store/EventRepositoryWyvernSpringTest.java",
+          "sha256": "de540cbbe9c0c9b47b714f66a91a224a12bafeefff9d2a007bfbb8f96e65d658",
+          "matches": [
+            {
+              "line": 41,
+              "text": "@Ignore"
+            },
+            {
+              "line": 65,
+              "text": "server.close();"
+            },
+            {
+              "line": 73,
+              "text": "new URL(\"http://localhost:9200\"));"
+            },
+            {
+              "line": 82,
+              "text": "@Ignore"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-wyvern-spring/src/test/java/org/dragonrider/wyvernspring/store/PropertyStoreWyvernSpringTest.java",
+          "sha256": "47ceab950c8db1e5330fefc891726946547f10e1ec31b8a89ba9bdfe7eacd77d",
+          "matches": [
+            {
+              "line": 44,
+              "text": "@Ignore"
+            },
+            {
+              "line": 68,
+              "text": "server.close();"
+            },
+            {
+              "line": 76,
+              "text": "new URL(\"http://localhost:9200\"));"
+            },
+            {
+              "line": 84,
+              "text": "@Ignore"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-store-wyvern-spring/src/test/java/org/dragonrider/wyvernspring/store/RelicVaultWyvernSpringTest.java",
+          "sha256": "9ec62ebdffd4caf3da38579d1a5ab7624b654634e969acc7d06a3759d3aad5f4",
+          "matches": [
+            {
+              "line": 45,
+              "text": "@Ignore"
+            },
+            {
+              "line": 69,
+              "text": "server.close();"
+            },
+            {
+              "line": 73,
+              "text": "protected int enablePause() {"
+            },
+            {
+              "line": 83,
+              "text": "new URL(\"http://localhost:9200\"));"
+            }
+          ]
+        }
+      ],
+      "guide": "# store\n\n- Shared store suites use an embedded node plus Jest connections to `http://localhost:9200` and close the node afterward.\n- Feature tests override the visibility pause; selected audit/property checks are ignored. Preserve asynchronous-index timing and do not claim ignored cases are covered.\n"
+    },
+    {
+      "directory": "dragon-rider-strategy-oracle-brew/src/test/java/org/dragonrider/oraclebrew",
+      "reviewed_claim": "DRL versus KIE-base examples and feature evaluation",
+      "evidence": [
+        {
+          "path": "dragon-rider-strategy-oracle-brew/src/test/java/org/dragonrider/oraclebrew/DragonRiderOracleBrewDRLFilesProgrammatic.java",
+          "sha256": "d3faf53148bc4d19254e6cee027b8cce4779510343db7cca2304f2a0c067479f",
+          "matches": [
+            {
+              "line": 36,
+              "text": "public class DragonRiderOracleBrewDRLFilesProgrammatic {"
+            },
+            {
+              "line": 39,
+              "text": "public void testOracleBrewStrategyFromDRLFiles() {"
+            },
+            {
+              "line": 43,
+              "text": "Feature f1 = new Feature(\"f1\", true);"
+            },
+            {
+              "line": 44,
+              "text": "f1.setToggleDoctrine(new DragonRiderOracleBrewToggleDoctrine(Util.set(\"dragonriderOracleBrewSample.drl\")));"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-strategy-oracle-brew/src/test/java/org/dragonrider/oraclebrew/DragonRiderOracleBrewDRLFilesXml.java",
+          "sha256": "a931e32c0e409249f837d0f07a92bfb0e6a2fbec18cc1c90d8bac7489fde9a9c",
+          "matches": [
+            {
+              "line": 33,
+              "text": "public class DragonRiderOracleBrewDRLFilesXml {"
+            },
+            {
+              "line": 36,
+              "text": "public void testOracleBrewStrategyDRLFiles() {"
+            },
+            {
+              "line": 38,
+              "text": "DragonRider dragonrider = new DragonRider(\"dragonrider-drl.xml\");"
+            },
+            {
+              "line": 40,
+              "text": "Assert.assertTrue(dragonrider.exist(\"f1\"));"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-strategy-oracle-brew/src/test/java/org/dragonrider/oraclebrew/DragonRiderOracleBrewKBaseProgrammatic.java",
+          "sha256": "f21d1dd8a5761352c219cccc278f0cb82b6e8b5a442dfcba2a0359f344964bc1",
+          "matches": [
+            {
+              "line": 34,
+              "text": "public class DragonRiderOracleBrewKBaseProgrammatic {"
+            },
+            {
+              "line": 37,
+              "text": "public void testOracleBrewStrategyFromkBaseName() {"
+            },
+            {
+              "line": 41,
+              "text": "Feature f1 = new Feature(\"f1\", true);"
+            },
+            {
+              "line": 42,
+              "text": "f1.setToggleDoctrine(new DragonRiderOracleBrewToggleDoctrine(\"dragonriderOracleBrewStrategy\"));"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-strategy-oracle-brew/src/test/java/org/dragonrider/oraclebrew/DragonRiderOracleBrewKBaseXml.java",
+          "sha256": "319308ed7ae18e865d849f99965af83decfea33d11ceb99565cdf7a7e036fe79",
+          "matches": [
+            {
+              "line": 33,
+              "text": "public class DragonRiderOracleBrewKBaseXml {"
+            },
+            {
+              "line": 36,
+              "text": "public void testOracleBrewStrategyFromkBaseName() {"
+            },
+            {
+              "line": 38,
+              "text": "DragonRider dragonrider = new DragonRider(\"dragonrider-kbase.xml\");"
+            },
+            {
+              "line": 40,
+              "text": "Assert.assertTrue(dragonrider.exist(\"f1\"));"
+            }
+          ]
+        }
+      ],
+      "guide": "# oraclebrew\n\n- Four test classes demonstrate programmatic versus XML configuration using DRL files or a named KIE base.\n- Each creates/loads feature `f1` and checks its existence/evaluation; resource names in lookup strings should be compared with the checked-in files before execution.\n"
+    },
+    {
+      "directory": "dragon-rider-utils-json",
+      "reviewed_claim": "Jackson and core dependencies with test support",
+      "evidence": [
+        {
+          "path": "dragon-rider-utils-json/pom.xml",
+          "sha256": "8c59cd1661679d7cb6a9c1335d813d333b8bf6d3178c33471c4430318e457e91",
+          "matches": [
+            {
+              "line": 36,
+              "text": "<artifactId>dragon-rider-core</artifactId>"
+            },
+            {
+              "line": 42,
+              "text": "<artifactId>jackson-databind</artifactId>"
+            },
+            {
+              "line": 59,
+              "text": "<groupId>junit</groupId>"
+            },
+            {
+              "line": 60,
+              "text": "<artifactId>junit</artifactId>"
+            }
+          ]
+        }
+      ],
+      "guide": "# dragon-rider-utils-json\n\n- Jackson-based parsing/mapping JAR depending on core and `jackson-databind`; test support and JUnit are test dependencies.\n- Parsers reconstruct core objects from JSON while `utils/mapping` implements string-valued storage mapper contracts.\n"
+    },
+    {
+      "directory": "dragon-rider-web/src/main/resources/static/font",
+      "reviewed_claim": "Observed Font Awesome files and alternate font formats",
+      "evidence": [
+        {
+          "path": "dragon-rider-web/src/main/resources/static/font/fontawesome-webfont.eot",
+          "sha256": "a9595e5bf3b6dbbc076902b9abdea356053d69a2fe66506706de9bb39a126b8f",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/font/fontawesome-webfont.svg",
+          "sha256": "61c90f78333473c40f9512789708cdcd8206dd269401103f33d438cd838bb1f0",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/font/fontawesome-webfont.svgz",
+          "sha256": "745fa276049e88eeb3c434163e4daf5f3cd68a2748697011cb3f18e890965f25",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/font/fontawesome-webfont.ttf",
+          "sha256": "14dcb8f02b3b81c2baab230610c349a94282bbd976693759e9b4a8694d486451",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/font/fontawesome-webfont.woff",
+          "sha256": "18e6b5ff511b90edf098e62ac45ed9d6673a3eee10165d0de4164d4d02a3a77f",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/font/fontawesome-webfontd41d.eot",
+          "sha256": "57db40d2c6acf7a443edaccaa51b309d674eb3f7937fbb6c840a3553b8080485",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/font/FontAwesome.otf",
+          "sha256": "844f2d2e55d45ea224d765f3bf33b4cfd416b0c0bd6b267e16f8c7fbf6dde2c1",
+          "filename_basis": true
+        }
+      ],
+      "guide": "# font\n\n- Font Awesome files are bundled in OTF, EOT, SVG/SVGZ, TTF and WOFF formats.\n- `font-awesome-3.2.1.css` references these font filenames; preserve alternate formats and paths for the existing icon stylesheet.\n"
+    },
+    {
+      "directory": "dragon-rider-web/src/main/resources/static/img/db",
+      "reviewed_claim": "Observed db-prefixed adapter/cache illustration names",
+      "evidence": [
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-council-seal.png",
+          "sha256": "cea084c6e92bb5f52b9beddec758bf27e6981f01d15b71fb2187e2128a8deba5",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-dragon-hoard.png",
+          "sha256": "3436008060ac181d2bf662604a276fa2e3b5a938e119aca77c50979e07198a54",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-ember-forge.png",
+          "sha256": "1b82688697528d9a3330558e3d6f895c9a47b83adf8aa33e2a58a8c62f61f894",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-ember-ledger.png",
+          "sha256": "60087cd60b869693745b47f0aca0ea51d5bfad65b4b6e4dcdeee94863320de66",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-eureka.png",
+          "sha256": "60087cd60b869693745b47f0aca0ea51d5bfad65b4b6e4dcdeee94863320de66",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-goblin-vault.png",
+          "sha256": "3c08eddfade44f5584a7f636ff8575ebdb72c2eb5ee18f82ea1da58f8f571b96",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-guild-charter.png",
+          "sha256": "bd6d2c12e52556559aa0946caf83c1a813a401b2c05ec2b5ddd5fcf540234ac7",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-inmemory.png",
+          "sha256": "d979e600d66f96e0e1416eea4bd153bf5694f378687af32bc6979757aa11cf5f",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-jdbc.png",
+          "sha256": "d979e600d66f96e0e1416eea4bd153bf5694f378687af32bc6979757aa11cf5f",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-jhipster.png",
+          "sha256": "5b443b76343d900dc0b2ce2f792fdb45be59f78c6bdea2eeb6dcd66d93480db7",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-knot-weaver.png",
+          "sha256": "faf68108a58b7ad6479801f72b3035c5e82a04c6e97da64457297ad0ea29a175",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-maria.png",
+          "sha256": "94e593b80c28ed5e4dde7cb6f68987f24a325b7de68a0ff70f52283ba14f42ab",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-mongo.png",
+          "sha256": "c3453e72eb41541f4cfee8a239d2face132704a1f4b9565e74c4fc54adacc710",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-oracle.png",
+          "sha256": "254915cb23312735b31c96388071436329ed55cd68ec327fbe6248bdc0774214",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-phoenix-nest.png",
+          "sha256": "278305bd264d8fe5977cb27bb7e3b75fc936cc834ba327ee1676b72f596c54f9",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-phoenix-vault.png",
+          "sha256": "fd9b87cde33bb3876db7564573327f6d5c292b357b04fc88fac1ac6c2ffbb878",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-postgres.png",
+          "sha256": "fc07951d8eaadf605fc339a7400978a3f9d1e142c4f42ceb615e9e7b5ef6f73e",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-raven-roost.png",
+          "sha256": "80ec2db6ac70e156bd98a374671b44e340515130db864445306fd98c9cdbde28",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-sorceress-chronicle.png",
+          "sha256": "4d47880a95f52d09bdf67c1605274176da20e3030e607f5abe11b106f2f9b8cd",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-sqlserver.png",
+          "sha256": "e69be0c7b310366ef30c4b3410d23fd946d24426e0f816db4a90e22481e561d3",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-storm-forge.png",
+          "sha256": "f2dc996754df32a756998d7e1b022cf5a6442a4d148d49aa29fbd2a6f6e6c49c",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-terracotta.png",
+          "sha256": "e891ee8704f4f0eeacb16a7775467a68edf9f3c77da857866994bd7d97be6130",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-titan-hold-griffin-seal.png",
+          "sha256": "7c9cc9824e987b3ede93b7ea63f3e7690b1b973fbe278a06071b2d2985150e99",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-titan-vault.png",
+          "sha256": "1307565df5748ec74159d39d6fbed71aa2a4de26079e9e31fd0936091e588b94",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-willow-ledger.png",
+          "sha256": "112e4763c8ba0a6ac5f3f297ef4b0ff55f1473c98945653ded3a3f0c82371716",
+          "filename_basis": true
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/img/db/db-wyvern-spring.png",
+          "sha256": "78f429f692084402bee8f4e4fb122d4b79a450771ee376b7ca665df6c77afaf7",
+          "filename_basis": true
+        }
+      ],
+      "guide": "# db\n\n- `db-*.png` files are console illustrations for store/cache choices, including JDBC/in-memory and named adapters.\n- These assets are labels for UI rendering; their presence alone does not establish a working backend integration. Match image lookup names before renaming files.\n"
+    },
+    {
+      "directory": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins",
+      "reviewed_claim": "Local minified jqPlot plugin registrations",
+      "evidence": [
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.barRenderer.min.js",
+          "sha256": "f3192a37bdd70a14bb04d4a21e3467efabecaba1b2fc18dc710194686239c830",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(d){d.jqplot.BarRenderer=function(){d.jqplot.LineRenderer.call(this)};d.jqplot.BarRenderer.prototype=new d.jqplot.LineRenderer();d.jqplot.BarRenderer.prototype.constructor=d.jqplot.BarRenderer;d.jqplot.BarRenderer.prototype.init=function(o,q){this.barPadding=8;this.barMargin=10;this.barDirection=\"vertical\";t"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.BezierCurveRenderer.min.js",
+          "sha256": "eecdfd3ff2182e0103a57a3f91ed64768b521d09b0df575ec67aa6a5b7c72d52",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(b){b.jqplot.BezierCurveRenderer=function(){b.jqplot.LineRenderer.call(this)};b.jqplot.BezierCurveRenderer.prototype=new b.jqplot.LineRenderer();b.jqplot.BezierCurveRenderer.prototype.constructor=b.jqplot.BezierCurveRenderer;b.jqplot.BezierCurveRenderer.prototype.setGridData=function(h){var e=this._xaxis.ser"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.blockRenderer.min.js",
+          "sha256": "f63def5369ec48067c12c5fbfeefd1e179e57c94a6c1a6c4d885299315990265",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(a){a.jqplot.BlockRenderer=function(){a.jqplot.LineRenderer.call(this)};a.jqplot.BlockRenderer.prototype=new a.jqplot.LineRenderer();a.jqplot.BlockRenderer.prototype.constructor=a.jqplot.BlockRenderer;a.jqplot.BlockRenderer.prototype.init=function(b){this.css={padding:\"2px\",border:\"1px solid #999\",textAlign:"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.bubbleRenderer.min.js",
+          "sha256": "a317103b81fd996f7fb5a4b686243fc3fcac2b8458d7e07fad11d745efa2da7f",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(f){var d=function(m){return Math.max.apply(Math,m)};var j=function(m){return Math.min.apply(Math,m)};f.jqplot.BubbleRenderer=function(){f.jqplot.LineRenderer.call(this)};f.jqplot.BubbleRenderer.prototype=new f.jqplot.LineRenderer();f.jqplot.BubbleRenderer.prototype.constructor=f.jqplot.BubbleRenderer;f.jqpl"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.canvasAxisLabelRenderer.min.js",
+          "sha256": "154bec95768eaf9404945ce4802e1669827e914d449817334022477fea2f71bd",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(a){a.jqplot.CanvasAxisLabelRenderer=function(b){this.angle=0;this.axis;this.show=true;this.showLabel=true;this.label=\"\";this.fontFamily='\"Trebuchet MS\", Arial, Helvetica, sans-serif';this.fontSize=\"11pt\";this.fontWeight=\"normal\";this.fontStretch=1;this.textColor=\"#666666\";this.enableFontSupport=true;this.pt"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.canvasAxisTickRenderer.min.js",
+          "sha256": "12381545c595ac88ef2be0eda0b3cbba584131ed6b138a306655d1762f17c36e",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(a){a.jqplot.CanvasAxisTickRenderer=function(b){this.mark=\"outside\";this.showMark=true;this.showGridline=true;this.isMinorTick=false;this.angle=0;this.markSize=4;this.show=true;this.showLabel=true;this.labelPosition=\"auto\";this.label=\"\";this.value=null;this._styles={};this.formatter=a.jqplot.DefaultTickForma"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.canvasOverlay.min.js",
+          "sha256": "b098810b8b2024586f0e4343e5be57f3d37860537096d15b54b677f9c021a5b2",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(d){var f=0;d.jqplot.CanvasOverlay=function(q){var o=q||{};this.options={show:d.jqplot.config.enablePlugins,deferDraw:false};this.objects=[];this.objectNames=[];this.canvas=null;this.markerRenderer=new d.jqplot.MarkerRenderer({style:\"line\"});this.markerRenderer.init();this.highlightObjectIndex=null;if(o.obje"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.canvasTextRenderer.min.js",
+          "sha256": "5ca436f58c4fa7bb882f32d8bccd7ca140925381cd9badee43c6fc6926061b41",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(a){a.jqplot.CanvasTextRenderer=function(b){this.fontStyle=\"normal\";this.fontVariant=\"normal\";this.fontWeight=\"normal\";this.fontSize=\"10px\";this.fontFamily=\"sans-serif\";this.fontStretch=1;this.fillStyle=\"#666666\";this.angle=0;this.textAlign=\"start\";this.textBaseline=\"alphabetic\";this.text;this.width;this.hei"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.categoryAxisRenderer.min.js",
+          "sha256": "f82b75416d04b2808af47e4f9447e16833c1aac3e80d2540f10701fd2bf2dd56",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(a){a.jqplot.CategoryAxisRenderer=function(b){a.jqplot.LinearAxisRenderer.call(this);this.sortMergedLabels=false};a.jqplot.CategoryAxisRenderer.prototype=new a.jqplot.LinearAxisRenderer();a.jqplot.CategoryAxisRenderer.prototype.constructor=a.jqplot.CategoryAxisRenderer;a.jqplot.CategoryAxisRenderer.prototype"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.ciParser.min.js",
+          "sha256": "a09bd6fd29f7070857db524aedd9d7f18db2f7ec710d4e9ae1b5d89bda7c5e18",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(a){a.jqplot.ciParser=function(g,l){var m=[],o,n,h,f,e,c;if(typeof(g)==\"string\"){g=a.jqplot.JSON.parse(g,d)}else{if(typeof(g)==\"object\"){for(e in g){for(h=0;h<g[e].length;h++){for(c in g[e][h]){g[e][h][c]=d(c,g[e][h][c])}}}}else{return null}}function d(j,k){var i;if(k!=null){if(k.toString().indexOf(\"Date\")>="
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.cursor.min.js",
+          "sha256": "6ec913fddc357ae1b787c2be3fefe4bea8483445efb76c6a5d1f4af73044d179",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(j){j.jqplot.Cursor=function(q){this.style=\"crosshair\";this.previousCursor=\"auto\";this.show=j.jqplot.config.enablePlugins;this.showTooltip=true;this.followMouse=false;this.tooltipLocation=\"se\";this.tooltipOffset=6;this.showTooltipGridPosition=false;this.showTooltipUnitPosition=true;this.showTooltipDataPositi"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.dateAxisRenderer.min.js",
+          "sha256": "584237fe0df34340e0d7108c5d5ca9dc682afd4d7038029eb904571de5e92105",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(h){h.jqplot.DateAxisRenderer=function(){h.jqplot.LinearAxisRenderer.call(this);this.date=new h.jsDate()};var c=1000;var e=60*c;var f=60*e;var l=24*f;var b=7*l;var j=30.4368499*l;var k=365.242199*l;var g=[31,28,31,30,31,30,31,30,31,30,31,30];var i=[\"%M:%S.%#N\",\"%M:%S.%#N\",\"%M:%S.%#N\",\"%M:%S\",\"%M:%S\",\"%M:%S\","
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.donutRenderer.min.js",
+          "sha256": "a2b2d2131ffbc5553008c304c7aaf56d547745fdfbb445efeb5276c144d84d63",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(e){e.jqplot.DonutRenderer=function(){e.jqplot.LineRenderer.call(this)};e.jqplot.DonutRenderer.prototype=new e.jqplot.LineRenderer();e.jqplot.DonutRenderer.prototype.constructor=e.jqplot.DonutRenderer;e.jqplot.DonutRenderer.prototype.init=function(p,t){this.diameter=null;this.innerDiameter=null;this.thicknes"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.dragable.min.js",
+          "sha256": "f2ac5dcab61732285b6131c9b2ad555be47b9085ba9bc39cbdadc22e4ff2ce90",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(d){d.jqplot.Dragable=function(g){this.markerRenderer=new d.jqplot.MarkerRenderer({shadow:false});this.shapeRenderer=new d.jqplot.ShapeRenderer();this.isDragging=false;this.isOver=false;this._ctx;this._elem;this._point;this._gridData;this.color;this.constrainTo=\"none\";d.extend(true,this,g)};function b(){d.jq"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.enhancedLegendRenderer.min.js",
+          "sha256": "c6af989845aeaf74713418877537aacbba84fba469a798dfad497719711014a2",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(c){c.jqplot.EnhancedLegendRenderer=function(){c.jqplot.TableLegendRenderer.call(this)};c.jqplot.EnhancedLegendRenderer.prototype=new c.jqplot.TableLegendRenderer();c.jqplot.EnhancedLegendRenderer.prototype.constructor=c.jqplot.EnhancedLegendRenderer;c.jqplot.EnhancedLegendRenderer.prototype.init=function(d)"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.funnelRenderer.min.js",
+          "sha256": "036ff96e1a3abc635f5715a5dcece8aa3d4de9ad95ef2eabd38ffd3d294da26f",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(e){e.jqplot.FunnelRenderer=function(){e.jqplot.LineRenderer.call(this)};e.jqplot.FunnelRenderer.prototype=new e.jqplot.LineRenderer();e.jqplot.FunnelRenderer.prototype.constructor=e.jqplot.FunnelRenderer;e.jqplot.FunnelRenderer.prototype.init=function(p,t){this.padding={top:20,right:20,bottom:20,left:20};th"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.highlighter.min.js",
+          "sha256": "33adc67996de567a8cf537a83db8bad21f2c9fb0da6b4519502fbeb44714535c",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(d){d.jqplot.eventListenerHooks.push([\"jqplotMouseMove\",f]);d.jqplot.Highlighter=function(h){this.show=d.jqplot.config.enablePlugins;this.markerRenderer=new d.jqplot.MarkerRenderer({shadow:false});this.showMarker=true;this.lineWidthAdjust=2.5;this.sizeAdjust=5;this.showTooltip=true;this.tooltipLocation=\"nw\";"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.json2.min.js",
+          "sha256": "f435e757730e055e4dbd02a3fb555b927739f0e36961f555e1d432c9d1ce34d9",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function($){$.jqplot.JSON=window.JSON;if(!window.JSON){$.jqplot.JSON={}}function f(n){return n<10?\"0\"+n:n}if(typeof Date.prototype.toJSON!==\"function\"){Date.prototype.toJSON=function(key){return isFinite(this.valueOf())?this.getUTCFullYear()+\"-\"+f(this.getUTCMonth()+1)+\"-\"+f(this.getUTCDate())+\"T\"+f(this.getUTCHours"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.logAxisRenderer.min.js",
+          "sha256": "a91276500fc57b4904cf3bca937b24857d59eb3019cee42128132d67e2c40412",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(a){a.jqplot.LogAxisRenderer=function(){a.jqplot.LinearAxisRenderer.call(this);this.axisDefaults={base:10,tickDistribution:\"power\"}};a.jqplot.LogAxisRenderer.prototype=new a.jqplot.LinearAxisRenderer();a.jqplot.LogAxisRenderer.prototype.constructor=a.jqplot.LogAxisRenderer;a.jqplot.LogAxisRenderer.prototype."
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.mekkoAxisRenderer.min.js",
+          "sha256": "ec571700483b79ae079098d6b1c3f871dd7d63811eca876dc91393705155839a",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(a){a.jqplot.MekkoAxisRenderer=function(){};a.jqplot.MekkoAxisRenderer.prototype.init=function(c){this.tickMode;this.barLabelRenderer=a.jqplot.AxisLabelRenderer;this.barLabels=this.barLabels||[];this.barLabelOptions={};this.tickOptions=a.extend(true,{showGridline:false},this.tickOptions);this._barLabels=[];a"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.mekkoRenderer.min.js",
+          "sha256": "897bff5518f1e040997636634a58cf2127e8f39f9eb249bab7a6ef9004e87dcd",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(b){b.jqplot.MekkoRenderer=function(){this.shapeRenderer=new b.jqplot.ShapeRenderer();this.borderColor=null;this.showBorders=true};b.jqplot.MekkoRenderer.prototype.init=function(c,e){this.fill=false;this.fillRect=true;this.strokeRect=true;this.shadow=false;this._xwidth=0;this._xstart=0;b.extend(true,this.ren"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.meterGaugeRenderer.min.js",
+          "sha256": "f2481fef369528f60c9da902254b5c6504092e6b59c321485eb556ff6588b3a2",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(c){c.jqplot.MeterGaugeRenderer=function(){c.jqplot.LineRenderer.call(this)};c.jqplot.MeterGaugeRenderer.prototype=new c.jqplot.LineRenderer();c.jqplot.MeterGaugeRenderer.prototype.constructor=c.jqplot.MeterGaugeRenderer;c.jqplot.MeterGaugeRenderer.prototype.init=function(e){this.diameter=null;this.padding=n"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.mobile.min.js",
+          "sha256": "bf6f223548fcba3493a36bc58bbd520da69c3406b71b8339a94b64b3bad3a618",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(b){function a(e,d,c){this.bindCustomEvents=function(){this.eventCanvas._elem.bind(\"vclick\",{plot:this},this.onClick);this.eventCanvas._elem.bind(\"dblclick\",{plot:this},this.onDblClick);this.eventCanvas._elem.bind(\"taphold\",{plot:this},this.onDblClick);this.eventCanvas._elem.bind(\"vmousedown\",{plot:this},thi"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.ohlcRenderer.min.js",
+          "sha256": "2d09d9557d489d7b991933e95d8aece3426a4aa40801b7f83315b930b3876b55",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(a){a.jqplot.OHLCRenderer=function(){a.jqplot.LineRenderer.call(this);this.candleStick=false;this.tickLength=\"auto\";this.bodyWidth=\"auto\";this.openColor=null;this.closeColor=null;this.wickColor=null;this.fillUpBody=false;this.fillDownBody=true;this.upBodyColor=null;this.downBodyColor=null;this.hlc=false;this"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.pieRenderer.min.js",
+          "sha256": "3952456fe903e4e66807d51f49821c2a660014c9ef910668270d7933f3a1c709",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(e){e.jqplot.PieRenderer=function(){e.jqplot.LineRenderer.call(this)};e.jqplot.PieRenderer.prototype=new e.jqplot.LineRenderer();e.jqplot.PieRenderer.prototype.constructor=e.jqplot.PieRenderer;e.jqplot.PieRenderer.prototype.init=function(q,u){this.diameter=null;this.padding=20;this.sliceMargin=0;this.fill=tr"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.pointLabels.min.js",
+          "sha256": "e51ca60c14e8059e72a4e5658617cf07d5a18d4cf49255e30c1454a329e42be1",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(c){c.jqplot.PointLabels=function(e){this.show=c.jqplot.config.enablePlugins;this.location=\"n\";this.labelsFromSeries=false;this.seriesLabelIndex=null;this.labels=[];this._labels=[];this.stackedValue=false;this.ypadding=6;this.xpadding=6;this.escapeHTML=true;this.edgeTolerance=-5;this.formatter=c.jqplot.Defau"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.pyramidAxisRenderer.min.js",
+          "sha256": "449a91e308d78a42f5beafab7aba8dec17bbaaf46fe2135d805c138ccd105308",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(e){e.jqplot.PyramidAxisRenderer=function(){e.jqplot.LinearAxisRenderer.call(this)};e.jqplot.PyramidAxisRenderer.prototype=new e.jqplot.LinearAxisRenderer();e.jqplot.PyramidAxisRenderer.prototype.constructor=e.jqplot.PyramidAxisRenderer;e.jqplot.PyramidAxisRenderer.prototype.init=function(f){this.position=nu"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.pyramidGridRenderer.min.js",
+          "sha256": "d6b5e25a70114ac786a3eeb31de77f83211408dbae362c03dd64db15461fa0d3",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(a){a.jqplot.PyramidGridRenderer=function(){a.jqplot.CanvasGridRenderer.call(this)};a.jqplot.PyramidGridRenderer.prototype=new a.jqplot.CanvasGridRenderer();a.jqplot.PyramidGridRenderer.prototype.constructor=a.jqplot.PyramidGridRenderer;a.jqplot.CanvasGridRenderer.prototype.init=function(c){this._ctx;this.pl"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.pyramidRenderer.min.js",
+          "sha256": "df5d81fd44acf3ca4f1a51e764e54de228465763784d3b3090b808d6588e46c0",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(c){if(c.jqplot.PyramidAxisRenderer===undefined){c.ajax({url:c.jqplot.pluginLocation+\"jqplot.pyramidAxisRenderer.js\",dataType:\"script\",async:false})}if(c.jqplot.PyramidGridRenderer===undefined){c.ajax({url:c.jqplot.pluginLocation+\"jqplot.pyramidGridRenderer.js\",dataType:\"script\",async:false})}c.jqplot.Pyrami"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/static/js/jqplot/plugins/jqplot.trendline.min.js",
+          "sha256": "7814f04196653c313e6cec1f8185f5376675e91bef398107e9d9b0d82bc693ed",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* jqPlot 1.0.8r1250 | (c) 2009-2013 Chris Leonello | jplot.com"
+            },
+            {
+              "line": 3,
+              "text": "*/(function(f){f.jqplot.Trendline=function(){this.show=f.jqplot.config.enablePlugins;this.color=\"#666666\";this.renderer=new f.jqplot.LineRenderer();this.rendererOptions={marker:{show:false}};this.label=\"\";this.type=\"linear\";this.shadow=true;this.markerRenderer={show:false};this.lineWidth=1.5;this.shadowAngle=45;this.sh"
+            }
+          ]
+        }
+      ],
+      "guide": "# plugins\n\n- Bundled jqPlot extensions include bar/pie/donut renderers, date/category/log axes, canvas labels, cursor/highlighter and point-label helpers.\n- These minified vendor files register symbols on `$.jqplot`; view scripts select the required plugins. Preserve dependency ordering and avoid duplicating application chart logic here.\n"
+    },
+    {
+      "directory": "dragon-rider-web/src/main/resources/views",
+      "reviewed_claim": "Thymeleaf fragments, table and chart dependencies",
+      "evidence": [
+        {
+          "path": "dragon-rider-web/src/main/resources/views/view-audit.html",
+          "sha256": "2978de0fd5a8221fa4ee77d12c472725bfba90702f89e2c4a3e905cacbeb116f",
+          "matches": [
+            {
+              "line": 12,
+              "text": "<!-- DataTables -->"
+            },
+            {
+              "line": 13,
+              "text": "<script type=\"text/javascript\" src=\"\" th:src=\"@{static/js/jquery.dataTables.min.js}\"></script>"
+            },
+            {
+              "line": 14,
+              "text": "<link rel=\"stylesheet\" type=\"text/css\" media=\"all\" href=\"\" th:href=\"@{static/css/jquery.dataTables.min.css}\" />"
+            },
+            {
+              "line": 76,
+              "text": "$('#auditTable').DataTable();"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/views/view-features.html",
+          "sha256": "5aba1311bc965ef7e29eb495d42eb2cff3934f2ab58165d52d2708fd11f0c04d",
+          "matches": [
+            {
+              "line": 5,
+              "text": "<!-- DataTables -->"
+            },
+            {
+              "line": 6,
+              "text": "<script type=\"text/javascript\" src=\"\" th:src=\"@{static/js/jquery.dataTables.min.js}\"></script>"
+            },
+            {
+              "line": 7,
+              "text": "<link rel=\"stylesheet\" type=\"text/css\" media=\"all\" href=\"\" th:href=\"@{static/css/jquery.dataTables.min.css}\" />"
+            },
+            {
+              "line": 34,
+              "text": "$('#featureTable').DataTable();"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/views/view-featureUsage.html",
+          "sha256": "18d69867859e7bf168feb5ce8e2875261c597980be4f901a397723afc045c99b",
+          "matches": [
+            {
+              "line": 5,
+              "text": "<link rel=\"stylesheet\" type=\"text/css\" media=\"all\" href=\"\" th:href=\"@{static/js/jqplot/jquery.jqplot.min.css}\" />"
+            },
+            {
+              "line": 7,
+              "text": "<script type=\"text/javascript\" src=\"\" th:src=\"@{static/js/jqplot/jquery.jqplot.min.js}\"></script>"
+            },
+            {
+              "line": 8,
+              "text": "<script type=\"text/javascript\" src=\"\" th:src=\"@{static/js/jqplot/plugins/jqplot.barRenderer.min.js}\"></script>"
+            },
+            {
+              "line": 9,
+              "text": "<script type=\"text/javascript\" src=\"\" th:src=\"@{static/js/jqplot/plugins/jqplot.pieRenderer.min.js}\"></script>"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/views/view-header.html",
+          "sha256": "3f710910ca657b8e6cc6e4c7aec668a584b2f973ef04cbcbe19185a76f8f0f8d",
+          "matches": [
+            {
+              "line": 4,
+              "text": "<head th:fragment=\"head\">"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/views/view-messages.html",
+          "sha256": "dd5b24c10ab2bee5d8bdf201171c19d4a18286bef526509bc3a300d23c4c5242",
+          "matches": [
+            {
+              "line": 5,
+              "text": "<div th:fragment=\"messagebar\">"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/views/view-modal-features.html",
+          "sha256": "2f5c24fa113c4b8d4d6b97dc5d04b0904e3131c618b74797146067a3b08e6f07",
+          "matches": [
+            {
+              "line": 8,
+              "text": "<div th:fragment=\"modal-import\">"
+            },
+            {
+              "line": 39,
+              "text": "<div th:fragment=\"modal-edit\">"
+            },
+            {
+              "line": 242,
+              "text": "<div th:fragment=\"modal-create\">"
+            },
+            {
+              "line": 309,
+              "text": "<div th:fragment=\"modal-deleteFeature\">"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/views/view-modal-home.html",
+          "sha256": "abc9f94473a14c1e61f2705ae5d7a97db06878805a3f46cb4fd05464d9c25cc3",
+          "matches": [
+            {
+              "line": 6,
+              "text": "<div th:fragment=\"modal-createSchema\">"
+            },
+            {
+              "line": 33,
+              "text": "<div th:fragment=\"modal-clearCache\">"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/views/view-modal-properties.html",
+          "sha256": "f9c2668c588d74eaf5cf943201386eda57efe0a2d602073394e26a3d3b626939",
+          "matches": [
+            {
+              "line": 8,
+              "text": "<div th:fragment=\"modal-createProperty\">"
+            },
+            {
+              "line": 124,
+              "text": "<div th:fragment=\"modal-deleteProperty\">"
+            },
+            {
+              "line": 176,
+              "text": "<div th:fragment=\"modal-updateProperty\">"
+            },
+            {
+              "line": 394,
+              "text": "<div th:fragment=\"modal-rename\">"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/views/view-navbar.html",
+          "sha256": "0474bab114b7e4b3c30318796db706d744712de01210edeabf984dca7f424b7f",
+          "matches": [
+            {
+              "line": 5,
+              "text": "<div th:fragment=\"navbar\">"
+            },
+            {
+              "line": 60,
+              "text": "<div th:fragment=\"subnavbar\">"
+            },
+            {
+              "line": 111,
+              "text": "<div th:fragment=\"subnavbarfeatures\">"
+            },
+            {
+              "line": 165,
+              "text": "<div th:fragment=\"subnavbarproperties\">"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/views/view-properties.html",
+          "sha256": "310b412935ec7ccc8f8dc6c3afeecbc9e327cc1884c470f3af01dd6898861b92",
+          "matches": [
+            {
+              "line": 4,
+              "text": "<!-- DataTables -->"
+            },
+            {
+              "line": 5,
+              "text": "<script type=\"text/javascript\" src=\"\" th:src=\"@{static/js/jquery.dataTables.min.js}\"></script>"
+            },
+            {
+              "line": 6,
+              "text": "<link rel=\"stylesheet\" type=\"text/css\" media=\"all\" href=\"\" th:href=\"@{static/css/jquery.dataTables.min.css}\" />"
+            },
+            {
+              "line": 33,
+              "text": "$('#propertyTable').DataTable();"
+            }
+          ]
+        },
+        {
+          "path": "dragon-rider-web/src/main/resources/views/view-timeSeries.html",
+          "sha256": "cdfe170aab2af5fbb57bb1cba43771c5c1262dc51db6d497289fcb1f2d7f0346",
+          "matches": [
+            {
+              "line": 5,
+              "text": "<script type=\"text/javascript\" src=\"\" th:src=\"@{static/js/jqplot/jquery.jqplot.min.js}\"></script>"
+            },
+            {
+              "line": 6,
+              "text": "<script type=\"text/javascript\" src=\"\" th:src=\"@{static/js/jqplot/plugins/jqplot.barRenderer.min.js}\"></script>"
+            },
+            {
+              "line": 7,
+              "text": "<script type=\"text/javascript\" src=\"\" th:src=\"@{static/js/jqplot/plugins/jqplot.cursor.min.js}\"></script>"
+            },
+            {
+              "line": 8,
+              "text": "<script type=\"text/javascript\" src=\"\" th:src=\"@{static/js/jqplot/plugins/jqplot.pieRenderer.min.js}\"></script>"
+            }
+          ]
+        }
+      ],
+      "guide": "# views\n\n- Thymeleaf `view-*.html` pages cover features, properties, home/settings/info, audit, usage and time series; header/navbar/messages and modal files define shared fragments.\n- Feature/property forms and modals depend on controller operation names and model variables; chart views include jqPlot scripts and the table views include DataTables.\n- Some templates reference external scripts as well as bundled assets. Resource presence does not establish offline browser operation or successful rendering.\n"
+    },
+    {
+      "directory": "dragon-rider-webapi",
+      "reviewed_claim": "JAX-RS contract, optional API and Swagger dependencies",
+      "evidence": [
+        {
+          "path": "dragon-rider-webapi/pom.xml",
+          "sha256": "e7f97c8941073ec2ec766120bdf915128f4fe81fbca3d46a53bd915d52d337e8",
+          "matches": [
+            {
+              "line": 41,
+              "text": "<artifactId>jsr311-api</artifactId>"
+            },
+            {
+              "line": 44,
+              "text": "<optional>true</optional>"
+            },
+            {
+              "line": 48,
+              "text": "<groupId>io.swagger</groupId>"
+            },
+            {
+              "line": 49,
+              "text": "<artifactId>swagger-annotations</artifactId>"
+            }
+          ]
+        }
+      ],
+      "guide": "# dragon-rider-webapi\n\n- JAX-RS resource and DTO JAR depending on core and JSON utilities, with optional JSR311 API plus Swagger annotations/configuration.\n- Resources define the HTTP contract; Jersey 2 hosting, authentication filters and HTTP-backed stores are in `dragon-rider-webapi-gryphon-codex`. This directory has no test/resource subtree.\n"
+    }
+  ]
+}

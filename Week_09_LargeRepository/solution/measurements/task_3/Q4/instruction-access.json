@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q4",
+  "thread_id": "01a23f50-b03e-7fd1-99c9-c6fb54f556fd",
+  "turn_id": "01a23f55-588a-7bf3-be88-47b22dd7c125",
+  "working_directory": "/home/myroslav/projects/SEwAI/Labs/Week_09_LargeRepository/data/dragon-rider",
+  "automatic_loading_observed_this_turn": [],
+  "previously_observed_automatic_context_in_same_thread": [
+    {
+      "source_line": 8,
+      "timestamp": "2026-12-04T04:29:44.073Z",
+      "turn_id": "01a23f50-b09a-7a90-96bb-968ebc27ea50",
+      "role": "user",
+      "context_sha256": "ea9d18e61ff89bab550f054aa9099c755c6e20077e705d8ca2bcf798f8679b4c",
+      "guides": [
+        {
+          "path": "data/dragon-rider/AGENTS.md",
+          "sha256": "fc743872f2145e3578d6ee80675af3cfb06f4d0a97598e3deb438918d73706d3"
+        }
+      ],
+      "heading_paths": [
+        "/home/myroslav/projects/SEwAI/Labs/Week_09_LargeRepository/data/dragon-rider"
+      ],
+      "observation": "Runtime-supplied instruction context is visible in the rollout, distinct from an agent-issued file-read command."
+    }
+  ],
+  "explicit_file_reads": [
+    {
+      "source_line": 192,
+      "output_source_line": 197,
+      "call_id": "call_5039e1e0207d44ed8d30b1c8834ba1db",
+      "commands": [
+        "cat dragon-rider-core/src/main/resources/AGENTS.md; nl -ba dragon-rider-core/src/main/resources/schema-ddl.sql | sed -n '1,90p'"
+      ],
+      "observed_complete_guides": [
+        {
+          "path": "data/dragon-rider/dragon-rider-core/src/main/resources/AGENTS.md",
+          "sha256": "3233d674155075765c99c8b16174d0d18d8bc3c772e068fac94d1210d418e88b"
+        }
+      ],
+      "output_sha256": "6b83dd99d88df9e79a381a80670c4af11e902cb794107f97fcaa92a70402c44c",
+      "classification": "explicit_file_read_command",
+      "limitation": null
+    }
+  ],
+  "tool_operations_mentioning_instructions": [
+    {
+      "source_line": 186,
+      "call_id": "call_4fe898ab4cc44feb9167165eb1ca71d3",
+      "commands": [
+        "rg -n 'autoCreate|createSchema|sqlCreateTable|class AuditLedger|class CustodyLedger|setDataSource' dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store -g '*.java'",
+        "rg -n 'createSchema|autoCreate|CREATE TABLE|AUTO_INCREMENT|ENGINE=' dragon-rider-store-willow-ledger dragon-rider-core/src/main/resources -g '!AGENTS.md'"
+      ],
+      "full_guide_text_matches": [],
+      "note": "A filename-discovery command or exclusion pattern mentioning AGENTS.md is not by itself evidence of a content read."
+    },
+    {
+      "source_line": 192,
+      "call_id": "call_5039e1e0207d44ed8d30b1c8834ba1db",
+      "commands": [
+        "nl -ba dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java | sed -n '500,548p;760,795p'; nl -ba dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java | sed -n '150,262p'",
+        "nl -ba dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AuditLedger.java | sed -n '60,110p'; nl -ba dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/CustodyLedger.java | sed -n '200,225p'; nl -ba dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java | sed -n '400,447p'",
+        "cat dragon-rider-core/src/main/resources/AGENTS.md; nl -ba dragon-rider-core/src/main/resources/schema-ddl.sql | sed -n '1,90p'"
+      ],
+      "full_guide_text_matches": [
+        "data/dragon-rider/dragon-rider-core/src/main/resources/AGENTS.md"
+      ],
+      "note": "A filename-discovery command or exclusion pattern mentioning AGENTS.md is not by itself evidence of a content read."
+    }
+  ],
+  "executed_tool_inputs": [
+    {
+      "source_line": 186,
+      "name": "exec",
+      "call_id": "call_4fe898ab4cc44feb9167165eb1ca71d3",
+      "code": "const r=await Promise.allSettled([\ntools.exec_command({cmd:\"rg -n 'autoCreate|createSchema|sqlCreateTable|class AuditLedger|class CustodyLedger|setDataSource' dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store -g '*.java'\",\"max_output_tokens\":6000}),\ntools.exec_command({cmd:\"rg -n 'createSchema|autoCreate|CREATE TABLE|AUTO_INCREMENT|ENGINE=' dragon-rider-store-willow-ledger dragon-rider-core/src/main/resources -g '!AGENTS.md'\",\"max_output_tokens\":5000})\n]); r.forEach(text);\n"
+    },
+    {
+      "source_line": 192,
+      "name": "exec",
+      "call_id": "call_5039e1e0207d44ed8d30b1c8834ba1db",
+      "code": "const r=await Promise.allSettled([\ntools.exec_command({cmd:\"nl -ba dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java | sed -n '500,548p;760,795p'; nl -ba dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java | sed -n '150,262p'\",\"max_output_tokens\":4000}),\ntools.exec_command({cmd:\"nl -ba dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AuditLedger.java | sed -n '60,110p'; nl -ba dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/CustodyLedger.java | sed -n '200,225p'; nl -ba dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java | sed -n '400,447p'\",\"max_output_tokens\":3000}),\ntools.exec_command({cmd:\"cat dragon-rider-core/src/main/resources/AGENTS.md; nl -ba dragon-rider-core/src/main/resources/schema-ddl.sql | sed -n '1,90p'\",\"max_output_tokens\":2500})\n]); r.forEach(text);\n"
+    },
+    {
+      "source_line": 201,
+      "name": "exec",
+      "call_id": "call_c2954e65af8d49ae9b5844e0a446c9e3",
+      "code": "const r=await Promise.allSettled([\ntools.exec_command({cmd:\"nl -ba dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java | sed -n '418,455p;545,568p;670,770p'; rg -n 'createSchema|autoCreate' dragon-rider-core/src/main/java/org/dragonrider/audit/proxy/*.java dragon-rider-store-willow-ledger/src/test/java/org/dragonrider/test/store/WillowLedgerStoresCreateSchema.java\",\"max_output_tokens\":4000}),\ntools.exec_command({cmd:\"nl -ba dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java | sed -n '865,905p'; rg -n 'setAutocreate|autocreate' dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java\",\"max_output_tokens\":2000})\n]); r.forEach(text);\n"
+    }
+  ],
+  "summary": {
+    "automatic_contexts_this_turn": 0,
+    "previous_automatic_contexts": 1,
+    "explicit_read_operations": 1,
+    "complete_guides_observed_in_tool_outputs": [
+      "data/dragon-rider/dragon-rider-core/src/main/resources/AGENTS.md"
+    ]
+  },
+  "provenance": {
+    "owned_rollout_path": "/home/myroslav/.codex/sessions/2026/12/04/rollout-2026-12-04T05-29-42-01a23f50-b03e-7fd1-99c9-c6fb54f556fd.jsonl",
+    "source_line_numbers_preserved": true,
+    "matching": "Exact complete generated-guide text in runtime contexts/tool outputs, plus observed explicit shell read commands. Guide paths and SHA-256 hashes are tied to the pre-answer manifest."
+  },
+  "limitations": [
+    "An observed automatic context is not evidence that every descendant guide was automatically loaded.",
+    "Previously observed automatic context is reported as prior context, not a new loading event.",
+    "The audit records accessible instructions and actual reads; it does not infer the model's internal reliance or evaluate answer quality."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+  "files": [
+    {
+      "question_id": "Q1",
+      "audit_file": "solution/measurements/task_4/Q1/search-evidence.json",
+      "audit_sha256": "1e35568b7a39e83b6186093e078aaac0181de6111b33e70cfd2e4a3d302a39a4",
+      "tool_evidence_file": "solution/measurements/task_4/Q1/tool-execution-evidence.jsonl",
+      "tool_evidence_sha256": "0a5cf8b2022d8fafca64073d2309e5bc76dd081697dc716159258bef69a2b570",
+      "targeted_search_executions": 6,
+      "search_shell_commands": 9
+    },
+    {
+      "question_id": "Q2",
+      "audit_file": "solution/measurements/task_4/Q2/search-evidence.json",
+      "audit_sha256": "0ef30fc1dca6824ad9dfc60aebe8775e59e29c11bb321ec4fc50b23c73dddf2e",
+      "tool_evidence_file": "solution/measurements/task_4/Q2/tool-execution-evidence.jsonl",
+      "tool_evidence_sha256": "ca948e46c1d27cf6138568f972b9d4c8d1eb629a7b49b9033ea23a95e598d993",
+      "targeted_search_executions": 8,
+      "search_shell_commands": 12
+    },
+    {
+      "question_id": "Q3",
+      "audit_file": "solution/measurements/task_4/Q3/search-evidence.json",
+      "audit_sha256": "2e8afc060f265e2e0e5d05b8aa3973f68ef80be51af5c568206328ec098e8987",
+      "tool_evidence_file": "solution/measurements/task_4/Q3/tool-execution-evidence.jsonl",
+      "tool_evidence_sha256": "7f8686c522f4768e8c100813165314be902dd3ff48214b47e4e3b4727b8e7cfe",
+      "targeted_search_executions": 8,
+      "search_shell_commands": 11
+    },
+    {
+      "question_id": "Q4",
+      "audit_file": "solution/measurements/task_4/Q4/search-evidence.json",
+      "audit_sha256": "95dc5d297484d46a44a3a267ada83cb3c72f82b1f6c6bff3e54857f496c8035b",
+      "tool_evidence_file": "solution/measurements/task_4/Q4/tool-execution-evidence.jsonl",
+      "tool_evidence_sha256": "0df5fdd22be9641618f5ff115f695ceb1c43e05d31f4fc001cdd0fda78dcc810",
+      "targeted_search_executions": 4,
+      "search_shell_commands": 5
+    }
+  ],
+  "summary": {
+    "targeted_search_shell_executions": 26,
+    "all_search_shell_commands": 37,
+    "known_shell_error_statuses": 2,
+    "known_no_match_statuses": 1,
+    "missing_exit_metadata": 3
+  },
+  "notes": "Counts refer to enclosing shell invocations; an invocation may contain multiple grep/rg segments. Whole-file ^ guide reads and filename discovery are not counted as targeted content searches."
+}

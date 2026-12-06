@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "stage": "task_4_complete",
+  "status": "passed",
+  "verified_at_utc": "2026-12-04T04:59:25.263Z",
+  "thread_id": "01a23f66-32d8-72b2-8d2b-a8bd55d1674c",
+  "settings": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "provider": "openai",
+    "working_directory": "/home/myroslav/projects/SEwAI/Labs/Week_09_LargeRepository/data/dragon-rider",
+    "answering_sandbox": "read-only",
+    "search_strategy": "Targeted grep/ripgrep with focused query patterns, filename filters and module/file scopes; relevant source excerpts allowed."
+  },
+  "question_measurements": [
+    {
+      "question_id": "Q1",
+      "turn_id": "01a23f66-33b8-7a23-8527-573df0a0a1ad",
+      "usage": {
+        "input_tokens": 151609,
+        "cached_input_tokens": 125568,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2220,
+        "reasoning_output_tokens": 412,
+        "total_tokens": 153829
+      },
+      "response_latency_seconds": 57.113239424,
+      "turn_duration_ms": 56820,
+      "targeted_search_executions": 6,
+      "search_shell_commands": 9,
+      "source_reference_count": 1,
+      "answer_sha256": "3f963993d8b9703134b19b0fd1a11ca63c3f6913ae8f8505ff4b0544f3ecc760"
+    },
+    {
+      "question_id": "Q2",
+      "turn_id": "01a23f67-dfdb-7930-a535-78732943cf85",
+      "usage": {
+        "input_tokens": 301457,
+        "cached_input_tokens": 285312,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2684,
+        "reasoning_output_tokens": 365,
+        "total_tokens": 304141
+      },
+      "response_latency_seconds": 68.118101034,
+      "turn_duration_ms": 68079,
+      "targeted_search_executions": 8,
+      "search_shell_commands": 12,
+      "source_reference_count": 5,
+      "answer_sha256": "f2de01b5c0f1d1e62fdb8522a87df32cfb9110d96d28c565a34ff3d29c8ff303"
+    },
+    {
+      "question_id": "Q3",
+      "turn_id": "01a23f69-2335-7d12-a13e-d526b545bafa",
+      "usage": {
+        "input_tokens": 389637,
+        "cached_input_tokens": 368384,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2629,
+        "reasoning_output_tokens": 518,
+        "total_tokens": 392266
+      },
+      "response_latency_seconds": 64.232140831,
+      "turn_duration_ms": 64209,
+      "targeted_search_executions": 8,
+      "search_shell_commands": 11,
+      "source_reference_count": 16,
+      "answer_sha256": "2b1477185f5eec833188c7d1ca8ad0e3f25b3662400cd04c27e9fe7fdd78ef28"
+    },
+    {
+      "question_id": "Q4",
+      "turn_id": "01a23f6b-16be-72a2-869e-3ea3141b4835",
+      "usage": {
+        "input_tokens": 241868,
+        "cached_input_tokens": 232192,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1512,
+        "reasoning_output_tokens": 271,
+        "total_tokens": 243380
+      },
+      "response_latency_seconds": 38.378173971,
+      "turn_duration_ms": 38343,
+      "targeted_search_executions": 4,
+      "search_shell_commands": 5,
+      "source_reference_count": 4,
+      "answer_sha256": "e963941b10b51c54897779765b1070c19c3809a85b4b063ca6ab49b94b1075ce"
+    }
+  ],
+  "aggregate_question_usage": {
+    "input_tokens": 1084571,
+    "cached_input_tokens": 1011456,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9045,
+    "reasoning_output_tokens": 1566,
+    "total_tokens": 1093616
+  },
+  "sum_response_latencies_seconds": 227.84165526,
+  "sum_available_turn_durations_ms": 227451,
+  "targeted_search_shell_executions": 26,
+  "all_search_shell_commands": 37,
+  "generation_or_prior_experiment_costs_included": false,
+  "verification_checks": 16,
+  "preservation": {
+    "prior_setup_subtrees_unchanged": [
+      "task_1",
+      "task_2",
+      "task_3"
+    ],
+    "protected_preexisting_solution_files": 141,
+    "original_repository_files_unchanged": 955,
+    "AGENTS_md_files_unchanged": 552,
+    "repository_directories_unchanged": 552
+  },
+  "authorized_collector_change": "Only the Task 4 search-instruction string was strengthened, as documented by collector-source-comparison.json; polite prefix, questions and measurement logic unchanged.",
+  "answer_quality_evaluated": false,
+  "reference_screenshots_inspected": false,
+  "task_5_started": false,
+  "results_path": "solution/results.json",
+  "verification_path": "solution/measurements/task_4/verification.json",
+  "search_evidence_manifest": "solution/measurements/task_4/search-evidence-manifest.json",
+  "limitations": [
+    "Response latency includes model work, tools, network and waiting; provider-only inference duration is unavailable.",
+    "Search commands, including errors and missing exit metadata, are preserved as observed. Pattern targeting is not answer-quality evaluation.",
+    "Source references are preserved from the measured answers without grading citation correctness."
+  ]
+}

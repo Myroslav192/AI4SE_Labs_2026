@@ -1,0 +1,184 @@
+Week 09 measurement protocol
+===========================
+
+Scope
+-----
+This submission currently contains preparation and one calibration only. No
+experimental question has been answered. The supplied assignments, questions,
+repository source and reference answers must remain unchanged during preparation.
+Reference screenshots are reserved for the student's manual Task 5 evaluation.
+
+Control mechanism and authentication
+------------------------------------
+Node.js runs the installed `codex app-server --listen stdio://` and sends its
+newline-delimited JSON-RPC requests. It does not call OpenAI endpoints directly,
+observe IDE turns, read authentication files, or require a lecturer's API key.
+The installed Codex process uses its existing authenticated environment. No npm
+packages, Python, project dependencies, or global configuration changes are needed.
+The collector owns and stops only the app-server process it starts.
+
+Use the same runtime permissions as the successful preflight/calibration. The
+restricted shell sandbox blocked Codex runtime storage with a read-only filesystem
+error; running this local client through the approved execution environment permits
+normal Codex runtime persistence. This is not a request to change global settings
+or bypass the answering agent's read-only sandbox.
+
+Fixed answering configuration
+----------------------------
+Model: gpt-6.1-sol. Reasoning effort: high. Provider: openai.
+The collector checks the installed model catalog and the applied thread settings,
+then checks each actual turn_context record after completion. It does not silently
+substitute another model. Answering threads use the read-only sandbox and never
+approve an interactive escalation. Unhandled requests are recorded as failures.
+Generated instructions are created later in a separate generation session with
+workspace-write permissions. That command has not been run during preparation.
+
+Latency definition
+------------------
+response_latency_seconds is this experiment's operational timing measure and a
+proxy for the assignment's requested inference time. The external Node collector
+uses process.hrtime.bigint(): start immediately before writing the serialized
+turn/start request to the app-server's stdin; stop at receipt of turn/completed
+for the completed answer. Nanoseconds are converted to seconds. Both raw clock
+values and UTC timestamps are preserved. The interval includes model work, tool
+execution, network latency, queuing and waiting. It does not measure pure model
+inference. It excludes app-server startup, thread creation/resumption, model-list
+inspection, post-completion log flushing, reconciliation and archive/cleanup.
+
+provider_model_inference_seconds stays null. Its explicit unavailability reason
+states that the inspected Codex interface and telemetry do not provide documented
+provider/model-only inference durations. Do not derive it by subtracting tool time.
+Turn.durationMs is stored separately as timing.turn_duration_ms only if actually
+returned. Otherwise it remains null with a reason; never substitute client latency.
+If the turn fails, any observed elapsed duration is retained, but the result is
+incomplete and must not be presented as a successful response measurement.
+
+Token attribution and reconciliation
+------------------------------------
+Each measured question is exactly one user turn, potentially containing multiple
+model responses and tool calls. After completion, read only that owned thread's
+rollout, selecting token_usage_record records matching both thread_id and turn_id.
+Deduplicate by (thread_id, turn_id, response_id), sum each reported usage field,
+and compare every field with the last turn_token_usage snapshot for that turn.
+Conflicting duplicates, missing usage, mismatches and unavailable final totals
+produce an incomplete result. Do not add a token_count event to the equivalent
+token_usage_record, sum cumulative snapshots, estimate from answer length, or
+divide any combined total among questions.
+
+input_tokens includes cached_input_tokens. Cached input is a subset, never an
+extra quantity to add. Preserve cache_write_input_tokens separately as reported.
+output_tokens includes reasoning where reported; preserve reasoning_output_tokens
+separately without adding it again. Keep provider-reported total_tokens.
+
+thread_counter_before and thread_counter_after are cumulative thread usage, kept
+separate from question_total. A fresh thread's before-counter is null if no actual
+counter was reported. Compare the final stream cumulative counter when present.
+The final per-turn snapshot is a reconciliation source, not a second token charge.
+Costs of preparation, calibration and instruction generation are not allocated to
+the sixteen experimental question records. Requests without reported usage cannot
+be assigned invented zero usage; missing coverage remains explicitly incomplete.
+
+Persistence and provenance
+--------------------------
+preparation-plan.json is the copied and updated preparation plan, with original
+HTML questions and stable Q1-Q4 IDs assigned from CSV record order. The CSV has no
+source ID column. The original source hash and raw header are retained.
+results.json is created/updated only when an experimental answering turn is run.
+Every turn writes dispatch.json, result.json, telemetry.jsonl and events.jsonl in
+its own directory. A dispatch marker is exclusive: accidental redispatch is
+refused, including a second calibration. Do not remove markers to retry failures.
+Recover available evidence without another prompt and document any missing metric.
+
+Result provenance includes the owned thread/session/turn/root-turn/response IDs,
+source rollout path and source line numbers, sanitized telemetry hash, collector
+source hashes, Codex version and actual per-turn model/reasoning metadata. Only
+selected identity, usage, timing and completion metadata is exported from the
+owned rollout. No other thread body, credential store or reference answer is read.
+The actual English answer is captured from completed agent-message items. Source
+references extracted from it are retained as unverified references, not invented
+citations. Review their paths and lines before the final evaluation.
+
+Commands (run from the Week_09_LargeRepository workspace)
+--------------------------------------------------------
+Offline verification, without model calls:
+  node solution/tests/usage.test.mjs
+  node solution/verify.mjs
+  node solution/collect.mjs --help
+
+Metadata-only connectivity/settings check, without a model turn:
+  node solution/collect.mjs preflight
+
+One-time non-experimental calibration (already executed if dispatch.json exists):
+  node solution/collect.mjs calibrate
+Its only user message is exactly:
+  Reply exactly: WEEK09_CALIBRATION_OK
+It uses an empty disposable working directory, its own fresh persistent thread,
+and solution/calibration/ evidence, outside the experimental result set. The
+collector attempts to archive this thread after capturing all measurements.
+
+Do not run the following answering commands until experimental work is requested.
+Run each command separately and inspect its completed/reconciled result before
+the next. Substitute Q2, Q3, Q4 in order; never submit four questions in one turn.
+
+Task 1: four baseline turns, creating the baseline thread on Q1:
+  node solution/collect.mjs ask --setup task_1 --question Q1
+
+Task 2: four rude follow-ups after all Task 1 answers, resuming EXACTLY the ID in
+solution/state/baseline.json, without a new thread, fork, or copied transcript:
+  node solution/collect.mjs ask --setup task_2 --question Q1
+The collector uses a fixed rude English prefix and preserves the exact prompt.
+Missing baseline state is a blocker; it never creates a substitute for Task 2.
+
+Task 3: later author an English generation prompt requesting the assignment's
+recursive hierarchical AGENTS.md files, then use a separate fresh generation
+thread (its usage is recorded separately):
+  node solution/collect.mjs generate --prompt-file /absolute/path/to/prompt.txt
+After generation, answer Q1-Q4 in a different fresh thread:
+  node solution/collect.mjs ask --setup task_3 --question Q1
+
+Task 4: keep the generated instructions and use a fresh answering thread; the
+prompt explicitly requires rg/grep commands:
+  node solution/collect.mjs ask --setup task_4 --question Q1
+
+The collector enforces the sixteen-answer order, refuses a repeated slot, checks
+the unchanged CSV hash, requires absent generated AGENTS.md files for baseline,
+and checks the generated instruction manifest for Tasks 3 and 4. A thread process
+restart does not create a new conversation: thread/resume uses the persisted ID.
+The exact eight-turn baseline/resume workflow is supported by this installed
+protocol but is not experimentally exercised during preparation.
+
+Task 5 remains manual. The student opens the reference screenshots, enters 0-10
+ratings and English rationales for every setup/question, and writes the brief
+English comparative report. The collector does not provide automatic ratings.
+
+Observed calibration and remaining limits
+-----------------------------------------
+Exactly one calibration turn completed with the exact answer WEEK09_CALIBRATION_OK.
+Its actual settings were gpt-6.1-sol, reasoning high, provider openai. Its one
+response reported input=14782, cached-input=12288 (included in input), output=11,
+reasoning-output=0, cache-write-input=0, total=14793 tokens. Every field matched
+the final per-turn total. External response_latency_seconds=3.475112664 and the
+separately returned Turn.durationMs=3462. The complete IDs, actual answer and
+provenance are preserved in calibration/result.json and sanitized telemetry.
+
+Optional metadata-only resumption check of the owned calibration thread:
+  node solution/check-control.mjs
+This explicitly unarchives that thread, resumes it with excludeTurns=true,
+checks that its thread/session IDs and settings are unchanged, then archives it
+again. It sends no turn/start request and no additional model prompt. The first
+attempt without unarchiving failed because archived threads cannot be resumed;
+that concrete error is preserved in protocol/control-check.initial-failure.json.
+The corrected check passed in protocol/control-check.json. Do not archive the
+baseline thread between Tasks 1 and 2. A missing or archived thread is an error,
+never permission to create a replacement thread.
+
+The environment requires the installed Codex app-server's normal runtime-storage
+access. Running inside the tool's restrictive filesystem sandbox failed with a
+read-only-filesystem diagnostic; authorized execution outside that sandbox worked.
+No global configuration change was made. Provider/model-only inference duration
+is unavailable and remains null with its reason. The one live calibration did not
+exercise repository tools or a multi-response answer. Aggregation and missing-data
+handling were tested offline. Metadata-only same-thread resumption was verified;
+eight consecutive measured answering turns have deliberately not been run.
+This collector depends on the installed protocol and local rollout format. Missing
+or changed required fields produce incomplete records, not estimated measurements.

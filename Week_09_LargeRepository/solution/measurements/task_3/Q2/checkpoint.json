@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "verified_at_utc": "2026-12-04T04:32:40.883Z",
+  "status": "passed",
+  "question_id": "Q2",
+  "thread_id": "01a23f50-b03e-7fd1-99c9-c6fb54f556fd",
+  "turn_id": "01a23f52-16ed-7ee2-a100-b6669d4ff8ad",
+  "checks": "Completed single turn; exact polite/original prompt; actual settings and cwd; fresh/shared thread; reconciled tokens and monotonic latency; identical instruction manifest; preserved Tasks 1/2 and generation evidence; complete captured answer and results.json fields. No answer-quality evaluation.",
+  "usage": {
+    "input_tokens": 328353,
+    "cached_input_tokens": 308608,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2310,
+    "reasoning_output_tokens": 302,
+    "total_tokens": 330663
+  },
+  "response_latency_seconds": 57.678842876,
+  "turn_duration_ms": 57628,
+  "answer_sha256": "c189e7d7b52416db6ce18d4f80d4cbbc1e450444c906aedde037d59ebd2c2c84",
+  "source_reference_count": 13
+}

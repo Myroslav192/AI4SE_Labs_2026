@@ -1,0 +1,10 @@
+{
+  "prompt": "Please answer this repository question accurately, with source references.\n\nQuestion ID: Q2\n<p>Currently we are DRAGONRIDER toggle framework for our Spring based application, where we are using Spring JDBC store (TreasuryLedger). Problem is currently we have multiple applications deployed on an enviroment like DEV,UAT etc., the features that are created on enabled or disabled for all the applications in an environment. Now i want to enable/disable feature per application like the feature \"TestFeature\" should be ON for App1, and OFF for app2 in DEV enviroment. Any suggestions on how to implement this is really helpful</p>\n\t",
+  "prompt_sha256": "4637b30e0616472a82f27766bfad50168828ddde8501dabe983aab940ae4673c",
+  "thread_id": "01a23f50-b03e-7fd1-99c9-c6fb54f556fd",
+  "session_id": "01a23f50-b03e-7fd1-99c9-c6fb54f556fd",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "purpose": "experimental_answer",
+  "dispatch_attempt": 1
+}

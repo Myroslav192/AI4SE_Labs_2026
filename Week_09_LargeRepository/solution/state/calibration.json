@@ -1,0 +1,18 @@
+{
+  "session_key": "calibration",
+  "thread_id": "01a231c3-2ffc-7133-9182-2046576ca72f",
+  "session_id": "01a231c3-2ffc-7133-9182-2046576ca72f",
+  "requested_model": "gpt-6.1-sol",
+  "requested_reasoning_effort": "high",
+  "cumulative_usage": {
+    "input_tokens": 14782,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 11,
+    "reasoning_output_tokens": 0,
+    "total_tokens": 14793
+  },
+  "pending_turn": false,
+  "last_turn_id": "01a231c3-3078-7261-80e9-8a6f9561c242",
+  "calibration_archived": true
+}

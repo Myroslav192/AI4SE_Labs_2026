@@ -1,0 +1,12 @@
+{
+  "scope": "Metadata-only control check of the owned calibration thread",
+  "status": "failed",
+  "model_turns_dispatched": 0,
+  "methods": [
+    "initialize"
+  ],
+  "thread_id": "01a231c3-2ffc-7133-9182-2046576ca72f",
+  "error": "{\"code\":-32600,\"message\":\"session 01a231c3-2ffc-7133-9182-2046576ca72f is archived. Run `codex unarchive 01a231c3-2ffc-7133-9182-2046576ca72f` to unarchive it first.\"}",
+  "archived_after_check": false,
+  "cleanup_error": "{\"code\":-32600,\"message\":\"no rollout found for thread id 01a231c3-2ffc-7133-9182-2046576ca72f\"}"
+}

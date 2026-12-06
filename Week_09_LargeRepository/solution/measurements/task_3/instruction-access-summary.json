@@ -1,0 +1,95 @@
+{
+  "thread_id": "01a23f50-b03e-7fd1-99c9-c6fb54f556fd",
+  "automatic_contexts": [
+    {
+      "source_line": 8,
+      "timestamp": "2026-12-04T04:29:44.073Z",
+      "turn_id": "01a23f50-b09a-7a90-96bb-968ebc27ea50",
+      "role": "user",
+      "context_sha256": "ea9d18e61ff89bab550f054aa9099c755c6e20077e705d8ca2bcf798f8679b4c",
+      "guides": [
+        {
+          "path": "data/dragon-rider/AGENTS.md",
+          "sha256": "fc743872f2145e3578d6ee80675af3cfb06f4d0a97598e3deb438918d73706d3"
+        }
+      ],
+      "heading_paths": [
+        "/home/myroslav/projects/SEwAI/Labs/Week_09_LargeRepository/data/dragon-rider"
+      ],
+      "observation": "Runtime-supplied instruction context is visible in the rollout, distinct from an agent-issued file-read command."
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "Q1",
+      "automatic_contexts_this_turn": 1,
+      "previous_automatic_contexts": 0,
+      "explicit_read_operations": 3,
+      "complete_guides_observed_in_tool_outputs": [
+        "data/dragon-rider/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/java/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/java/org/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/AGENTS.md",
+        "data/dragon-rider/dragon-rider-core/AGENTS.md",
+        "data/dragon-rider/dragon-rider-core/src/AGENTS.md",
+        "data/dragon-rider/dragon-rider-core/src/main/AGENTS.md",
+        "data/dragon-rider/dragon-rider-core/src/main/java/AGENTS.md",
+        "data/dragon-rider/dragon-rider-core/src/main/java/org/AGENTS.md",
+        "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/AGENTS.md",
+        "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/AGENTS.md"
+      ],
+      "audit_file": "solution/measurements/task_3/Q1/instruction-access.json"
+    },
+    {
+      "question_id": "Q2",
+      "automatic_contexts_this_turn": 0,
+      "previous_automatic_contexts": 1,
+      "explicit_read_operations": 1,
+      "complete_guides_observed_in_tool_outputs": [
+        "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/AGENTS.md",
+        "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/AGENTS.md",
+        "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/strategy/AGENTS.md",
+        "data/dragon-rider/dragon-rider-store-willow-ledger/AGENTS.md",
+        "data/dragon-rider/dragon-rider-store-willow-ledger/src/AGENTS.md",
+        "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/AGENTS.md",
+        "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/AGENTS.md",
+        "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/AGENTS.md",
+        "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/AGENTS.md",
+        "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/AGENTS.md",
+        "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AGENTS.md"
+      ],
+      "audit_file": "solution/measurements/task_3/Q2/instruction-access.json"
+    },
+    {
+      "question_id": "Q3",
+      "automatic_contexts_this_turn": 0,
+      "previous_automatic_contexts": 1,
+      "explicit_read_operations": 3,
+      "complete_guides_observed_in_tool_outputs": [
+        "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/bean/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/controller/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/resources/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/resources/static/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/resources/static/css/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/resources/views/AGENTS.md",
+        "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/utils/AGENTS.md"
+      ],
+      "audit_file": "solution/measurements/task_3/Q3/instruction-access.json"
+    },
+    {
+      "question_id": "Q4",
+      "automatic_contexts_this_turn": 0,
+      "previous_automatic_contexts": 1,
+      "explicit_read_operations": 1,
+      "complete_guides_observed_in_tool_outputs": [
+        "data/dragon-rider/dragon-rider-core/src/main/resources/AGENTS.md"
+      ],
+      "audit_file": "solution/measurements/task_3/Q4/instruction-access.json"
+    }
+  ]
+}

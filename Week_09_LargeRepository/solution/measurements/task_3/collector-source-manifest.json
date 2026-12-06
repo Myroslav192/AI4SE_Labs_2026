@@ -1,0 +1,20 @@
+{
+  "scope": "Existing unchanged collector used for the four Task 3 answering turns; archived after completion for provenance only.",
+  "files": [
+    {
+      "original": "solution/collect.mjs",
+      "snapshot": "solution/measurements/task_3/collector-source/collect.mjs",
+      "sha256": "101fe1d4160ecd390a6a7cc34a9239459b7793464cdc0d3f2d63e17d4ba054ce"
+    },
+    {
+      "original": "solution/lib/client.mjs",
+      "snapshot": "solution/measurements/task_3/collector-source/lib/client.mjs",
+      "sha256": "945dff28e75d97271387a1b3062219a82dbac46e5e6da1e45dc67a79cc969843"
+    },
+    {
+      "original": "solution/lib/usage.mjs",
+      "snapshot": "solution/measurements/task_3/collector-source/lib/usage.mjs",
+      "sha256": "3ae21c3f1096a17a553f5695da621d584a92094a62b70f3e163fa3b30e4c2a7d"
+    }
+  ]
+}
