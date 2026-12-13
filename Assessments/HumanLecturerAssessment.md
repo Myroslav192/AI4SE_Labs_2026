@@ -61,3 +61,31 @@
 ## Task 3
 - Awarded: 2b
 - Commentary: I like the skill creation record, particularly the explicit reusable lessons learned table is very nice; good that the skill at least helped frame the workflow; same amount interactions required from the user may or may not be good - some tasks are oriented towards human-in-the-loop (e.g. discussion), others more towards autonomy; however the fact that it did not enable you to use simple prompts is concerning - this is exactly what a skill should do, enable to say less and achieve more - may be that the skill was not as good for your particular environment, or that your specific task/environment configuration did not provide space for skill-based improvement; one structural idea about your skill I have is trying numbered lists instead of bulled point - it may or may not make a difference for you; or generally try refining the skill; the one remark I'd like to highlight is that I hope you do not completely shun the idea of custom skills (or customization of your harness in general) because of this experience; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
+
+# Week 06 Implementation
+- Awarded: 5.5b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 0.5b
+- Commentary: CLI commands are the most reasonable option here, so nice; cool that you inspected the repository at this high level
+
+## Task 2
+- Awarded: 0.75b
+- Commentary: AST-aware chunking with size-based fallback is a great option here; I would object about no overlap decision - decision can mitigate context-based information loss for border lines (you partially remedy this by including headers); for the records with min/mean/median/max in table I would point out my favorite visualisation for this kind of data - violin plots; also great that you include also non-code files; there is a tradeoff when using whitelist of extensions - you might lose important files in a different repository, however, this also partially works as a safeguard - you know exactly what files you are processing and can set safety measurements accordingly
+
+## Task 3
+- Awarded: 1.75b
+- Commentary: great that you employ an embedder model; note that in general you do not want an embedder specialized for your instance of the problem ("not specialized for this repository's code"), rather for your problem in general (source code); npz is nice for vector storage, but a vector database would have been more interesting; nice that you include validation and statistics of your decisions
+
+## Task 4
+- Awarded: 0.5b
+- Commentary: cosine for vector similarity is the default, but usually also the best, so nice; great about the artifact validation; also the performed evaluation
+
+## Task 5
+- Awarded: 1b
+- Commentary: great that your setup worked for all cases; cool that your approach features a validation loop
+
+## Bonus 1
+- Awarded: 1b
+- Commentary: you are absolutely right about deterministic dependency identification being more accurate for this case, while RAG can be applied when this fails or as an addition e.g. to enforce repository-level consistency; also about the dynamic retrieved context size; overall, the pipeline is nicely detailed even about small steps
