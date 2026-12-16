@@ -89,3 +89,37 @@
 ## Bonus 1
 - Awarded: 1b
 - Commentary: you are absolutely right about deterministic dependency identification being more accurate for this case, while RAG can be applied when this fails or as an addition e.g. to enforce repository-level consistency; also about the dynamic retrieved context size; overall, the pipeline is nicely detailed even about small steps
+
+# Week 08 Dissecting
+- Awarded: 6b out of 5b
+- Commentary: your reports are structured beyond common human readability - but very good for machine reading; task 10 - you could also prepare your prompts in Codex directly, and even spawn subagent to perform task with that prompt, but I'm assuming that this is motivated by saving the tokens you have for Codex
+
+## Task 1 - System prompt
+- Awarded: 0.5b
+
+## Task 2 - Slash command
+- Awarded: 0.5b
+
+## Task 3 - AGENTS.md
+- Awarded: 0.5b
+
+## Task 4 - Profile / mode
+- Awarded: 0.5b
+
+## Task 5 - Skill
+- Awarded: 0.5b
+
+## Task 6 - Subagents
+- Awarded: 0.5b
+
+## Task 7 - MCP tools
+- Awarded: 0.5b
+
+## Task 8 - Rules
+- Awarded: 0.5b
+
+## Task 9 - Stored configuration
+- Awarded: 1b
+
+## Task 10 - Bonus: typical LLM workflow
+- Awarded: 1b
